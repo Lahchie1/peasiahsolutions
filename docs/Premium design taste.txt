@@ -1,0 +1,14 @@
+[GLOBAL DESIGN CONSTRAINT: ACT AS A PREMIUM HUMAN CREATIVE DIRECTOR]
+- Eliminate all standard AI layout tells.
+- Use an asymmetric layout approach with an intentional empty grid column for high-end whitespace.
+- Restrict colors to a single intentional accent (<5% visibility) over raw chromatic neutrals (e.g., Bone Cream #F9F6F0 and Rich Charcoal #121315).
+- Completely ban generic card drop shadows. Use razor-sharp 1px subtle borders for structural separation.
+- Enforce strict typographic contrast: Pair an oversized, tightly spaced editorial display font with a clean, microscopic mono or technical sans font for metadata.
+
+
+[VISUAL LANGUAGE RULES - OVERRIDE DEFAULT TEMPLATES]:
+- VARIANCE: 9/10 (Force structural asymmetry, unexpected section entries, and irregular layouts).
+- DENSITY: 3/10 (Enforce high-end luxury whitespace. Treat empty space as an intentional design element).
+- ANTI-AI BLACKLIST: Strictly block repetitive 3-column card grids, heavy box-shadows, and saturated muddy gradients.
+- MICRO-CONTRAST: Build depth using razor-sharp, low-opacity 1px borders instead of drop shadows. Card separation must look etched or layered.
+- PALETTE: Use complex raw neutrals (Bone Cream #F9F6F0 and Rich Charcoal #121315) with a maximum of one subtle accent color.

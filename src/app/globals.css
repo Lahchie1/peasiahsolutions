@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-primary: #1F4EAA;
+    --brand-primary-dark: #183D88;
+    --brand-secondary: #6B6D70;
+    --brand-bg: #FFFFFF;
+    --brand-bg-alt: #F7F8FA;
+    --brand-text: #1A1A1A;
+    --brand-border: #E0E2E5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    background-color: var(--brand-bg);
+    color: var(--brand-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #1F4EAA;
+    color: #FFFFFF;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .border-etched {
+    border: 1px solid #E0E2E5;
+  }
+
+  .border-etched-subtle {
+    border: 1px solid #ECEEF1;
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid #E0E2E5;
+  }
+
+  .hairline-t {
+    border-top: 1px solid #E0E2E5;
+  }
+
+  .hairline-r {
+    border-right: 1px solid #E0E2E5;
+  }
+
+  .hairline-l {
+    border-left: 1px solid #E0E2E5;
+  }
+}
