@@ -2,7 +2,7 @@
 
 import React from "react";
 import { VisibilityPackage } from "@/lib/types";
-import { Check, X, ArrowRight, Clock, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, X, ArrowRight, Clock, ShieldCheck } from "lucide-react";
 
 interface PackageCardProps {
   pkg: VisibilityPackage;
@@ -33,11 +33,11 @@ export default function PackageCard({ pkg, onSelect }: PackageCardProps) {
         </span>
         {isGrowth ? (
           <span className="flex items-center gap-1 bg-white text-brand-primary px-2 py-0.5 rounded text-[10px] font-bold">
-            <Sparkles className="w-3 h-3" />
+            <Check className="w-3 h-3 stroke-[3]" />
             RECOMMENDED
           </span>
         ) : (
-          <span className="text-[10px] text-zinc-500 font-normal">ESSENTIAL MARKET ENTRY</span>
+          <span className="text-[10px] text-zinc-600 font-medium">ESSENTIAL MARKET ENTRY</span>
         )}
       </div>
 
@@ -52,7 +52,7 @@ export default function PackageCard({ pkg, onSelect }: PackageCardProps) {
             >
               {pkg.name}
             </h3>
-            <span className="font-mono text-xs text-zinc-400">
+            <span className="font-mono text-xs text-zinc-600">
               {isGrowth ? "FULL SUITE" : "BASELINE"}
             </span>
           </div>
@@ -82,7 +82,7 @@ export default function PackageCard({ pkg, onSelect }: PackageCardProps) {
 
         {/* Inclusions / Deliverables */}
         <div className="mt-4 flex-1">
-          <span className="font-mono text-xs uppercase tracking-wider text-zinc-500 font-bold block mb-3">
+          <span className="font-mono text-xs uppercase tracking-wider text-zinc-600 font-bold block mb-3">
             System Inclusions & Deliverables
           </span>
 
@@ -106,13 +106,13 @@ export default function PackageCard({ pkg, onSelect }: PackageCardProps) {
 
           {/* Exclusions Box */}
           <div className="mt-6 pt-4 border-t border-zinc-200/70">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 font-bold block mb-2">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-600 font-bold block mb-2">
               Scope Boundaries (Excluded)
             </span>
-            <ul className="space-y-1.5 text-xs text-zinc-500">
+            <ul className="space-y-1.5 text-xs text-zinc-600">
               {pkg.exclusions.map((ex, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <X className="w-3.5 h-3.5 text-zinc-400 shrink-0 mt-0.5" />
+                  <X className="w-3.5 h-3.5 text-zinc-500 shrink-0 mt-0.5" />
                   <span>{ex}</span>
                 </li>
               ))}

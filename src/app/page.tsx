@@ -18,7 +18,7 @@ import {
 import ServiceBoundaryNotice from "@/components/ServiceBoundaryNotice";
 
 export const metadata = {
-  title: "Peasiah Solutions — Be Seen. Stay Powered.",
+  title: "Peasiah Solutions: Be Seen. Stay Powered.",
   description:
     "Visibility Solutions (Brand, design & web presence) starting at ₦120,000, and Power Solutions (Build-on-demand hardware supply & crated shipping).",
 };
@@ -28,23 +28,15 @@ export default function HomePage() {
     <div className="w-full flex flex-col">
       {/* 1. HERO SECTION: Architectural Dual-Pathway Display */}
       <section className="relative w-full bg-white border-b border-brand-border overflow-hidden">
-        {/* Subtle grid background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#F0F2F5_1px,transparent_1px),linear-gradient(to_bottom,#F0F2F5_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none opacity-60"></div>
-
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
           <div className="flex flex-col gap-6">
-            {/* Telemetry Header Badge */}
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-secondary">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-zinc-100 text-zinc-800 rounded-sm font-semibold border border-zinc-200">
-                <span className="w-1.5 h-1.5 bg-brand-primary rounded-full animate-pulse"></span>
-                SYS REF: PEA-NG-2025-ARCH
-              </span>
-              <span className="text-zinc-300">/</span>
+            {/* Editorial Header Overline */}
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-secondary font-medium">
               <span className="text-brand-primary font-bold">
                 NIGERIA&apos;S DEDICATED DUAL-PATHWAY GROWTH PARTNER
               </span>
-              <span className="text-zinc-300 hidden sm:inline">/</span>
-              <span className="hidden sm:inline">LAGOS DISPATCH HUB</span>
+              <span className="text-zinc-300 hidden sm:inline">•</span>
+              <span className="hidden sm:inline text-zinc-600">LAGOS DISPATCH HUB</span>
             </div>
 
             {/* Master Hero Display Headline */}
@@ -68,7 +60,7 @@ export default function HomePage() {
                   href="/visibility"
                   className="w-full h-13 py-3.5 px-5 bg-brand-primary hover:bg-brand-primary-dark text-white font-headline text-xs font-semibold uppercase tracking-wider flex items-center justify-between rounded-sm transition-colors shadow-sm"
                 >
-                  <span>Explore Visibility Architecture</span>
+                  <span>View Visibility Solutions</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
@@ -202,6 +194,7 @@ export default function HomePage() {
                     src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
                     alt="Peasiah creative technology studio in Lagos designing high-conversion corporate web platforms"
                     fill
+                    priority
                     sizes="(max-width: 1024px) 100vw, 65vw"
                     className="object-cover opacity-85 hover:scale-105 transition-transform duration-500"
                   />
@@ -268,7 +261,7 @@ export default function HomePage() {
                   href="/visibility"
                   className="w-full sm:w-auto px-6 py-3.5 bg-brand-primary hover:bg-brand-primary-dark text-white font-headline text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 rounded-sm transition-colors shadow-sm"
                 >
-                  <span>Explore Visibility Packages &amp; Pricing</span>
+                  <span>Compare Visibility Packages &amp; Pricing</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <span className="font-mono text-xs text-zinc-500 uppercase">
@@ -380,9 +373,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between pb-12 gap-6">
             <div>
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-primary font-bold mb-2">
-                <span className="w-2 h-2 bg-brand-primary rounded-full"></span>
-                <span>SYSTEM GUARANTEES &amp; INTEGRITY</span>
+              <div className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold mb-2">
+                SYSTEM GUARANTEES &amp; INTEGRITY
               </div>
               <h2 className="font-headline text-3xl sm:text-4xl uppercase font-bold tracking-tight text-brand-text">
                 Built for Nigerian Business Reality
@@ -400,7 +392,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 rounded bg-brand-primary-pale text-brand-primary flex items-center justify-center font-bold mb-4">
                   01
                 </div>
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-bold block mb-1">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-600 font-bold block mb-1">
                   Financial Certainty
                 </span>
                 <h3 className="font-headline text-xl uppercase font-bold text-brand-text mb-2">
@@ -422,7 +414,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 rounded bg-brand-primary-pale text-brand-primary flex items-center justify-center font-bold mb-4">
                   02
                 </div>
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-bold block mb-1">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-600 font-bold block mb-1">
                   Operational Rigor
                 </span>
                 <h3 className="font-headline text-xl uppercase font-bold text-brand-text mb-2">
@@ -444,7 +436,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold mb-4">
                   03
                 </div>
-                <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-bold block mb-1">
+                <span className="font-mono text-xs uppercase tracking-wider text-zinc-600 font-bold block mb-1">
                   Rapid Communication
                 </span>
                 <h3 className="font-headline text-xl uppercase font-bold text-brand-text mb-2">
@@ -470,9 +462,8 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 flex flex-col gap-6">
               <div>
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-primary font-bold mb-2">
-                  <span className="w-2 h-2 bg-brand-primary rounded-full"></span>
-                  <span>NATIONAL FULFILLMENT NETWORK</span>
+                <div className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold mb-2">
+                  NATIONAL FULFILLMENT NETWORK
                 </div>
                 <h2 className="font-headline text-3xl sm:text-4xl uppercase font-bold tracking-tight text-brand-text">
                   Strategic Logistics &amp; Fast Dispatch
@@ -556,9 +547,8 @@ export default function HomePage() {
           <div className="bg-[#121315] text-white p-8 sm:p-14 rounded-sm border border-[#25282C] shadow-elevated relative overflow-hidden">
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="flex flex-col gap-3 max-w-2xl">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold">
-                  <span className="w-2 h-2 bg-emerald-400 rounded-full"></span>
-                  <span>DIRECT COMMERCIAL INTAKE ACTIVE</span>
+                <div className="font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold">
+                  DIRECT COMMERCIAL INTAKE ACTIVE
                 </div>
                 <h2 className="font-headline text-3xl sm:text-4xl lg:text-5xl uppercase font-extrabold tracking-tight text-white leading-tight">
                   Ready to Accelerate Your Visibility or Secure Power Hardware?

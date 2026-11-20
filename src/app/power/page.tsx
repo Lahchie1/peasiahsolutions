@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Power Solutions — Hardware Supply & Nationwide Shipping",
+  title: "Power Solutions: Hardware Supply & Nationwide Shipping",
   description:
     "Build-on-request power systems: Solar Generators, Custom LiFePO4 Battery Builds, Pure Sine Inverters, E-Bikes, UPS & Power Banks. Supply & Shipping only (No installation).",
 };
@@ -36,15 +36,12 @@ export default function PowerPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-8 flex flex-col gap-4">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-primary font-bold">
-                <span className="w-2 h-2 rounded-full bg-brand-primary"></span>
-                <span>DIVISION OF HEAVY HARDWARE &amp; DISPATCH</span>
-                <span className="text-zinc-400">•</span>
-                <span className="text-zinc-600">SPEC: 2025/NG-VOLT</span>
+              <div className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold">
+                DIVISION OF HEAVY HARDWARE &amp; DISPATCH • SPEC: 2025/NG-VOLT
               </div>
 
               <h1 className="font-headline text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-brand-text leading-[1.05]">
-                Power Solutions — Hardware Supply &amp; Logistics
+                Power Solutions: Hardware Supply &amp; Logistics
               </h1>
 
               <p className="text-base sm:text-xl text-zinc-600 max-w-2xl leading-relaxed">
@@ -122,7 +119,7 @@ export default function PowerPage() {
                   className="object-cover opacity-80"
                 />
                 <div className="absolute bottom-2 left-2 bg-black/80 px-2 py-1 rounded text-[10px] font-mono text-white">
-                  DEPOT UNIT #4 — IKEJA LAGOS
+                  DEPOT UNIT #4: IKEJA LAGOS
                 </div>
               </div>
 
@@ -157,9 +154,8 @@ export default function PowerPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-primary font-bold mb-2">
-                <span className="w-2 h-2 bg-brand-primary rounded-full"></span>
-                <span>TIER-1 POWER SPECIFICATION CATALOGUE</span>
+              <div className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold mb-2">
+                TIER-1 POWER SPECIFICATION CATALOGUE
               </div>
               <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-brand-text">
                 Build-on-Request Hardware Classes

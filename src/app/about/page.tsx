@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "About Us — Corporate Doctrine & Engineering Grounding",
+  title: "About Us: Corporate Doctrine & Engineering Grounding",
   description:
     "Peasiah Solutions eliminates informal freelancing and gray-market hardware supply, providing structured brand presence and certified power hardware across Nigeria.",
 };
@@ -29,7 +29,6 @@ export default function AboutPage() {
       <section className="w-full bg-[#16181B] text-zinc-300 py-2.5 px-4 sm:px-6 lg:px-8 border-b border-[#25282C] text-xs font-mono">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-brand-primary"></span>
             <span className="text-white font-bold uppercase tracking-wider">
               INSTITUTIONAL DOSSIER // REF: PEAS-CORP-2025
             </span>
@@ -49,9 +48,8 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-8 flex flex-col gap-4">
-              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-primary font-bold">
-                <span className="w-2 h-2 bg-brand-primary rounded-full"></span>
-                <span>OPERATIONAL DOCTRINE &amp; INSTITUTIONAL OVERVIEW</span>
+              <div className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold">
+                OPERATIONAL DOCTRINE &amp; INSTITUTIONAL OVERVIEW
               </div>
               <h1 className="font-headline text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-brand-text leading-[1.05]">
                 Built on Precision.
@@ -234,7 +232,7 @@ export default function AboutPage() {
                   href="/visibility"
                   className="w-full py-3 px-4 bg-brand-primary hover:bg-brand-primary-dark text-white font-headline text-xs font-semibold uppercase tracking-wider flex items-center justify-between rounded-sm transition-colors shadow-sm"
                 >
-                  <span>Explore Visibility Packages</span>
+                  <span>View Visibility Packages</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

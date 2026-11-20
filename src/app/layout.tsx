@@ -29,7 +29,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://peasiahsolutions.com.ng"),
   title: {
-    default: "Peasiah Solutions — Be Seen. Stay Powered.",
+    default: "Peasiah Solutions: Be Seen. Stay Powered.",
     template: "%s | Peasiah Solutions",
   },
   description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     telephone: true,
   },
   openGraph: {
-    title: "Peasiah Solutions — Be Seen. Stay Powered.",
+    title: "Peasiah Solutions: Be Seen. Stay Powered.",
     description:
       "Precision digital brand presence that wins high-value clients, backed by enterprise-grade build-on-demand power systems engineered for Nigerian business resilience.",
     url: "https://peasiahsolutions.com.ng",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Peasiah Solutions — Be Seen. Stay Powered.",
+    title: "Peasiah Solutions: Be Seen. Stay Powered.",
     description:
       "Precision digital brand presence that wins high-value clients, backed by enterprise-grade build-on-demand power systems engineered for Nigerian business resilience.",
   },

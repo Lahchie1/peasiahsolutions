@@ -28,7 +28,6 @@ export default function WorkPage() {
       <section className="w-full bg-[#16181B] text-zinc-300 py-2.5 px-4 sm:px-6 lg:px-8 border-b border-[#25282C] text-xs font-mono">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-brand-primary"></span>
             <span className="text-white font-bold uppercase tracking-wider">
               FIELD OPERATIONS RECORD &amp; EVIDENCE
             </span>
@@ -50,15 +49,14 @@ export default function WorkPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
             <div className="lg:col-span-8 flex flex-col gap-4">
-              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-primary font-bold">
-                <span className="w-2 h-2 bg-brand-primary rounded-full"></span>
-                <span>CASE LEDGER &amp; VERIFIED OUTCOMES</span>
+              <div className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold">
+                CASE LEDGER &amp; VERIFIED OUTCOMES
               </div>
               <h1 className="font-headline text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-brand-text leading-[1.05]">
                 Proven Results Across Nigerian Sectors
               </h1>
               <p className="text-base sm:text-xl text-zinc-600 max-w-2xl leading-relaxed">
-                Explore how Nigerian enterprises transform their market presence and
+                Review how Nigerian enterprises transform their market presence and
                 inbound qualified deal flow with Peasiah’s uncompromising technical
                 architecture and verifiable power supply.
               </p>
@@ -187,7 +185,7 @@ export default function WorkPage() {
               href="/visibility#packages"
               className="w-full sm:w-auto px-6 py-3.5 bg-brand-primary hover:bg-brand-primary-dark text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors shadow-sm"
             >
-              Explore Visibility Packages
+              Review Visibility Packages
             </Link>
             <a
               href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions,%20I%20reviewed%20your%20case%20studies%20and%20want%20to%20discuss%20a%20project."

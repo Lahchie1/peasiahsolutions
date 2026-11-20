@@ -45,7 +45,7 @@ export default function ServiceBoundaryNotice({
               </div>
 
               <h2 className="font-headline font-bold text-base sm:text-lg uppercase tracking-tight text-red-900 mt-0.5">
-                HARD BOUNDARY — SUPPLY & SHIPPING ONLY
+                HARD BOUNDARY: SUPPLY & SHIPPING ONLY
               </h2>
 
               <p className="text-sm text-zinc-800 mt-1 max-w-4xl leading-relaxed">

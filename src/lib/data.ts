@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   whatsappUrl: "https://wa.me/2348066726631",
   email: "info@peasiahsolutions.com.ng",
   location: "Lagos State, Nigeria",
-  coverage: "Nationwide Logistics — All 36 States + Abuja FCT",
+  coverage: "Nationwide Logistics: All 36 States + Abuja FCT",
   hours: "Monday – Saturday: 8:00 AM – 6:00 PM (WAT)",
 };
 
@@ -167,7 +167,7 @@ export const POWER_PRODUCTS: PowerProduct[] = [
     specs: [
       { label: "Surge Capacity", value: "300% Peak Surge Tolerance" },
       { label: "Voltage Reg.", value: "Integrated Multi-Stage AVR" },
-      { label: "Transfer Speed", value: "<8ms Seamless Transfer" },
+      { label: "Transfer Speed", value: "<8ms automatic UPS transfer" },
       { label: "Dispatch Scope", value: "Supply Only (No On-Site Wiring)" },
     ],
   },

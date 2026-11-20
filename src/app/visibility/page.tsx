@@ -8,7 +8,6 @@ import {
   Check,
   Clock,
   ArrowRight,
-  Sparkles,
   Layers,
   Smartphone,
   Zap,
@@ -16,7 +15,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Visibility Solutions — Packages & Pricing",
+  title: "Visibility Solutions: Packages & Pricing",
   description:
     "Brand Identity, Strategy & High-Conversion Web Presence for Nigerian businesses. Core Package ₦120,000, Growth Package ₦180,000–₦220,000.",
 };
@@ -28,7 +27,6 @@ export default function VisibilityPage() {
       <section className="w-full bg-[#16181B] text-zinc-300 py-2.5 px-4 sm:px-6 lg:px-8 border-b border-[#25282C] text-xs font-mono">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-brand-primary"></span>
             <span className="text-white font-bold uppercase tracking-wider">
               PRIMARY DIVISION: BRAND ARCHITECTURE &amp; VISIBILITY
             </span>
@@ -49,13 +47,8 @@ export default function VisibilityPage() {
       {/* Hero Header Area */}
       <section className="w-full bg-white border-b border-brand-border py-12 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2 mb-6">
-            <span className="px-2.5 py-1 bg-zinc-100 text-zinc-800 font-mono text-xs uppercase tracking-wider font-semibold border border-zinc-200">
-              COMMERCIAL SPECIFICATION
-            </span>
-            <span className="px-2.5 py-1 bg-brand-primary text-white font-mono text-xs uppercase tracking-wider font-bold">
-              PRIMARY SERVICE OFFER
-            </span>
+          <div className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold mb-4">
+            COMMERCIAL SPECIFICATION • PRIMARY SERVICE OFFER
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-12">

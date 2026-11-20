@@ -16,18 +16,8 @@ import {
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  {
-    href: "/visibility",
-    label: "Visibility",
-    badge: "Primary",
-    badgeColor: "bg-brand-primary-pale text-brand-primary border-brand-primary/20",
-  },
-  {
-    href: "/power",
-    label: "Power",
-    badge: "Supply Only",
-    badgeColor: "bg-brand-secondary-pale text-brand-secondary-dark border-brand-secondary/20",
-  },
+  { href: "/visibility", label: "Visibility" },
+  { href: "/power", label: "Power" },
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -117,20 +107,13 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative px-3.5 py-2 text-sm font-medium transition-colors rounded-sm flex items-center gap-1.5 ${
+                  className={`relative px-3.5 py-2 text-sm font-medium transition-colors rounded-sm flex items-center ${
                     isActive
                       ? "text-brand-primary font-semibold bg-brand-primary-pale/60"
                       : "text-zinc-600 hover:text-brand-text hover:bg-zinc-100/70"
                   }`}
                 >
                   <span>{link.label}</span>
-                  {link.badge && (
-                    <span
-                      className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded border leading-none font-semibold ${link.badgeColor}`}
-                    >
-                      {link.badge}
-                    </span>
-                  )}
                   {isActive && (
                     <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-brand-primary rounded-full"></span>
                   )}
@@ -168,14 +151,14 @@ export default function Header() {
               href={`https://wa.me/2348066726631`}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
               aria-label="WhatsApp Direct"
             >
-              <MessageSquare className="w-4 h-4" />
+              <MessageSquare className="w-5 h-5" />
             </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded text-zinc-700 hover:bg-zinc-100 focus:outline-none"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded text-zinc-700 hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -201,17 +184,6 @@ export default function Header() {
                   }`}
                 >
                   <span className="font-headline">{link.label}</span>
-                  {link.badge && (
-                    <span
-                      className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
-                        isActive
-                          ? "bg-white/20 text-white border-white/30"
-                          : link.badgeColor
-                      }`}
-                    >
-                      {link.badge}
-                    </span>
-                  )}
                 </Link>
               );
             })}

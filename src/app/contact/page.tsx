@@ -88,9 +88,8 @@ export default function ContactPage() {
       <section className="w-full bg-[#16181B] text-zinc-300 py-2.5 px-4 sm:px-6 lg:px-8 border-b border-[#25282C] text-xs font-mono">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span className="text-white font-bold uppercase tracking-wider">
-              INSTITUTIONAL DIRECT ENGAGEMENT — LAGOS HQ &amp; DISPATCH
+              INSTITUTIONAL DIRECT ENGAGEMENT: LAGOS HQ &amp; DISPATCH
             </span>
           </div>
           <div className="flex items-center gap-4 text-zinc-400">
@@ -104,9 +103,8 @@ export default function ContactPage() {
       {/* Hero Header Area */}
       <section className="w-full bg-white border-b border-brand-border py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-primary font-bold mb-2">
-            <span className="w-2 h-2 bg-brand-primary rounded-full"></span>
-            <span>CONTACT &amp; BRIEF SUBMISSION</span>
+          <div className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold mb-2">
+            CONTACT &amp; BRIEF SUBMISSION
           </div>
           <h1 className="font-headline text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-brand-text leading-tight">
             Get in Touch With Engineering &amp; Dispatch
@@ -487,13 +485,13 @@ export default function ContactPage() {
                       {division === "visibility" ? (
                         <>
                           <option value="core-visibility">
-                            Core Visibility Architecture — ₦120,000 Flat
+                            Core Visibility Architecture: ₦120,000 Flat
                           </option>
                           <option value="growth-visibility">
-                            Growth Visibility Infrastructure — ₦180,000 to ₦220,000
+                            Growth Visibility Infrastructure: ₦180,000 to ₦220,000
                           </option>
                           <option value="custom-enterprise">
-                            Custom Enterprise Specification — ₦250,000+
+                            Custom Enterprise Specification: ₦250,000+
                           </option>
                           <option value="under-120k">
                             Under ₦120,000 (Requires Custom Exception)

@@ -24,10 +24,10 @@ export default function PowerProductCard({
     >
       {/* Top Category Ribbon */}
       <div className="bg-zinc-100 px-5 py-2.5 flex items-center justify-between border-b border-zinc-200">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-600 font-bold">
-          CAT. {product.categoryNumber} — {product.categoryLabel}
+        <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-700 font-bold">
+          CAT. {product.categoryNumber}: {product.categoryLabel}
         </span>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-brand-primary font-bold bg-brand-primary-pale px-2 py-0.5 rounded">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-brand-primary font-bold bg-white px-2 py-0.5 rounded-sm border border-zinc-200">
           BUILD-ON-REQUEST
         </span>
       </div>

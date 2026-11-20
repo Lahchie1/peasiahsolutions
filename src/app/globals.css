@@ -30,6 +30,23 @@
     background-color: #1F4EAA;
     color: #FFFFFF;
   }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"],
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
 
 @layer utilities {
