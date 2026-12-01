@@ -78,6 +78,29 @@
     border-left: 1px solid #E0E2E5;
   }
 
+  @keyframes iconFly {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    45% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    50% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .group:hover .icon-fly {
+    animation: iconFly 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;

@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { VISIBILITY_PACKAGES, VISIBILITY_SERVICES } from "@/lib/data";
 import PackageCard from "@/components/PackageCard";
-import VisibilityEnquiryForm from "@/components/VisibilityEnquiryForm";
 import {
   ShieldCheck,
   Check,
@@ -51,7 +50,9 @@ export default function VisibilityPage() {
               className="group px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
             >
               <span>Review Package Specifications</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              <span className="inline-flex overflow-hidden">
+                <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+              </span>
             </a>
           </div>
         </div>
@@ -400,13 +401,6 @@ export default function VisibilityPage() {
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Project Onboarding Intake Desk */}
-      <div id="intake-desk" className="w-full bg-white py-16 sm:py-24 scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <VisibilityEnquiryForm />
         </div>
       </div>
     </div>

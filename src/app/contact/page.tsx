@@ -15,7 +15,8 @@ import {
   Layers,
   Zap,
 } from "lucide-react";
-import { POWER_PRODUCTS, SITE_CONFIG } from "@/lib/data";
+import { NIGERIAN_STATES, POWER_PRODUCTS, SITE_CONFIG } from "@/lib/data";
+import CustomSelect from "@/components/CustomSelect";
 
 export default function ContactPage() {
   const [division, setDivision] = useState<"visibility" | "power">("visibility");
@@ -24,11 +25,11 @@ export default function ContactPage() {
     contactPhone: "",
     email: "",
     companyCity: "",
-    budgetTier: "core-visibility",
-    productCategory: "Solar Generators (Modular)",
-    locationState: "Lagos State",
-    quantityOrCapacity: "1x 5kVA System / 48V 200Ah",
-    intendedUse: "Commercial Backup",
+    budgetTier: "",
+    productCategory: "",
+    locationState: "",
+    quantityOrCapacity: "",
+    intendedUse: "",
     projectBrief: "",
   });
 
@@ -43,11 +44,16 @@ export default function ContactPage() {
     setErrorMsg("");
   };
 
+  const handleSelectChange = (name: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    setErrorMsg("");
+  };
+
   const handleDivisionChange = (div: "visibility" | "power") => {
     setDivision(div);
     setFormData((prev) => ({
       ...prev,
-      budgetTier: div === "visibility" ? "core-visibility" : "power-hardware-low",
+      budgetTier: "",
     }));
   };
 
@@ -137,7 +143,9 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="group mt-5 w-full py-3 px-4 bg-white hover:bg-blue-50 text-[#1F4EAA] font-headline text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 rounded-lg transition-all shadow-sm"
                 >
-                  <MessageSquare className="w-4 h-4 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
+                  <span className="inline-flex overflow-hidden">
+                    <MessageSquare className="w-4 h-4 icon-fly" />
+                  </span>
                   <span>Direct WhatsApp Inquiry</span>
                 </a>
               </div>
@@ -309,7 +317,7 @@ export default function ContactPage() {
                         htmlFor="cFullName"
                         className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
                       >
-                        Full Name / Representative <span className="text-red-600">*</span>
+                        Full Name <span className="text-red-600">*</span>
                       </label>
                       <input
                         id="cFullName"
@@ -349,7 +357,7 @@ export default function ContactPage() {
                         htmlFor="cEmail"
                         className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
                       >
-                        Corporate Email <span className="text-red-600">*</span>
+                        Email <span className="text-red-600">*</span>
                       </label>
                       <input
                         id="cEmail"
@@ -358,7 +366,7 @@ export default function ContactPage() {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="procurement@company.com.ng"
+                        placeholder="you@company.com.ng"
                         className="w-full h-11 px-3.5 text-sm text-[#0F172A] placeholder:text-zinc-400 bg-[#F8FAFC] border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15 focus:bg-white"
                       />
                     </div>
@@ -368,17 +376,15 @@ export default function ContactPage() {
                         htmlFor="companyCity"
                         className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
                       >
-                        Registered Entity &amp; City <span className="text-red-600">*</span>
+                        Location <span className="text-red-600">*</span>
                       </label>
-                      <input
+                      <CustomSelect
                         id="companyCity"
                         name="companyCity"
-                        type="text"
-                        required
                         value={formData.companyCity}
-                        onChange={handleChange}
-                        placeholder="e.g. Apex Logistics, Ikeja, Lagos"
-                        className="w-full h-11 px-3.5 text-sm text-[#0F172A] placeholder:text-zinc-400 bg-[#F8FAFC] border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15 focus:bg-white"
+                        placeholder="Select Location"
+                        options={NIGERIAN_STATES.map((st) => ({ value: st, label: st }))}
+                        onChange={(val) => handleSelectChange("companyCity", val)}
                       />
                     </div>
                   </div>
@@ -388,55 +394,63 @@ export default function ContactPage() {
                       htmlFor="budgetTier"
                       className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
                     >
-                      Target Budget Allocation (NGN) <span className="text-red-600">*</span>
+                      {division === "visibility" ? "Visibility Option" : "Power Budget Range"}{" "}
+                      <span className="text-red-600">*</span>
                     </label>
-                    <select
+                    <CustomSelect
                       id="budgetTier"
                       name="budgetTier"
                       value={formData.budgetTier}
-                      onChange={handleChange}
-                      className="w-full h-11 px-3.5 text-sm text-[#0F172A] bg-[#F8FAFC] border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15 focus:bg-white cursor-pointer"
-                    >
-                      {division === "visibility" ? (
-                        <>
-                          <option value="core-visibility">
-                            Core Visibility Architecture: ₦120,000 Flat
-                          </option>
-                          <option value="growth-visibility">
-                            Growth Visibility Infrastructure: ₦180,000 to ₦220,000
-                          </option>
-                          <option value="custom-enterprise">
-                            Custom Enterprise Specification: ₦250,000+
-                          </option>
-                          <option value="under-120k">
-                            Under ₦120,000 (Requires Custom Exception)
-                          </option>
-                        </>
-                      ) : (
-                        <>
-                          <option value="power-hardware-low">
-                            Power Hardware Commercial: ₦500,000 – ₦2,000,000
-                          </option>
-                          <option value="power-hardware-high">
-                            Power Hardware Institutional: ₦2,000,000 – ₦10,000,000+
-                          </option>
-                          <option value="custom-quote">
-                            Custom Solar &amp; Cell Bank Quotation
-                          </option>
-                        </>
-                      )}
-                    </select>
+                      placeholder={
+                        division === "visibility"
+                          ? "Select Visibility Option"
+                          : "Select Power Budget Range"
+                      }
+                      options={
+                        division === "visibility"
+                          ? [
+                              {
+                                value: "core-visibility",
+                                label: "Core Visibility: ₦120,000 Flat",
+                              },
+                              {
+                                value: "growth-visibility",
+                                label: "Growth Visibility: ₦180,000 to ₦220,000",
+                              },
+                              {
+                                value: "custom-enterprise",
+                                label: "Custom Enterprise: ₦250,000+",
+                              },
+                              {
+                                value: "under-120k",
+                                label: "Under ₦120,000 (Custom Scope)",
+                              },
+                            ]
+                          : [
+                              {
+                                value: "power-hardware-low",
+                                label: "Commercial Power: ₦500,000 – ₦2,000,000",
+                              },
+                              {
+                                value: "power-hardware-high",
+                                label: "Institutional Power: ₦2,000,000 – ₦10,000,000+",
+                              },
+                              {
+                                value: "custom-quote",
+                                label: "Custom Solar & Battery Bank Quote",
+                              },
+                            ]
+                      }
+                      onChange={(val) => handleSelectChange("budgetTier", val)}
+                    />
                   </div>
 
                   {/* Hardware Requisition & Delivery Schedule (Shown when Power Solutions is selected) */}
                   {division === "power" && (
                     <div className="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-4">
-                      <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
+                      <div className="border-b border-[#E2E8F0] pb-2.5">
                         <span className="font-headline text-xs uppercase font-bold text-[#0F172A] tracking-wider">
                           Hardware Requisition &amp; Delivery Schedule
-                        </span>
-                        <span className="text-[11px] font-mono text-[#1F4EAA] font-semibold">
-                          Nationwide Delivery
                         </span>
                       </div>
 
@@ -448,19 +462,17 @@ export default function ContactPage() {
                           >
                             Hardware Class <span className="text-red-600">*</span>
                           </label>
-                          <select
+                          <CustomSelect
                             id="productCategory"
                             name="productCategory"
                             value={formData.productCategory}
-                            onChange={handleChange}
-                            className="w-full h-11 px-3.5 text-sm text-[#0F172A] bg-white border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15 cursor-pointer"
-                          >
-                            {POWER_PRODUCTS.map((p) => (
-                              <option key={p.id} value={p.title}>
-                                {p.title}
-                              </option>
-                            ))}
-                          </select>
+                            placeholder="Select Hardware Class"
+                            options={POWER_PRODUCTS.map((p) => ({
+                              value: p.title,
+                              label: p.title,
+                            }))}
+                            onChange={(val) => handleSelectChange("productCategory", val)}
+                          />
                         </div>
 
                         <div>
@@ -470,28 +482,14 @@ export default function ContactPage() {
                           >
                             Delivery State <span className="text-red-600">*</span>
                           </label>
-                          <select
+                          <CustomSelect
                             id="locationState"
                             name="locationState"
                             value={formData.locationState}
-                            onChange={handleChange}
-                            className="w-full h-11 px-3.5 text-sm text-[#0F172A] bg-white border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15 cursor-pointer"
-                          >
-                            {[
-                              "Lagos State",
-                              "Abuja FCT",
-                              "Rivers State",
-                              "Oyo State",
-                              "Ogun State",
-                              "Kano State",
-                              "Enugu State",
-                              "Other Nigerian State",
-                            ].map((st) => (
-                              <option key={st} value={st}>
-                                {st}
-                              </option>
-                            ))}
-                          </select>
+                            placeholder="Select Delivery State"
+                            options={NIGERIAN_STATES.map((st) => ({ value: st, label: st }))}
+                            onChange={(val) => handleSelectChange("locationState", val)}
+                          />
                         </div>
                       </div>
 
@@ -521,18 +519,28 @@ export default function ContactPage() {
                           >
                             Intended Application
                           </label>
-                          <select
+                          <CustomSelect
                             id="intendedUse"
                             name="intendedUse"
                             value={formData.intendedUse}
-                            onChange={handleChange}
-                            className="w-full h-11 px-3.5 text-sm text-[#0F172A] bg-white border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15 cursor-pointer"
-                          >
-                            <option value="Commercial Backup">Commercial Backup</option>
-                            <option value="Residential / Home Office">Residential / Home Office</option>
-                            <option value="Fleet / Dispatch Operations">Fleet / Dispatch Operations</option>
-                            <option value="Medical / Lab Equipment">Medical / Lab Equipment</option>
-                          </select>
+                            placeholder="Select Intended Application"
+                            options={[
+                              { value: "Commercial Backup", label: "Commercial Backup" },
+                              {
+                                value: "Residential / Home Office",
+                                label: "Residential / Home Office",
+                              },
+                              {
+                                value: "Fleet / Dispatch Operations",
+                                label: "Fleet / Dispatch Operations",
+                              },
+                              {
+                                value: "Medical / Lab Equipment",
+                                label: "Medical / Lab Equipment",
+                              },
+                            ]}
+                            onChange={(val) => handleSelectChange("intendedUse", val)}
+                          />
                         </div>
                       </div>
                     </div>
@@ -552,7 +560,7 @@ export default function ContactPage() {
                       required
                       value={formData.projectBrief}
                       onChange={handleChange}
-                      placeholder="Detail your specifications, operational timeline, required deliverables, or battery kWh ratings..."
+                      placeholder="Detail your specifications, operational timeline, required deliverables, or battery capacity..."
                       className="w-full p-3.5 text-sm text-[#0F172A] placeholder:text-zinc-400 bg-[#F8FAFC] border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15 focus:bg-white resize-none"
                     />
                   </div>
@@ -563,7 +571,9 @@ export default function ContactPage() {
                       disabled={loading}
                       className="group w-full sm:flex-1 py-3.5 px-6 text-xs font-headline font-semibold uppercase tracking-wider bg-[#1F4EAA] hover:bg-[#183D88] text-white rounded-lg flex items-center justify-center gap-2 transition-all disabled:opacity-60 shadow-sm"
                     >
-                      <Send className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <span className="inline-flex overflow-hidden">
+                        <Send className="w-3.5 h-3.5 icon-fly" />
+                      </span>
                       <span>{loading ? "Transmitting..." : "Transmit Formal Brief"}</span>
                     </button>
 
@@ -572,7 +582,9 @@ export default function ContactPage() {
                       onClick={handleWhatsAppDirect}
                       className="group w-full sm:w-auto py-3.5 px-5 text-xs font-headline font-semibold uppercase tracking-wider bg-transparent hover:bg-emerald-50 text-emerald-700 border-2 border-emerald-600 rounded-lg flex items-center justify-center gap-2 transition-all"
                     >
-                      <MessageSquare className="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
+                      <span className="inline-flex overflow-hidden">
+                        <MessageSquare className="w-3.5 h-3.5 icon-fly" />
+                      </span>
                       <span>Send via WhatsApp</span>
                     </button>
                   </div>

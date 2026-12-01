@@ -44,94 +44,70 @@ export default function Footer() {
 
   return (
     <footer className="w-full">
-      {/* 1. PRE-FOOTER PRODUCT INQUIRY CTA (Appears before every footer) */}
-      <div className="w-full bg-white pt-20 pb-28 sm:pt-24 sm:pb-32 border-t border-[#E2E8F0]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-          <h2 className="font-headline text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-tight">
-            Ready to enquire about our products &amp; services?
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-[#475569] max-w-xl leading-relaxed">
-            Request pricing for Visibility packages starting at ₦120,000 or build-on-request
-            Power hardware delivered anywhere within Nigeria.
-          </p>
+      {/* 1. OVERLAPPING DARK SHOWCASE CARD (Visibility & Power Typewriter) */}
+      <div className="w-full bg-white pt-16 sm:pt-20">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative rounded-2xl bg-[#0B0F19] border border-white/10 p-8 sm:p-12 shadow-2xl overflow-hidden">
+            {/* Subtle Royal Blue Atmospheric Glow */}
+            <div
+              className="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full opacity-40"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(31, 78, 170, 0.55) 0%, transparent 70%)",
+                filter: "blur(50px)",
+              }}
+            />
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
-            <Link
-              href="/contact"
-              className="group w-full sm:w-auto px-7 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg transition-all shadow-sm flex items-center justify-center gap-2"
-            >
-              <span>Make an Inquiry</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-            <Link
-              href="/power"
-              className="group w-full sm:w-auto px-7 py-3.5 bg-transparent hover:bg-zinc-50 text-[#0F172A] font-headline text-xs font-semibold uppercase tracking-wider rounded-lg border border-[#0F172A]/25 hover:border-[#0F172A] transition-all flex items-center justify-center gap-2"
-            >
-              <span>Explore Power Products</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </div>
-      </div>
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-6">
+                <h3 className="font-headline text-2xl sm:text-3xl font-bold text-white leading-tight">
+                  Be Seen. Stay Powered.
+                </h3>
+                <p className="mt-2.5 text-sm text-zinc-400 max-w-md leading-relaxed">
+                  Precision digital presence paired with bench-tested energy systems engineered for
+                  Nigerian commercial resilience.
+                </p>
 
-      {/* 2. OVERLAPPING DARK SHOWCASE CARD (Visibility & Power Typewriter Between CTA & Footer Info) */}
-      <div className="relative z-10 -mt-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-2xl bg-[#0B0F19] border border-white/10 p-8 sm:p-12 shadow-2xl overflow-hidden">
-          {/* Subtle Royal Blue Atmospheric Glow */}
-          <div
-            className="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full opacity-40"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(31, 78, 170, 0.55) 0%, transparent 70%)",
-              filter: "blur(50px)",
-            }}
-          />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6">
-              <h3 className="font-headline text-2xl sm:text-3xl font-bold text-white leading-tight">
-                Be Seen. Stay Powered.
-              </h3>
-              <p className="mt-2.5 text-sm text-zinc-400 max-w-md leading-relaxed">
-                Precision digital presence paired with bench-tested energy systems engineered for
-                Nigerian commercial resilience.
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/contact"
-                  className="group px-5 py-2.5 bg-white hover:bg-zinc-100 text-[#0F172A] font-headline text-xs font-bold uppercase tracking-wider rounded-lg transition-all inline-flex items-center gap-2"
-                >
-                  <span>Start a Conversation</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-                <a
-                  href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions%2C%20I%20would%20like%20to%20make%20a%20direct%20inquiry%20about%20your%20Visibility%20or%20Power%20solutions."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group px-5 py-2.5 bg-transparent hover:bg-white/10 text-white border border-white/30 font-headline text-xs font-semibold uppercase tracking-wider rounded-lg transition-all inline-flex items-center gap-2"
-                >
-                  <MessageSquare className="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
-                  <span>Direct Inquiry</span>
-                </a>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/contact"
+                    className="group px-5 py-2.5 bg-white hover:bg-zinc-100 text-[#0F172A] font-headline text-xs font-bold uppercase tracking-wider rounded-lg transition-all inline-flex items-center gap-2"
+                  >
+                    <span>Start a Conversation</span>
+                    <span className="inline-flex overflow-hidden">
+                      <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+                    </span>
+                  </Link>
+                  <a
+                    href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions%2C%20I%20would%20like%20to%20make%20a%20direct%20inquiry%20about%20your%20Visibility%20or%20Power%20solutions."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group px-5 py-2.5 bg-transparent hover:bg-white/10 text-white border border-white/30 font-headline text-xs font-semibold uppercase tracking-wider rounded-lg transition-all inline-flex items-center gap-2"
+                  >
+                    <span className="inline-flex overflow-hidden">
+                      <MessageSquare className="w-3.5 h-3.5 icon-fly" />
+                    </span>
+                    <span>Direct Inquiry</span>
+                  </a>
+                </div>
               </div>
-            </div>
 
-            {/* Right: VISIBILITY / POWER Typewriter Animation */}
-            <div className="lg:col-span-6 flex items-center lg:justify-end select-none">
-              <div
-                aria-label="Visibility and Power"
-                className="font-headline font-black uppercase tracking-tight text-white text-5xl sm:text-6xl md:text-7xl leading-none flex items-center min-h-[1.1em]"
-              >
-                <span>{displayedText}</span>
-                <span className="inline-block w-[4px] h-[0.85em] bg-[#3A6BC4] ml-2" />
+              {/* Right: VISIBILITY / POWER Typewriter Animation */}
+              <div className="lg:col-span-6 flex items-center lg:justify-end select-none">
+                <div
+                  aria-label="Visibility and Power"
+                  className="font-headline font-black uppercase tracking-tight text-white text-5xl sm:text-6xl md:text-7xl leading-none flex items-center min-h-[1.1em]"
+                >
+                  <span>{displayedText}</span>
+                  <span className="inline-block w-[4px] h-[0.85em] bg-[#3A6BC4] ml-2" />
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 3. BOTTOM DARK FOOTER INFO (Matching Reference Layout) */}
+      {/* 2. BOTTOM DARK FOOTER INFO (Matching Reference Layout) */}
       <div className="w-full bg-[#050608] text-zinc-400 pt-24 pb-12 -mt-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">

@@ -76,12 +76,14 @@ export default function PowerProductCard({
         {/* Dual Action Triggers */}
         <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center gap-2.5">
           <a
-            href="#hardware-requisition-form"
+            href="/contact"
             onClick={() => onSelectQuote?.(product.title)}
             className="group flex-1 py-2.5 px-4 text-xs font-headline font-semibold uppercase tracking-wider bg-[#1F4EAA] hover:bg-[#183D88] text-white rounded-lg flex items-center justify-center gap-2 transition-colors shadow-sm"
           >
             <span>Request Quote</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            <span className="inline-flex overflow-hidden">
+              <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+            </span>
           </a>
           <a
             href={whatsappUrl}
@@ -91,7 +93,9 @@ export default function PowerProductCard({
             className="group p-2.5 rounded-lg bg-transparent hover:bg-emerald-50 text-emerald-700 border border-emerald-600/50 transition-colors shrink-0"
             aria-label={`Direct Inquiry for ${product.title}`}
           >
-            <MessageSquare className="w-4 h-4 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
+            <span className="inline-flex overflow-hidden">
+              <MessageSquare className="w-4 h-4 icon-fly" />
+            </span>
           </a>
         </div>
       </div>

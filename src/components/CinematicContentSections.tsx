@@ -117,7 +117,7 @@ const clientTestimonials = [
     name: "Dr. Ngozi Okafor",
     role: "Medical Director, Abuja",
     quote:
-      "Our diagnostic lab runs 14 hours daily without diesel noise. The 10kVA LiFePO4 bank arrived crated, bench-tested, and ready for our facility engineer.",
+      "Our diagnostic lab runs 14 hours daily without diesel noise. The 10kVA custom battery bank arrived crated, bench-tested, and ready for our facility engineer.",
   },
   {
     company: "ZaraPay Micro",

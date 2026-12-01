@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     "web design Lagos",
     "visibility solutions Nigeria",
     "solar generators Nigeria",
-    "LiFePO4 battery Nigeria",
+    "custom lithium battery Nigeria",
     "pure sine wave inverters",
     "electric bikes Nigeria",
     "business branding ₦120000",

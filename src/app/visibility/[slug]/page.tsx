@@ -83,7 +83,9 @@ export default async function VisibilityServiceDetailPage({
               className="group px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
             >
               <span>Start This Engagement</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              <span className="inline-flex overflow-hidden">
+                <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+              </span>
             </Link>
             <a
               href={whatsappUrl}
@@ -91,7 +93,9 @@ export default async function VisibilityServiceDetailPage({
               rel="noopener noreferrer"
               className="group px-6 py-3.5 bg-transparent hover:bg-white/10 text-white border border-white/35 font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all flex items-center gap-2"
             >
-              <MessageSquare className="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
+              <span className="inline-flex overflow-hidden">
+                <MessageSquare className="w-3.5 h-3.5 icon-fly" />
+              </span>
               <span>Direct Inquiry</span>
             </a>
           </div>

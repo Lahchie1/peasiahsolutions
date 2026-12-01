@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { VisibilityPackage } from "@/lib/types";
 import { Check, X, ArrowRight, Clock, ShieldCheck } from "lucide-react";
 
@@ -127,15 +128,17 @@ export default function PackageCard({ pkg, onSelect }: PackageCardProps) {
             }`}
           >
             <span>Enquire on WhatsApp ({pkg.priceFormatted})</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            <span className="inline-flex overflow-hidden">
+              <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+            </span>
           </a>
 
-          <a
-            href="#intake-desk"
+          <Link
+            href="/contact"
             className="w-full py-2.5 px-4 text-xs font-mono uppercase tracking-wider text-center text-zinc-600 hover:text-brand-primary border border-zinc-200 hover:border-zinc-300 rounded-lg transition-colors bg-white"
           >
             Or Submit Project Specification
-          </a>
+          </Link>
         </div>
       </div>
     </div>

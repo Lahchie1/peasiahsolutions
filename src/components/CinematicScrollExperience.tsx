@@ -395,10 +395,12 @@ export default function CinematicScrollExperience() {
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/contact"
-                  className="pointer-events-auto px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
+                  className="group pointer-events-auto px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
                 >
                   <span>Start An Engagement</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span className="inline-flex overflow-hidden">
+                    <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+                  </span>
                 </Link>
                 <Link
                   href="/visibility"

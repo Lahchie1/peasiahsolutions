@@ -2,7 +2,6 @@ import React from "react";
 import Image from "next/image";
 import { POWER_PRODUCTS } from "@/lib/data";
 import PowerProductCard from "@/components/PowerProductCard";
-import PowerRequisitionForm from "@/components/PowerRequisitionForm";
 import ServiceBoundaryNotice from "@/components/ServiceBoundaryNotice";
 import ScrollSnapCarousel from "@/components/ScrollSnapCarousel";
 import {
@@ -48,11 +47,13 @@ export default function PowerPage() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href="#hardware-requisition-form"
+              href="/contact"
               className="group px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
             >
-              <span>Go to Requisition Form</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              <span>Request Hardware Quote</span>
+              <span className="inline-flex overflow-hidden">
+                <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+              </span>
             </a>
           </div>
         </div>
@@ -84,13 +85,6 @@ export default function PowerPage() {
               <PowerProductCard key={prod.id} product={prod} />
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* 4. GUIDED POWER REQUISITION DESK */}
-      <div className="w-full bg-white py-16 sm:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <PowerRequisitionForm />
         </div>
       </div>
     </div>

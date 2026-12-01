@@ -213,7 +213,9 @@ export default function Header() {
             }`}
             title="Direct Inquiry on WhatsApp"
           >
-            <MessageSquare className="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
+            <span className="inline-flex overflow-hidden">
+              <MessageSquare className="w-3.5 h-3.5 icon-fly" />
+            </span>
             <span>Direct Inquiry</span>
           </a>
 
@@ -222,7 +224,9 @@ export default function Header() {
             className="group inline-flex items-center gap-1.5 px-4 py-2 text-xs font-headline font-semibold uppercase tracking-wider text-white bg-[#1F4EAA] hover:bg-[#183D88] transition-all rounded-[8px] shadow-sm hover:shadow-[0_0_20px_rgba(31,78,170,0.4)]"
           >
             <span>Start A Conversation</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            <span className="inline-flex overflow-hidden">
+              <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+            </span>
           </Link>
         </div>
 
