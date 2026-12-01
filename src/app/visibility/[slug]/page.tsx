@@ -89,7 +89,7 @@ export default async function VisibilityServiceDetailPage({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
+              className="group px-6 py-3.5 bg-transparent hover:bg-white/10 text-white border border-white/35 font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all flex items-center gap-2"
             >
               <MessageSquare className="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
               <span>Direct Inquiry</span>

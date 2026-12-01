@@ -206,10 +206,10 @@ export default function Header() {
             href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions%2C%20I%20would%20like%20to%20make%20a%20direct%20inquiry%20about%20your%20Visibility%20or%20Power%20solutions."
             target="_blank"
             rel="noopener noreferrer"
-            className={`group inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono uppercase tracking-wider rounded-[8px] transition-all ${
+            className={`group inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono uppercase tracking-wider rounded-[8px] transition-all bg-transparent ${
               isOpaque
-                ? "text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100"
-                : "text-emerald-400 bg-emerald-950/30 border border-emerald-500/30 hover:bg-emerald-900/40"
+                ? "text-emerald-700 border border-emerald-600/40 hover:bg-emerald-50"
+                : "text-emerald-400 border border-emerald-400/40 hover:bg-white/10"
             }`}
             title="Direct Inquiry on WhatsApp"
           >

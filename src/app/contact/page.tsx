@@ -15,7 +15,7 @@ import {
   Layers,
   Zap,
 } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/data";
+import { POWER_PRODUCTS, SITE_CONFIG } from "@/lib/data";
 
 export default function ContactPage() {
   const [division, setDivision] = useState<"visibility" | "power">("visibility");
@@ -25,6 +25,10 @@ export default function ContactPage() {
     email: "",
     companyCity: "",
     budgetTier: "core-visibility",
+    productCategory: "Solar Generators (Modular)",
+    locationState: "Lagos State",
+    quantityOrCapacity: "1x 5kVA System / 48V 200Ah",
+    intendedUse: "Commercial Backup",
     projectBrief: "",
   });
 
@@ -48,8 +52,12 @@ export default function ContactPage() {
   };
 
   const handleWhatsAppDirect = () => {
+    const powerExtra =
+      division === "power"
+        ? `\n- Hardware Category: ${formData.productCategory}\n- Delivery State: ${formData.locationState}\n- Spec / Capacity: ${formData.quantityOrCapacity}\n- Intended Use: ${formData.intendedUse}`
+        : "";
     const text = encodeURIComponent(
-      `Peasiah Specification Brief:\n- Name: ${formData.fullName || "Client"}\n- Division: ${division.toUpperCase()} SOLUTIONS\n- Company/City: ${formData.companyCity || "N/A"}\n- Target Budget/Scale: ${formData.budgetTier}\n- Requirements: ${formData.projectBrief || "General enquiry"}`
+      `Peasiah Specification Brief:\n- Name: ${formData.fullName || "Client"}\n- Division: ${division.toUpperCase()} SOLUTIONS\n- Company/City: ${formData.companyCity || "N/A"}\n- Target Budget/Scale: ${formData.budgetTier}${powerExtra}\n- Requirements: ${formData.projectBrief || "General enquiry"}`
     );
     window.open(`https://wa.me/2348066726631?text=${text}`, "_blank");
   };
@@ -112,17 +120,11 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Direct Channels & Operational SLA (5 cols) */}
             <div className="lg:col-span-5 flex flex-col gap-5">
-              {/* SLA Header Card — Vibrant Royal Blue */}
+              {/* Priority Escalation Card — Vibrant Royal Blue */}
               <div className="bg-[#1F4EAA] text-white p-7 rounded-2xl border border-[#183D88] shadow-lg">
-                <div className="flex items-center justify-between pb-4 border-b border-white/15">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
-                    <span className="font-mono text-xs uppercase tracking-wider font-bold text-white">
-                      Instant Priority Escalation
-                    </span>
-                  </div>
-                  <span className="font-mono text-[10px] uppercase font-bold text-white bg-white/15 px-2.5 py-1 rounded-full">
-                    2–4 HOUR SLA
+                <div className="pb-4 border-b border-white/15">
+                  <span className="font-mono text-xs uppercase tracking-wider font-bold text-white">
+                    Instant Priority Escalation
                   </span>
                 </div>
                 <p className="text-sm text-blue-100 pt-4 leading-relaxed">
@@ -426,6 +428,116 @@ export default function ContactPage() {
                     </select>
                   </div>
 
+                  {/* Hardware Requisition & Delivery Schedule (Shown when Power Solutions is selected) */}
+                  {division === "power" && (
+                    <div className="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-4">
+                      <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
+                        <span className="font-headline text-xs uppercase font-bold text-[#0F172A] tracking-wider">
+                          Hardware Requisition &amp; Delivery Schedule
+                        </span>
+                        <span className="text-[11px] font-mono text-[#1F4EAA] font-semibold">
+                          Nationwide Delivery
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label
+                            htmlFor="productCategory"
+                            className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
+                          >
+                            Hardware Class <span className="text-red-600">*</span>
+                          </label>
+                          <select
+                            id="productCategory"
+                            name="productCategory"
+                            value={formData.productCategory}
+                            onChange={handleChange}
+                            className="w-full h-11 px-3.5 text-sm text-[#0F172A] bg-white border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15 cursor-pointer"
+                          >
+                            {POWER_PRODUCTS.map((p) => (
+                              <option key={p.id} value={p.title}>
+                                {p.title}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="locationState"
+                            className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
+                          >
+                            Delivery State <span className="text-red-600">*</span>
+                          </label>
+                          <select
+                            id="locationState"
+                            name="locationState"
+                            value={formData.locationState}
+                            onChange={handleChange}
+                            className="w-full h-11 px-3.5 text-sm text-[#0F172A] bg-white border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15 cursor-pointer"
+                          >
+                            {[
+                              "Lagos State",
+                              "Abuja FCT",
+                              "Rivers State",
+                              "Oyo State",
+                              "Ogun State",
+                              "Kano State",
+                              "Enugu State",
+                              "Other Nigerian State",
+                            ].map((st) => (
+                              <option key={st} value={st}>
+                                {st}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label
+                            htmlFor="quantityOrCapacity"
+                            className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
+                          >
+                            Quantity / Target Capacity
+                          </label>
+                          <input
+                            id="quantityOrCapacity"
+                            name="quantityOrCapacity"
+                            type="text"
+                            value={formData.quantityOrCapacity}
+                            onChange={handleChange}
+                            placeholder="e.g. 1x 5kVA / 48V 200Ah"
+                            className="w-full h-11 px-3.5 text-sm text-[#0F172A] placeholder:text-zinc-400 bg-white border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15"
+                          />
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="intendedUse"
+                            className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
+                          >
+                            Intended Application
+                          </label>
+                          <select
+                            id="intendedUse"
+                            name="intendedUse"
+                            value={formData.intendedUse}
+                            onChange={handleChange}
+                            className="w-full h-11 px-3.5 text-sm text-[#0F172A] bg-white border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15 cursor-pointer"
+                          >
+                            <option value="Commercial Backup">Commercial Backup</option>
+                            <option value="Residential / Home Office">Residential / Home Office</option>
+                            <option value="Fleet / Dispatch Operations">Fleet / Dispatch Operations</option>
+                            <option value="Medical / Lab Equipment">Medical / Lab Equipment</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                   <div>
                     <label
                       htmlFor="projectBrief"
@@ -458,7 +570,7 @@ export default function ContactPage() {
                     <button
                       type="button"
                       onClick={handleWhatsAppDirect}
-                      className="group w-full sm:w-auto py-3.5 px-5 text-xs font-headline font-semibold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm"
+                      className="group w-full sm:w-auto py-3.5 px-5 text-xs font-headline font-semibold uppercase tracking-wider bg-transparent hover:bg-emerald-50 text-emerald-700 border-2 border-emerald-600 rounded-lg flex items-center justify-center gap-2 transition-all"
                     >
                       <MessageSquare className="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
                       <span>Send via WhatsApp</span>

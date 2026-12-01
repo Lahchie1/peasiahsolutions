@@ -402,7 +402,7 @@ export default function CinematicScrollExperience() {
                 </Link>
                 <Link
                   href="/visibility"
-                  className="pointer-events-auto px-6 py-3.5 bg-black/40 hover:bg-black/60 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/20 transition-all backdrop-blur-sm"
+                  className="pointer-events-auto px-6 py-3.5 bg-transparent hover:bg-white/10 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/35 transition-all"
                 >
                   <span>Explore Solutions</span>
                 </Link>
@@ -444,13 +444,12 @@ export default function CinematicScrollExperience() {
                 <div
                   key={proof.stat}
                   style={{ transitionDelay: showProof ? proof.delay : "0ms" }}
-                  className={`hidden md:flex items-center gap-3 absolute ${proof.pos} px-4 py-3 rounded-xl bg-black/60 backdrop-blur-md border border-white/15 shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`hidden md:flex items-center gap-3 absolute ${proof.pos} px-4 py-3 rounded-xl bg-black/65 backdrop-blur-md border border-white/15 shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     showProof
                       ? "opacity-100 scale-100 translate-y-0"
                       : "opacity-0 scale-90 translate-y-3"
                   }`}
                 >
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
                   <div>
                     <p className="font-headline text-xs font-bold text-white leading-tight">
                       {proof.stat}

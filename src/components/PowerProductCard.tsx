@@ -88,7 +88,7 @@ export default function PowerProductCard({
             target="_blank"
             rel="noopener noreferrer"
             title={`Inquire about ${product.title} on WhatsApp`}
-            className="group p-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors shrink-0"
+            className="group p-2.5 rounded-lg bg-transparent hover:bg-emerald-50 text-emerald-700 border border-emerald-600/50 transition-colors shrink-0"
             aria-label={`Direct Inquiry for ${product.title}`}
           >
             <MessageSquare className="w-4 h-4 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
