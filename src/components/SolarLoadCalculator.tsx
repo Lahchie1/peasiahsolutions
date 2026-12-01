@@ -58,8 +58,15 @@ const PRESETS: Array<{
 export default function SolarLoadCalculator() {
   const [appliances, setAppliances] = useState<ApplianceItem[]>(DEFAULT_APPLIANCES);
   const [backupHours, setBackupHours] = useState<number>(8);
+  const [hoursInput, setHoursInput] = useState<string>("8");
   const [customName, setCustomName] = useState("");
   const [customWatts, setCustomWatts] = useState("");
+
+  const selectHours = (hr: number) => {
+    const clamped = Math.max(1, Math.min(24, Math.round(hr)));
+    setBackupHours(clamped);
+    setHoursInput(String(clamped));
+  };
 
   const updateQty = (id: string, delta: number) => {
     setAppliances((prev) =>
@@ -70,7 +77,7 @@ export default function SolarLoadCalculator() {
   };
 
   const applyPreset = (preset: (typeof PRESETS)[number]) => {
-    setBackupHours(preset.hours);
+    selectHours(preset.hours);
     setAppliances((prev) =>
       prev.map((item) => ({
         ...item,
@@ -80,7 +87,7 @@ export default function SolarLoadCalculator() {
   };
 
   const resetAll = () => {
-    setBackupHours(8);
+    selectHours(8);
     setAppliances(DEFAULT_APPLIANCES.map((item) => ({ ...item, qty: 0 })));
   };
 
@@ -124,39 +131,26 @@ export default function SolarLoadCalculator() {
     const panelCount =
       totalWatts === 0 ? 0 : Math.max(2, Math.ceil((dailyKwh * 1000) / (550 * 4.5 * 0.8)));
 
-    // Package cost estimate in NGN based on Solar Generator + Battery Bank + Panels
-    let baseMin = 0;
-    let baseMax = 0;
+    // Proportional package cost estimate in NGN so every appliance & hour change recalculates live
+    let estimateRange = "—";
     if (totalWatts > 0) {
+      let generatorCost = 580000;
       if (totalWatts > 4000) {
-        baseMin += 1850000;
-        baseMax += 2350000;
+        generatorCost = 1850000;
       } else if (totalWatts > 2200) {
-        baseMin += 950000;
-        baseMax += 1250000;
-      } else {
-        baseMin += 550000;
-        baseMax += 750000;
+        generatorCost = 980000;
       }
 
-      if (requiredBatteryKwh > 10.2) {
-        baseMin += 2100000;
-        baseMax += 2650000;
-      } else if (requiredBatteryKwh > 5.1) {
-        baseMin += 1350000;
-        baseMax += 1750000;
-      } else {
-        baseMin += 720000;
-        baseMax += 950000;
-      }
+      const loadScaling = totalWatts * 120;
+      const batteryCost = requiredBatteryKwh * 210000;
+      const panelCost = panelCount * 155000;
 
-      baseMin += panelCount * 145000;
-      baseMax += panelCount * 175000;
+      const rawTotal = generatorCost + loadScaling + batteryCost + panelCost;
+      const estMin = Math.round(rawTotal / 5000) * 5000;
+      const estMax = Math.round((rawTotal * 1.15) / 5000) * 5000;
+      const formatNaira = (val: number) => `₦${val.toLocaleString("en-NG")}`;
+      estimateRange = `${formatNaira(estMin)} – ${formatNaira(estMax)}`;
     }
-
-    const formatNaira = (val: number) => `₦${val.toLocaleString("en-NG")}`;
-    const estimateRange =
-      totalWatts > 0 ? `${formatNaira(baseMin)} – ${formatNaira(baseMax)}` : "—";
 
     return {
       totalWatts,
@@ -240,7 +234,7 @@ export default function SolarLoadCalculator() {
                   <button
                     key={hr}
                     type="button"
-                    onClick={() => setBackupHours(hr)}
+                    onClick={() => selectHours(hr)}
                     className={`py-2.5 rounded-lg text-xs font-mono font-bold transition-all ${
                       backupHours === hr
                         ? "bg-[#1F4EAA] text-white shadow-sm"
@@ -255,11 +249,21 @@ export default function SolarLoadCalculator() {
                     type="number"
                     min={1}
                     max={24}
-                    value={backupHours}
+                    value={hoursInput}
                     onChange={(e) => {
-                      const val = Number(e.target.value);
-                      if (!Number.isNaN(val)) {
-                        setBackupHours(Math.max(1, Math.min(24, val)));
+                      const raw = e.target.value;
+                      setHoursInput(raw);
+                      const num = Number(raw);
+                      if (raw !== "" && !Number.isNaN(num) && num >= 1) {
+                        setBackupHours(Math.min(24, Math.round(num)));
+                      }
+                    }}
+                    onBlur={() => {
+                      const num = Number(hoursInput);
+                      if (!hoursInput || Number.isNaN(num) || num < 1) {
+                        selectHours(1);
+                      } else {
+                        selectHours(num);
                       }
                     }}
                     aria-label="Custom backup hours"

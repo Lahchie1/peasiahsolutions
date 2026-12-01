@@ -329,7 +329,6 @@ export default function CinematicScrollExperience() {
               }}
             >
               <source src="/videos/hero-scrub.mp4" type="video/mp4" />
-              <source src="/videos/hero-image%20video.mp4" type="video/mp4" />
             </video>
 
             {/* CINEMATIC FLOOR VIGNETTE & CONCENTRIC ILLUMINATION RINGS */}
