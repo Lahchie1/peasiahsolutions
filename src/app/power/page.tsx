@@ -63,21 +63,17 @@ export default function PowerPage() {
       {/* 3. HARDWARE SPECIFICATION CATALOGUE (6 CATEGORIES) */}
       <div className="w-full bg-[#F8FAFC] py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
-                Build-on-Request Hardware
-              </h2>
-              <p className="mt-2 text-sm sm:text-base text-[#475569] max-w-2xl">
-                Every system is bench-tested before dispatch and delivered directly to any location
-                within Nigeria.
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xs uppercase bg-white px-3.5 py-2 rounded-full border border-[#E2E8F0] text-[#0F172A] font-semibold shadow-sm">
-                {POWER_PRODUCTS.length} HARDWARE CLASSES
-              </span>
-            </div>
+          <div className="flex flex-col gap-3 max-w-2xl mb-12">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold">
+              {POWER_PRODUCTS.length} Hardware Classes
+            </span>
+            <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
+              Build-on-Request Hardware
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              Every system is bench-tested before dispatch and delivered directly to any location
+              within Nigeria.
+            </p>
           </div>
 
           {/* 6 Products Clean Responsive Grid */}

@@ -124,7 +124,7 @@ export default function Footer() {
                   />
                 </Link>
                 <p className="text-xs text-zinc-400 leading-relaxed max-w-xs">
-                  Lagos Central Hub (Ikeja / Lekki Axis)
+                  Lagos Hub
                   <br />
                   Delivering across all 36 Nigerian states &amp; FCT.
                 </p>

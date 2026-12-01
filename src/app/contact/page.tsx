@@ -165,9 +165,6 @@ export default function ContactPage() {
                   >
                     08066726631
                   </a>
-                  <span className="text-xs font-mono text-slate-400">
-                    +234 806 672 6631
-                  </span>
                 </div>
 
                 <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-sm hover:shadow-md transition-shadow">
@@ -457,42 +454,24 @@ export default function ContactPage() {
                         </span>
                       </div>
 
-                      <div>
-                        <label
-                          htmlFor="productCategory"
-                          className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
-                        >
-                          Hardware Class <span className="text-red-600">*</span>
-                        </label>
-                        <CustomSelect
-                          id="productCategory"
-                          name="productCategory"
-                          value={formData.productCategory}
-                          placeholder="Select Hardware Class"
-                          options={POWER_PRODUCTS.map((p) => ({
-                            value: p.title,
-                            label: p.title,
-                          }))}
-                          onChange={(val) => handleSelectChange("productCategory", val)}
-                        />
-                      </div>
-
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label
-                            htmlFor="quantityOrCapacity"
+                            htmlFor="productCategory"
                             className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
                           >
-                            Quantity / Target Capacity
+                            Hardware Class <span className="text-red-600">*</span>
                           </label>
-                          <input
-                            id="quantityOrCapacity"
-                            name="quantityOrCapacity"
-                            type="text"
-                            value={formData.quantityOrCapacity}
-                            onChange={handleChange}
-                            placeholder="e.g. 1x 5kVA / 48V 200Ah"
-                            className="w-full h-11 px-3.5 text-sm text-[#0F172A] placeholder:text-zinc-400 bg-white border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15"
+                          <CustomSelect
+                            id="productCategory"
+                            name="productCategory"
+                            value={formData.productCategory}
+                            placeholder="Select Hardware Class"
+                            options={POWER_PRODUCTS.map((p) => ({
+                              value: p.title,
+                              label: p.title,
+                            }))}
+                            onChange={(val) => handleSelectChange("productCategory", val)}
                           />
                         </div>
 
@@ -535,16 +514,16 @@ export default function ContactPage() {
                       htmlFor="projectBrief"
                       className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
                     >
-                      Operational Brief &amp; Hardware Quantities <span className="text-red-600">*</span>
+                      Additional Info{" "}
+                      <span className="text-zinc-400 font-normal normal-case">(Optional)</span>
                     </label>
                     <textarea
                       id="projectBrief"
                       name="projectBrief"
                       rows={4}
-                      required
                       value={formData.projectBrief}
                       onChange={handleChange}
-                      placeholder="Detail your specifications, operational timeline, required deliverables, or battery capacity..."
+                      placeholder="Any extra details, preferred timeline, or questions (optional)..."
                       className="w-full p-3.5 text-sm text-[#0F172A] placeholder:text-zinc-400 bg-[#F8FAFC] border border-zinc-300 rounded-lg transition-all focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15 focus:bg-white resize-none"
                     />
                   </div>

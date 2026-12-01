@@ -61,16 +61,14 @@ export default function VisibilityPage() {
       {/* Visibility Service Divisions (5 Core Services from Landing Page) */}
       <div className="w-full bg-white py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
-                Visibility Service Divisions
-              </h2>
-              <p className="mt-2 text-sm sm:text-base text-[#475569] max-w-2xl">
-                Five specialized disciplines engineered to position your enterprise with authority
-                and measurable commercial reach.
-              </p>
-            </div>
+          <div className="flex flex-col gap-3 max-w-2xl mb-12">
+            <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
+              Visibility Service Divisions
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+              Five specialized disciplines engineered to position your enterprise with authority
+              and measurable commercial reach.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -122,13 +120,11 @@ export default function VisibilityPage() {
         className="w-full bg-[#F8FAFC] py-16 sm:py-24 border-b border-[#E2E8F0] scroll-mt-20"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
-                Locked Package Comparison
-              </h2>
-            </div>
-            <p className="text-sm text-[#475569] max-w-md leading-relaxed">
+          <div className="flex flex-col gap-3 max-w-2xl mb-12">
+            <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
+              Locked Package Comparison
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               Standardized corporate visibility systems designed for serious Nigerian
               business owners. Every single milestone is contract-locked.
             </p>

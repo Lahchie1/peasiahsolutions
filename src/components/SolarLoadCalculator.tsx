@@ -124,6 +124,40 @@ export default function SolarLoadCalculator() {
     const panelCount =
       totalWatts === 0 ? 0 : Math.max(2, Math.ceil((dailyKwh * 1000) / (550 * 4.5 * 0.8)));
 
+    // Package cost estimate in NGN based on Solar Generator + Battery Bank + Panels
+    let baseMin = 0;
+    let baseMax = 0;
+    if (totalWatts > 0) {
+      if (totalWatts > 4000) {
+        baseMin += 1850000;
+        baseMax += 2350000;
+      } else if (totalWatts > 2200) {
+        baseMin += 950000;
+        baseMax += 1250000;
+      } else {
+        baseMin += 550000;
+        baseMax += 750000;
+      }
+
+      if (requiredBatteryKwh > 10.2) {
+        baseMin += 2100000;
+        baseMax += 2650000;
+      } else if (requiredBatteryKwh > 5.1) {
+        baseMin += 1350000;
+        baseMax += 1750000;
+      } else {
+        baseMin += 720000;
+        baseMax += 950000;
+      }
+
+      baseMin += panelCount * 145000;
+      baseMax += panelCount * 175000;
+    }
+
+    const formatNaira = (val: number) => `₦${val.toLocaleString("en-NG")}`;
+    const estimateRange =
+      totalWatts > 0 ? `${formatNaira(baseMin)} – ${formatNaira(baseMax)}` : "—";
+
     return {
       totalWatts,
       dailyKwh: dailyKwh.toFixed(2),
@@ -131,6 +165,7 @@ export default function SolarLoadCalculator() {
       solarGenerator,
       batteryBuild,
       panelCount,
+      estimateRange,
     };
   }, [appliances, backupHours]);
 
@@ -140,53 +175,57 @@ export default function SolarLoadCalculator() {
     .join(", ");
 
   const whatsappUrl = `https://wa.me/2348066726631?text=${encodeURIComponent(
-    `Hello Peasiah Solutions, I used the Solar Load Calculator:\n- Total Load: ${results.totalWatts}W\n- Backup Duration: ${backupHours} Hours\n- Recommended Unit: ${results.solarGenerator}\n- Recommended Battery: ${results.batteryBuild}\n- Solar Panels: ${results.panelCount}x 550W\n- Appliances: ${activeItemsList || "Custom Setup"}`
+    `Hello Peasiah Solutions, I used the Solar Load Calculator:\n- Total Load: ${results.totalWatts}W\n- Backup Duration: ${backupHours} Hours\n- Recommended Unit: ${results.solarGenerator}\n- Recommended Battery: ${results.batteryBuild}\n- Solar Panels: ${results.panelCount}x 550W\n- Estimated Package Total: ${results.estimateRange}\n- Appliances: ${activeItemsList || "Custom Setup"}`
   )}`;
 
   return (
     <div id="solar-calculator" className="w-full bg-white py-16 sm:py-24 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold">
-              Solar Packages &amp; Sizing Tool
-            </span>
-            <h2 className="mt-2 font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
-              Solar Load Sizing Calculator
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#475569] max-w-2xl">
-              Select the appliances you want to power and your desired backup hours to get an
-              instant Solar Generator &amp; Custom Battery recommendation.
-            </p>
-          </div>
-
-          {/* Quick Presets */}
-          <div className="flex flex-wrap items-center gap-2">
-            {PRESETS.map((preset) => (
-              <button
-                key={preset.label}
-                type="button"
-                onClick={() => applyPreset(preset)}
-                className="px-3.5 py-2 rounded-lg text-xs font-headline font-semibold bg-[#F8FAFC] hover:bg-[#EBF2FF] text-[#0F172A] hover:text-[#1F4EAA] border border-[#E2E8F0] transition-colors"
-              >
-                {preset.label}
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={resetAll}
-              className="px-3 py-2 rounded-lg text-xs font-mono text-zinc-500 hover:text-[#0F172A] border border-[#E2E8F0] hover:bg-zinc-50 inline-flex items-center gap-1.5 transition-colors"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Clear</span>
-            </button>
-          </div>
+        {/* Vertical Section Header (Nothing on the side) */}
+        <div className="flex flex-col gap-3 max-w-2xl mb-10">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold">
+            Solar Packages &amp; Sizing Tool
+          </span>
+          <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
+            Solar Load Sizing Calculator
+          </h2>
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+            Select the appliances you want to power and your desired backup hours to get an
+            instant Solar Generator, Custom Battery, and cost estimate.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Appliance List + Backup Hours */}
+          {/* Left: Presets + Backup Hours + Appliance List */}
           <div className="lg:col-span-7 bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6">
-            {/* Backup Hours Selector */}
+            {/* Quick Presets (Above Desired Backup Duration) */}
+            <div className="pb-5 border-b border-[#E2E8F0]">
+              <span className="block text-xs font-mono uppercase tracking-wider font-bold text-[#0F172A] mb-3">
+                Quick Setup Presets
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => applyPreset(preset)}
+                    className="px-3.5 py-2 rounded-lg text-xs font-headline font-semibold bg-white hover:bg-[#EBF2FF] text-[#0F172A] hover:text-[#1F4EAA] border border-[#E2E8F0] transition-colors"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={resetAll}
+                  className="px-3 py-2 rounded-lg text-xs font-mono text-zinc-500 hover:text-[#0F172A] bg-white border border-[#E2E8F0] hover:bg-zinc-50 inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Clear</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Backup Hours Selector (Presets + Custom Input) */}
             <div className="pb-6 border-b border-[#E2E8F0]">
               <div className="flex items-center justify-between mb-3">
                 <label className="text-xs font-mono uppercase tracking-wider font-bold text-[#0F172A]">
@@ -196,7 +235,7 @@ export default function SolarLoadCalculator() {
                   {backupHours} Hours / Day
                 </span>
               </div>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                 {[4, 8, 12, 18, 24].map((hr) => (
                   <button
                     key={hr}
@@ -211,6 +250,26 @@ export default function SolarLoadCalculator() {
                     {hr}h
                   </button>
                 ))}
+                <div className="relative">
+                  <input
+                    type="number"
+                    min={1}
+                    max={24}
+                    value={backupHours}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      if (!Number.isNaN(val)) {
+                        setBackupHours(Math.max(1, Math.min(24, val)));
+                      }
+                    }}
+                    aria-label="Custom backup hours"
+                    placeholder="Custom"
+                    className="w-full h-full min-h-[38px] px-2.5 pr-6 text-xs font-mono font-bold text-center bg-white text-[#0F172A] border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15"
+                  />
+                  <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-zinc-400">
+                    h
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -360,6 +419,19 @@ export default function SolarLoadCalculator() {
                       : "—"}
                   </span>
                 </div>
+              </div>
+
+              {/* Estimated Package Total */}
+              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                <span className="text-[10px] font-mono uppercase text-emerald-300 block">
+                  Estimated Package Total
+                </span>
+                <span className="font-headline text-xl sm:text-2xl font-extrabold text-white mt-1 block">
+                  {results.estimateRange}
+                </span>
+                <span className="text-[11px] text-zinc-400 mt-1 block">
+                  Includes hardware build &amp; delivery (excludes installation).
+                </span>
               </div>
             </div>
 

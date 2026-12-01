@@ -252,15 +252,13 @@ export default function AboutPage() {
       {/* The Peasiah Protocol (3-Step Progression) */}
       <div className="w-full bg-[#F7F8FA] py-16 sm:py-24 border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <h2 className="font-headline text-3xl uppercase font-bold tracking-tight text-brand-text">
-                The Peasiah Protocol
-              </h2>
-            </div>
-            <span className="font-mono text-xs text-zinc-500 uppercase bg-white px-3 py-1.5 rounded border border-zinc-200">
-              GOVERNANCE SPECIFICATION: V3.4
+          <div className="flex flex-col gap-2 max-w-2xl mb-12">
+            <span className="font-mono text-xs text-zinc-500 uppercase font-bold tracking-wider">
+              Governance Specification: V3.4
             </span>
+            <h2 className="font-headline text-3xl uppercase font-bold tracking-tight text-brand-text">
+              The Peasiah Protocol
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
