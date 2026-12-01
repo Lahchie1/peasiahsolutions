@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   ChevronRight,
@@ -445,6 +446,34 @@ export default function CinematicScrollExperience() {
                   <span>Explore Solutions</span>
                 </Link>
               </div>
+
+              {/* Short Hero Testimonial + 3 Circular Profile Images */}
+              <div className="mt-8 flex flex-col items-center gap-3 max-w-xl mx-auto">
+                <div className="flex -space-x-2.5">
+                  {[
+                    "/images/avatars/client-1.jpg",
+                    "/images/avatars/client-2.jpg",
+                    "/images/avatars/client-3.jpg",
+                  ].map((src, i) => (
+                    <div
+                      key={src}
+                      className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#030303] ring-1 ring-white/25 bg-zinc-800 shadow-md"
+                    >
+                      <Image
+                        src={src}
+                        alt={`Peasiah client ${i + 1}`}
+                        fill
+                        sizes="36px"
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs sm:text-sm italic text-zinc-300/95 leading-relaxed text-center max-w-lg drop-shadow">
+                  &ldquo;Peasiah understood our vision and brought it to life. The creativity,
+                  attention to detail and professionalism made all the difference.&rdquo;
+                </p>
+              </div>
             </div>
 
             {/* ========================================================
@@ -452,26 +481,26 @@ export default function CinematicScrollExperience() {
                 ======================================================== */}
             {[
               {
-                stat: "50+ Enterprises Scaled",
+                stat: "20+ Forward Thinking Businesses",
                 sub: "Across all 36 Nigerian states",
                 pos: "top-[10%] left-4 lg:left-8",
                 delay: "200ms",
               },
               {
-                stat: "99.4% Hardware Uptime",
-                sub: "Bench-tested in Lagos",
+                stat: "Creative & Distinctive Designs",
+                sub: "Crafted for market authority",
                 pos: "top-[12%] right-4 lg:right-8",
                 delay: "340ms",
               },
               {
-                stat: "Sub-15 Min Response",
-                sub: "Direct engineer WhatsApp desk",
+                stat: "Quick response time",
+                sub: "Direct WhatsApp advisory desk",
                 pos: "bottom-[13%] left-4 lg:left-10",
                 delay: "480ms",
               },
               {
-                stat: "₦120,000 Fixed Floor",
-                sub: "Contract-locked milestones",
+                stat: "Result driven marketing",
+                sub: "Built for measurable growth",
                 pos: "bottom-[11%] right-4 lg:right-10",
                 delay: "620ms",
               },
