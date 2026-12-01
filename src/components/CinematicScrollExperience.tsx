@@ -38,8 +38,9 @@ export default function CinematicScrollExperience() {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const targetTimeRef = useRef<number>(0);
-  const rafId = useRef<number | null>(null);
+  const scrollRafRef = useRef<number | null>(null);
   const hasDispatchedResizeRef = useRef<boolean>(false);
+  const blobUrlRef = useRef<string | null>(null);
 
   const [scrollProgress, setScrollProgress] = useState(0);
   const [currentTimeSec, setCurrentTimeSec] = useState(0);
@@ -78,26 +79,18 @@ export default function CinematicScrollExperience() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Smooth video playback loop: syncs video.currentTime to targetTimeRef
-  const syncVideoTime = useCallback(() => {
+  // Seek cleanly without cancelling in-flight seeks (prevents frozen frames on live network)
+  const seekToTarget = useCallback(() => {
     const video = videoRef.current;
-    if (video && video.readyState >= 1) {
-      const target = targetTimeRef.current;
-      const diff = Math.abs(video.currentTime - target);
-
-      if (diff > 0.02) {
-        try {
-          if ("fastSeek" in video && typeof (video as any).fastSeek === "function") {
-            (video as any).fastSeek(target);
-          } else {
-            video.currentTime = target;
-          }
-        } catch {
-          video.currentTime = target;
-        }
+    if (!video || video.readyState < 1 || video.seeking) return;
+    const target = targetTimeRef.current;
+    if (Math.abs(video.currentTime - target) > 0.03) {
+      try {
+        video.currentTime = target;
+      } catch {
+        // Ignore if metadata is not yet ready
       }
     }
-    rafId.current = requestAnimationFrame(syncVideoTime);
   }, []);
 
   // Jump to specific scene when clicked on the HUD
@@ -119,85 +112,129 @@ export default function CinematicScrollExperience() {
     });
   };
 
-  // Scroll listener that updates target scrub position and transition progress
+  // Scroll listener that updates target scrub position and transition progress (rAF throttled)
   const handleScroll = useCallback(() => {
-    if (!containerRef.current) return;
+    if (scrollRafRef.current !== null) return;
+    scrollRafRef.current = requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      if (!containerRef.current) return;
 
-    const rect = containerRef.current.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
-    const totalScrollableDistance = containerRef.current.offsetHeight - windowHeight;
+      const rect = containerRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const totalScrollableDistance = containerRef.current.offsetHeight - windowHeight;
 
-    if (totalScrollableDistance <= 0) return;
+      if (totalScrollableDistance <= 0) return;
 
-    const scrolledFromTop = -rect.top;
-    const rawProgress = scrolledFromTop / totalScrollableDistance;
-    const clampedProgress = Math.min(1, Math.max(0, rawProgress));
+      const scrolledFromTop = -rect.top;
+      const rawProgress = scrolledFromTop / totalScrollableDistance;
+      const clampedProgress = Math.min(1, Math.max(0, rawProgress));
 
-    setScrollProgress(clampedProgress);
+      setScrollProgress(clampedProgress);
 
-    // Dispatch 'hero-resize-start' exactly once when resize begins at 88% scroll progress
-    if (clampedProgress >= 0.88 && !hasDispatchedResizeRef.current) {
-      hasDispatchedResizeRef.current = true;
-      window.dispatchEvent(new CustomEvent("hero-resize-start"));
-    }
-    // Reset the flag when user scrolls back up
-    if (clampedProgress < 0.85 && hasDispatchedResizeRef.current) {
-      hasDispatchedResizeRef.current = false;
-    }
-
-    // Map scroll progress to video time:
-    // From progress 0.0 to 0.88: video scrubs from 0s to 22.38s
-    // From progress 0.88 to 1.00: video stays at 22.38s while hero transitions/resizes into card width!
-    const videoProgress = Math.min(1, clampedProgress / 0.88);
-    const targetTime = videoProgress * TOTAL_VIDEO_DURATION;
-
-    targetTimeRef.current = targetTime;
-    setCurrentTimeSec(targetTime);
-
-    // Determine which heading window is active
-    let currentIdx = 0;
-    for (let i = 0; i < HEADING_WINDOWS.length; i++) {
-      if (targetTime >= HEADING_WINDOWS[i].startSec && targetTime <= HEADING_WINDOWS[i].endSec) {
-        currentIdx = i;
-        break;
+      // Dispatch 'hero-resize-start' exactly once when resize begins at 88% scroll progress
+      if (clampedProgress >= 0.88 && !hasDispatchedResizeRef.current) {
+        hasDispatchedResizeRef.current = true;
+        window.dispatchEvent(new CustomEvent("hero-resize-start"));
       }
-      if (targetTime < HEADING_WINDOWS[i].startSec) {
-        currentIdx = Math.max(0, i - 1);
-        break;
+      // Reset the flag when user scrolls back up
+      if (clampedProgress < 0.85 && hasDispatchedResizeRef.current) {
+        hasDispatchedResizeRef.current = false;
       }
-    }
-    if (targetTime >= HEADING_WINDOWS[HEADING_WINDOWS.length - 1].startSec) {
-      currentIdx = HEADING_WINDOWS.length - 1;
-    }
-    setActiveWindowIndex(currentIdx);
-  }, []);
 
-  // Video initialization and continuous sync loop
+      // Map scroll progress to video time:
+      // From progress 0.0 to 0.88: video scrubs from 0s to 22.38s
+      // From progress 0.88 to 1.00: video stays at 22.38s while hero transitions/resizes into card width!
+      const videoProgress = Math.min(1, clampedProgress / 0.88);
+      const targetTime = videoProgress * TOTAL_VIDEO_DURATION;
+
+      targetTimeRef.current = targetTime;
+      setCurrentTimeSec(targetTime);
+      seekToTarget();
+
+      // Determine which heading window is active
+      let currentIdx = 0;
+      for (let i = 0; i < HEADING_WINDOWS.length; i++) {
+        if (targetTime >= HEADING_WINDOWS[i].startSec && targetTime <= HEADING_WINDOWS[i].endSec) {
+          currentIdx = i;
+          break;
+        }
+        if (targetTime < HEADING_WINDOWS[i].startSec) {
+          currentIdx = Math.max(0, i - 1);
+          break;
+        }
+      }
+      if (targetTime >= HEADING_WINDOWS[HEADING_WINDOWS.length - 1].startSec) {
+        currentIdx = HEADING_WINDOWS.length - 1;
+      }
+      setActiveWindowIndex(currentIdx);
+    });
+  }, [seekToTarget]);
+
+  // Preload video into an in-memory Blob URL so all seeks are 100% local (zero network lag)
   useEffect(() => {
+    let cancelled = false;
     const video = videoRef.current;
-    if (video) {
+
+    const primeDecoder = () => {
+      if (!video) return;
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;
       video.setAttribute("playsinline", "true");
       video.setAttribute("webkit-playsinline", "true");
-      video.load();
+      // Unlock video decoder on mobile/Chrome without visibly playing
+      const p = video.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          video.pause();
+          seekToTarget();
+        }).catch(() => {
+          seekToTarget();
+        });
+      } else {
+        seekToTarget();
+      }
+    };
+
+    if (video) {
+      video.addEventListener("loadedmetadata", primeDecoder);
+      video.addEventListener("seeked", seekToTarget);
     }
 
-    rafId.current = requestAnimationFrame(syncVideoTime);
+    fetch("/videos/hero-scrub.mp4")
+      .then((res) => (res.ok ? res.blob() : null))
+      .then((blob) => {
+        if (cancelled || !blob || !video) return;
+        const url = URL.createObjectURL(blob);
+        blobUrlRef.current = url;
+        video.src = url;
+        video.load();
+      })
+      .catch(() => {
+        // Fallback to standard <source> streaming if fetch fails
+      });
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll, { passive: true });
     handleScroll();
 
     return () => {
+      cancelled = true;
+      if (video) {
+        video.removeEventListener("loadedmetadata", primeDecoder);
+        video.removeEventListener("seeked", seekToTarget);
+      }
+      if (blobUrlRef.current) {
+        URL.revokeObjectURL(blobUrlRef.current);
+        blobUrlRef.current = null;
+      }
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
-      if (rafId.current !== null) {
-        cancelAnimationFrame(rafId.current);
+      if (scrollRafRef.current !== null) {
+        cancelAnimationFrame(scrollRafRef.current);
       }
     };
-  }, [handleScroll, syncVideoTime]);
+  }, [handleScroll, seekToTarget]);
 
   // Calculate opacity and transform for an exact time window (in seconds)
   // When isLastHeading is true, heading 06 stays visible once faded in!
