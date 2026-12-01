@@ -77,7 +77,9 @@ export default function CustomSelect({
       {open && (
         <div
           role="listbox"
-          className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white border border-[#E2E8F0] rounded-xl shadow-xl py-1.5 max-h-60 overflow-y-auto animate-fade-in"
+          data-lenis-prevent
+          onWheel={(e) => e.stopPropagation()}
+          className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white border border-[#E2E8F0] rounded-xl shadow-xl py-1.5 max-h-60 overflow-y-auto overscroll-contain animate-fade-in"
         >
           <button
             type="button"

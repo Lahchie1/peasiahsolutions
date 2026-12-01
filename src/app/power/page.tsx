@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { POWER_PRODUCTS } from "@/lib/data";
 import PowerProductCard from "@/components/PowerProductCard";
+import SolarLoadCalculator from "@/components/SolarLoadCalculator";
 import ServiceBoundaryNotice from "@/components/ServiceBoundaryNotice";
 import ScrollSnapCarousel from "@/components/ScrollSnapCarousel";
 import {
@@ -87,6 +88,9 @@ export default function PowerPage() {
           </div>
         </div>
       </div>
+
+      {/* 4. SOLAR LOAD SIZING CALCULATOR */}
+      <SolarLoadCalculator />
     </div>
   );
 }

@@ -1,0 +1,395 @@
+"use client";
+
+import React, { useState, useMemo } from "react";
+import Link from "next/link";
+import {
+  Plus,
+  Minus,
+  RotateCcw,
+  Zap,
+  BatteryCharging,
+  Sun,
+  ArrowRight,
+  MessageSquare,
+} from "lucide-react";
+
+interface ApplianceItem {
+  id: string;
+  name: string;
+  watts: number;
+  qty: number;
+}
+
+const DEFAULT_APPLIANCES: ApplianceItem[] = [
+  { id: "led-bulb", name: "LED Light Bulbs", watts: 10, qty: 6 },
+  { id: "fan", name: "Standing / Ceiling Fans", watts: 60, qty: 2 },
+  { id: "laptop", name: "Laptops / Workstations", watts: 65, qty: 2 },
+  { id: "router", name: "Wi-Fi Router / Starlink", watts: 35, qty: 1 },
+  { id: "tv", name: "LED TV (43\" – 55\")", watts: 110, qty: 1 },
+  { id: "fridge", name: "Refrigerator", watts: 180, qty: 1 },
+  { id: "freezer", name: "Deep Freezer", watts: 250, qty: 0 },
+  { id: "ac-1hp", name: "1HP Inverter AC", watts: 900, qty: 0 },
+  { id: "ac-15hp", name: "1.5HP Inverter AC", watts: 1200, qty: 0 },
+  { id: "pos-cctv", name: "POS / Printer / CCTV", watts: 80, qty: 0 },
+];
+
+const PRESETS: Array<{
+  label: string;
+  hours: number;
+  quantities: Record<string, number>;
+}> = [
+  {
+    label: "Home Office",
+    hours: 8,
+    quantities: { "led-bulb": 6, fan: 2, laptop: 2, router: 1, tv: 1, fridge: 1 },
+  },
+  {
+    label: "Retail / Boutique",
+    hours: 10,
+    quantities: { "led-bulb": 8, fan: 3, laptop: 1, router: 1, fridge: 1, "pos-cctv": 2 },
+  },
+  {
+    label: "Clinic / Office",
+    hours: 12,
+    quantities: { "led-bulb": 10, fan: 4, laptop: 3, router: 1, fridge: 2, "ac-1hp": 1, "pos-cctv": 2 },
+  },
+];
+
+export default function SolarLoadCalculator() {
+  const [appliances, setAppliances] = useState<ApplianceItem[]>(DEFAULT_APPLIANCES);
+  const [backupHours, setBackupHours] = useState<number>(8);
+  const [customName, setCustomName] = useState("");
+  const [customWatts, setCustomWatts] = useState("");
+
+  const updateQty = (id: string, delta: number) => {
+    setAppliances((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, qty: Math.max(0, item.qty + delta) } : item
+      )
+    );
+  };
+
+  const applyPreset = (preset: (typeof PRESETS)[number]) => {
+    setBackupHours(preset.hours);
+    setAppliances((prev) =>
+      prev.map((item) => ({
+        ...item,
+        qty: preset.quantities[item.id] ?? 0,
+      }))
+    );
+  };
+
+  const resetAll = () => {
+    setBackupHours(8);
+    setAppliances(DEFAULT_APPLIANCES.map((item) => ({ ...item, qty: 0 })));
+  };
+
+  const addCustomAppliance = (e: React.FormEvent) => {
+    e.preventDefault();
+    const wattsNum = Number(customWatts);
+    if (!customName.trim() || !wattsNum || wattsNum <= 0) return;
+    setAppliances((prev) => [
+      ...prev,
+      {
+        id: `custom-${Date.now()}`,
+        name: customName.trim(),
+        watts: Math.round(wattsNum),
+        qty: 1,
+      },
+    ]);
+    setCustomName("");
+    setCustomWatts("");
+  };
+
+  const results = useMemo(() => {
+    const totalWatts = appliances.reduce((sum, item) => sum + item.watts * item.qty, 0);
+    const dailyKwh = (totalWatts * backupHours) / 1000;
+    const requiredBatteryKwh = dailyKwh * 1.2; // 20% reserve margin
+
+    let solarGenerator = "3kVA Modular Solar Generator";
+    if (totalWatts > 4000) {
+      solarGenerator = "10kVA Modular Solar Generator";
+    } else if (totalWatts > 2200) {
+      solarGenerator = "5kVA Modular Solar Generator";
+    }
+
+    let batteryBuild = "48V 100Ah Custom Battery Build (5.1 kWh)";
+    if (requiredBatteryKwh > 10.2) {
+      batteryBuild = "48V 300Ah Custom Battery Build (15.3 kWh)";
+    } else if (requiredBatteryKwh > 5.1) {
+      batteryBuild = "48V 200Ah Custom Battery Build (10.2 kWh)";
+    }
+
+    // Assuming ~4.5 peak sun hours/day in Nigeria with 550W panels at 80% efficiency
+    const panelCount =
+      totalWatts === 0 ? 0 : Math.max(2, Math.ceil((dailyKwh * 1000) / (550 * 4.5 * 0.8)));
+
+    return {
+      totalWatts,
+      dailyKwh: dailyKwh.toFixed(2),
+      requiredBatteryKwh: requiredBatteryKwh.toFixed(1),
+      solarGenerator,
+      batteryBuild,
+      panelCount,
+    };
+  }, [appliances, backupHours]);
+
+  const activeItemsList = appliances
+    .filter((a) => a.qty > 0)
+    .map((a) => `${a.qty}x ${a.name} (${a.watts}W)`)
+    .join(", ");
+
+  const whatsappUrl = `https://wa.me/2348066726631?text=${encodeURIComponent(
+    `Hello Peasiah Solutions, I used the Solar Load Calculator:\n- Total Load: ${results.totalWatts}W\n- Backup Duration: ${backupHours} Hours\n- Recommended Unit: ${results.solarGenerator}\n- Recommended Battery: ${results.batteryBuild}\n- Solar Panels: ${results.panelCount}x 550W\n- Appliances: ${activeItemsList || "Custom Setup"}`
+  )}`;
+
+  return (
+    <div id="solar-calculator" className="w-full bg-white py-16 sm:py-24 scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold">
+              Solar Packages &amp; Sizing Tool
+            </span>
+            <h2 className="mt-2 font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
+              Solar Load Sizing Calculator
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-[#475569] max-w-2xl">
+              Select the appliances you want to power and your desired backup hours to get an
+              instant Solar Generator &amp; Custom Battery recommendation.
+            </p>
+          </div>
+
+          {/* Quick Presets */}
+          <div className="flex flex-wrap items-center gap-2">
+            {PRESETS.map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => applyPreset(preset)}
+                className="px-3.5 py-2 rounded-lg text-xs font-headline font-semibold bg-[#F8FAFC] hover:bg-[#EBF2FF] text-[#0F172A] hover:text-[#1F4EAA] border border-[#E2E8F0] transition-colors"
+              >
+                {preset.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={resetAll}
+              className="px-3 py-2 rounded-lg text-xs font-mono text-zinc-500 hover:text-[#0F172A] border border-[#E2E8F0] hover:bg-zinc-50 inline-flex items-center gap-1.5 transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left: Appliance List + Backup Hours */}
+          <div className="lg:col-span-7 bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6">
+            {/* Backup Hours Selector */}
+            <div className="pb-6 border-b border-[#E2E8F0]">
+              <div className="flex items-center justify-between mb-3">
+                <label className="text-xs font-mono uppercase tracking-wider font-bold text-[#0F172A]">
+                  Desired Backup Duration
+                </label>
+                <span className="text-sm font-headline font-bold text-[#1F4EAA]">
+                  {backupHours} Hours / Day
+                </span>
+              </div>
+              <div className="grid grid-cols-5 gap-2">
+                {[4, 8, 12, 18, 24].map((hr) => (
+                  <button
+                    key={hr}
+                    type="button"
+                    onClick={() => setBackupHours(hr)}
+                    className={`py-2.5 rounded-lg text-xs font-mono font-bold transition-all ${
+                      backupHours === hr
+                        ? "bg-[#1F4EAA] text-white shadow-sm"
+                        : "bg-white text-[#475569] border border-[#E2E8F0] hover:border-[#1F4EAA]"
+                    }`}
+                  >
+                    {hr}h
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Appliances Grid */}
+            <div className="space-y-2.5">
+              <span className="block text-xs font-mono uppercase tracking-wider font-bold text-[#0F172A] mb-2">
+                Select Appliances
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {appliances.map((item) => {
+                  const isActive = item.qty > 0;
+                  return (
+                    <div
+                      key={item.id}
+                      className={`p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${
+                        isActive
+                          ? "bg-white border-[#1F4EAA]/40 shadow-sm"
+                          : "bg-white/60 border-[#E2E8F0]"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-sm font-semibold text-[#0F172A] truncate">
+                          {item.name}
+                        </p>
+                        <p className="text-[11px] font-mono text-[#64748B]">{item.watts}W each</p>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => updateQty(item.id, -1)}
+                          aria-label={`Decrease ${item.name}`}
+                          className="w-7 h-7 rounded-lg bg-[#F1F5F9] hover:bg-zinc-200 text-[#0F172A] flex items-center justify-center transition-colors"
+                        >
+                          <Minus className="w-3.5 h-3.5" />
+                        </button>
+                        <span className="w-6 text-center text-xs font-mono font-bold text-[#0F172A]">
+                          {item.qty}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => updateQty(item.id, 1)}
+                          aria-label={`Increase ${item.name}`}
+                          className="w-7 h-7 rounded-lg bg-[#1F4EAA] hover:bg-[#183D88] text-white flex items-center justify-center transition-colors"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Add Custom Appliance */}
+            <form
+              onSubmit={addCustomAppliance}
+              className="pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row gap-2.5"
+            >
+              <input
+                type="text"
+                value={customName}
+                onChange={(e) => setCustomName(e.target.value)}
+                placeholder="Custom appliance (e.g. Water Pump)"
+                className="flex-1 h-10 px-3.5 text-xs sm:text-sm bg-white border border-zinc-300 rounded-lg focus:outline-none focus:border-[#1F4EAA]"
+              />
+              <input
+                type="number"
+                min={1}
+                value={customWatts}
+                onChange={(e) => setCustomWatts(e.target.value)}
+                placeholder="Watts (e.g. 750)"
+                className="w-full sm:w-32 h-10 px-3.5 text-xs sm:text-sm bg-white border border-zinc-300 rounded-lg focus:outline-none focus:border-[#1F4EAA]"
+              />
+              <button
+                type="submit"
+                className="h-10 px-4 bg-[#0F172A] hover:bg-black text-white text-xs font-headline font-semibold uppercase tracking-wider rounded-lg transition-colors shrink-0"
+              >
+                + Add
+              </button>
+            </form>
+          </div>
+
+          {/* Right: Live Recommendation Panel */}
+          <div className="lg:col-span-5 bg-[#0B0F19] text-white rounded-2xl border border-white/10 p-6 sm:p-8 shadow-2xl lg:sticky lg:top-24">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[#3A6BC4] font-bold">
+              Recommended System
+            </span>
+            <h3 className="mt-1 font-headline text-2xl font-bold text-white">
+              Your Custom Power Setup
+            </h3>
+
+            {/* Live Totals */}
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
+                <span className="text-[11px] font-mono text-zinc-400 uppercase block">
+                  Total Load
+                </span>
+                <span className="font-headline text-2xl font-extrabold text-white mt-1 block">
+                  {results.totalWatts.toLocaleString()} W
+                </span>
+              </div>
+              <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
+                <span className="text-[11px] font-mono text-zinc-400 uppercase block">
+                  Daily Energy
+                </span>
+                <span className="font-headline text-2xl font-extrabold text-white mt-1 block">
+                  {results.dailyKwh} kWh
+                </span>
+              </div>
+            </div>
+
+            {/* Hardware Recommendations */}
+            <div className="mt-6 space-y-3">
+              <div className="p-4 rounded-xl bg-[#1F4EAA]/15 border border-[#1F4EAA]/35 flex items-start gap-3">
+                <Zap className="w-5 h-5 text-[#3A6BC4] shrink-0 mt-0.5" />
+                <div>
+                  <span className="text-[10px] font-mono uppercase text-zinc-400 block">
+                    Solar Generator Unit
+                  </span>
+                  <span className="text-sm font-bold text-white">
+                    {results.totalWatts > 0 ? results.solarGenerator : "Select appliances to size"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-3">
+                <BatteryCharging className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <div>
+                  <span className="text-[10px] font-mono uppercase text-zinc-400 block">
+                    Battery Bank (Lithium &amp; NMC)
+                  </span>
+                  <span className="text-sm font-bold text-white">
+                    {results.totalWatts > 0 ? results.batteryBuild : "—"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-3">
+                <Sun className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                <div>
+                  <span className="text-[10px] font-mono uppercase text-zinc-400 block">
+                    Suggested Solar Panels
+                  </span>
+                  <span className="text-sm font-bold text-white">
+                    {results.totalWatts > 0
+                      ? `${results.panelCount}x 550W Monocrystalline Panels`
+                      : "—"}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* CTAs — Filled vs Outlined hierarchy + icon-fly */}
+            <div className="mt-7 flex flex-col gap-3">
+              <Link
+                href="/contact"
+                className="group w-full py-3.5 px-5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all shadow-md"
+              >
+                <span>Request Quote for This Setup</span>
+                <span className="inline-flex overflow-hidden">
+                  <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+                </span>
+              </Link>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group w-full py-3.5 px-5 bg-transparent hover:bg-white/10 text-white border border-white/30 font-headline text-xs font-semibold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all"
+              >
+                <span className="inline-flex overflow-hidden">
+                  <MessageSquare className="w-3.5 h-3.5 icon-fly" />
+                </span>
+                <span>Send Sizing via WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -145,23 +145,13 @@ export default function VisibilityPage() {
       {/* Detailed Feature Comparison Matrix (Elevated Dark Architecture) */}
       <div className="w-full bg-white py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <h2 className="font-headline text-2xl sm:text-3xl uppercase font-bold tracking-tight text-[#0F172A]">
-                Detailed Feature Comparison Matrix
-              </h2>
-              <p className="text-sm text-[#475569] mt-1.5">
-                Side-by-side breakdown of deliverables and the practical business impact of each tier.
-              </p>
-            </div>
-            <div className="flex items-center gap-2 text-xs font-mono">
-              <span className="px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-semibold">
-                Core: ₦120,000
-              </span>
-              <span className="px-3 py-1.5 rounded-lg bg-[#1F4EAA] text-white font-semibold">
-                Growth: ₦180k–₦220k
-              </span>
-            </div>
+          <div className="mb-10">
+            <h2 className="font-headline text-2xl sm:text-3xl uppercase font-bold tracking-tight text-[#0F172A]">
+              Detailed Feature Comparison Matrix
+            </h2>
+            <p className="text-sm text-[#475569] mt-1.5">
+              Side-by-side breakdown of deliverables and the practical business impact of each tier.
+            </p>
           </div>
 
           <div className="w-full overflow-x-auto bg-[#0B0F19] text-zinc-200 rounded-2xl border border-white/10 shadow-2xl">

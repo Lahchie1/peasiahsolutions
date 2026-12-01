@@ -161,6 +161,7 @@ export default function Footer() {
                   { href: "/about", label: "About" },
                   { href: "/visibility", label: "Visibility" },
                   { href: "/power", label: "Power" },
+                  { href: "/power#solar-calculator", label: "Solar Packages" },
                   { href: "/work", label: "Works" },
                   { href: "/contact", label: "Contact" },
                 ].map((item) => (

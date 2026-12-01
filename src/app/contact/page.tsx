@@ -60,10 +60,10 @@ export default function ContactPage() {
   const handleWhatsAppDirect = () => {
     const powerExtra =
       division === "power"
-        ? `\n- Hardware Category: ${formData.productCategory}\n- Delivery State: ${formData.locationState}\n- Spec / Capacity: ${formData.quantityOrCapacity}\n- Intended Use: ${formData.intendedUse}`
+        ? `\n- Hardware Category: ${formData.productCategory || "Not specified"}\n- Delivery Location: ${formData.companyCity || "Not specified"}\n- Spec / Capacity: ${formData.quantityOrCapacity || "Not specified"}\n- Intended Use: ${formData.intendedUse || "Not specified"}`
         : "";
     const text = encodeURIComponent(
-      `Peasiah Specification Brief:\n- Name: ${formData.fullName || "Client"}\n- Division: ${division.toUpperCase()} SOLUTIONS\n- Company/City: ${formData.companyCity || "N/A"}\n- Target Budget/Scale: ${formData.budgetTier}${powerExtra}\n- Requirements: ${formData.projectBrief || "General enquiry"}`
+      `Peasiah Specification Brief:\n- Name: ${formData.fullName || "Client"}\n- Division: ${division.toUpperCase()} SOLUTIONS\n- Location: ${formData.companyCity || "N/A"}\n- Target Option: ${formData.budgetTier || "Not selected"}${powerExtra}\n- Requirements: ${formData.projectBrief || "General enquiry"}`
     );
     window.open(`https://wa.me/2348066726631?text=${text}`, "_blank");
   };
@@ -271,11 +271,10 @@ export default function ContactPage() {
                       <button
                         type="button"
                         onClick={() => handleDivisionChange("visibility")}
-                        className={`group p-4 rounded-lg border text-left flex flex-col gap-1 transition-all ${
-                          division === "visibility"
+                        className={`group p-4 rounded-lg border text-left flex flex-col gap-1 transition-all ${division === "visibility"
                             ? "border-[#1F4EAA] bg-[#EBF2FF] text-[#1F4EAA] font-semibold ring-2 ring-[#1F4EAA]/20"
                             : "border-zinc-200 bg-[#F8FAFC] hover:bg-zinc-100 text-zinc-700"
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-headline text-xs uppercase font-bold">
@@ -291,11 +290,10 @@ export default function ContactPage() {
                       <button
                         type="button"
                         onClick={() => handleDivisionChange("power")}
-                        className={`group p-4 rounded-lg border text-left flex flex-col gap-1 transition-all ${
-                          division === "power"
+                        className={`group p-4 rounded-lg border text-left flex flex-col gap-1 transition-all ${division === "power"
                             ? "border-[#0F172A] bg-[#0F172A] text-white font-semibold ring-2 ring-[#0F172A]/20"
                             : "border-zinc-200 bg-[#F8FAFC] hover:bg-zinc-100 text-zinc-700"
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center justify-between">
                           <span className="font-headline text-xs uppercase font-bold">
@@ -376,13 +374,18 @@ export default function ContactPage() {
                         htmlFor="companyCity"
                         className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
                       >
-                        Location <span className="text-red-600">*</span>
+                        {division === "power" ? "Delivery Location" : "Location"}{" "}
+                        <span className="text-red-600">*</span>
                       </label>
                       <CustomSelect
                         id="companyCity"
                         name="companyCity"
                         value={formData.companyCity}
-                        placeholder="Select Location"
+                        placeholder={
+                          division === "power"
+                            ? "Select Delivery Location"
+                            : "Select Location"
+                        }
                         options={NIGERIAN_STATES.map((st) => ({ value: st, label: st }))}
                         onChange={(val) => handleSelectChange("companyCity", val)}
                       />
@@ -409,37 +412,37 @@ export default function ContactPage() {
                       options={
                         division === "visibility"
                           ? [
-                              {
-                                value: "core-visibility",
-                                label: "Core Visibility: ₦120,000 Flat",
-                              },
-                              {
-                                value: "growth-visibility",
-                                label: "Growth Visibility: ₦180,000 to ₦220,000",
-                              },
-                              {
-                                value: "custom-enterprise",
-                                label: "Custom Enterprise: ₦250,000+",
-                              },
-                              {
-                                value: "under-120k",
-                                label: "Under ₦120,000 (Custom Scope)",
-                              },
-                            ]
+                            {
+                              value: "core-visibility",
+                              label: "Core Visibility: ₦120,000 Flat",
+                            },
+                            {
+                              value: "growth-visibility",
+                              label: "Growth Visibility: ₦180,000 to ₦220,000",
+                            },
+                            {
+                              value: "custom-enterprise",
+                              label: "Custom Enterprise: ₦250,000+",
+                            },
+                            {
+                              value: "under-120k",
+                              label: "Under ₦120,000 (Custom Scope)",
+                            },
+                          ]
                           : [
-                              {
-                                value: "power-hardware-low",
-                                label: "Commercial Power: ₦500,000 – ₦2,000,000",
-                              },
-                              {
-                                value: "power-hardware-high",
-                                label: "Institutional Power: ₦2,000,000 – ₦10,000,000+",
-                              },
-                              {
-                                value: "custom-quote",
-                                label: "Custom Solar & Battery Bank Quote",
-                              },
-                            ]
+                            {
+                              value: "power-hardware-low",
+                              label: "Commercial Power: ₦500,000 – ₦2,000,000",
+                            },
+                            {
+                              value: "power-hardware-high",
+                              label: "Institutional Power: ₦2,000,000 – ₦10,000,000+",
+                            },
+                            {
+                              value: "custom-quote",
+                              label: "Custom Solar & Battery Bank Quote",
+                            },
+                          ]
                       }
                       onChange={(val) => handleSelectChange("budgetTier", val)}
                     />
@@ -454,43 +457,24 @@ export default function ContactPage() {
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label
-                            htmlFor="productCategory"
-                            className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
-                          >
-                            Hardware Class <span className="text-red-600">*</span>
-                          </label>
-                          <CustomSelect
-                            id="productCategory"
-                            name="productCategory"
-                            value={formData.productCategory}
-                            placeholder="Select Hardware Class"
-                            options={POWER_PRODUCTS.map((p) => ({
-                              value: p.title,
-                              label: p.title,
-                            }))}
-                            onChange={(val) => handleSelectChange("productCategory", val)}
-                          />
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="locationState"
-                            className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
-                          >
-                            Delivery State <span className="text-red-600">*</span>
-                          </label>
-                          <CustomSelect
-                            id="locationState"
-                            name="locationState"
-                            value={formData.locationState}
-                            placeholder="Select Delivery State"
-                            options={NIGERIAN_STATES.map((st) => ({ value: st, label: st }))}
-                            onChange={(val) => handleSelectChange("locationState", val)}
-                          />
-                        </div>
+                      <div>
+                        <label
+                          htmlFor="productCategory"
+                          className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5"
+                        >
+                          Hardware Class <span className="text-red-600">*</span>
+                        </label>
+                        <CustomSelect
+                          id="productCategory"
+                          name="productCategory"
+                          value={formData.productCategory}
+                          placeholder="Select Hardware Class"
+                          options={POWER_PRODUCTS.map((p) => ({
+                            value: p.title,
+                            label: p.title,
+                          }))}
+                          onChange={(val) => handleSelectChange("productCategory", val)}
+                        />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
