@@ -25,69 +25,32 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="w-full flex flex-col">
-      {/* Top Ledger Status Bar */}
-      <section className="w-full bg-[#16181B] text-zinc-300 py-2.5 px-4 sm:px-6 lg:px-8 border-b border-[#25282C] text-xs font-mono">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="text-white font-bold uppercase tracking-wider">
-              INSTITUTIONAL DOSSIER // REF: PEAS-CORP-2025
-            </span>
-            <span className="text-zinc-600">•</span>
-            <span className="text-zinc-400">OPERATING JURISDICTION: NIGERIA</span>
-          </div>
-          <div className="flex items-center gap-4 text-zinc-400">
-            <span>DISPATCH CORRIDORS: IKEJA / LEKKI, LAGOS</span>
-            <span className="text-zinc-600 hidden sm:inline">•</span>
-            <span className="text-emerald-400 font-semibold">RC VERIFIED</span>
-          </div>
-        </div>
-      </section>
 
-      {/* Hero Section */}
-      <section className="w-full bg-white border-b border-brand-border py-12 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-8 flex flex-col gap-4">
-              <div className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold">
-                OPERATIONAL DOCTRINE &amp; INSTITUTIONAL OVERVIEW
-              </div>
-              <h1 className="font-headline text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-brand-text leading-[1.05]">
-                Built on Precision.
-                <br />
-                <span className="text-brand-primary">Grounded in Integrity.</span>
-              </h1>
-              <p className="text-base sm:text-xl text-zinc-600 max-w-2xl leading-relaxed">
-                We eliminate the chaos of unreliable freelancing and vague hardware supply,
-                delivering unambiguous outcomes for ambitious Nigerian enterprises.
-              </p>
-            </div>
-
-            {/* Metrics Sidebar */}
-            <div className="lg:col-span-4 bg-zinc-50 border border-brand-border p-6 rounded-sm flex flex-col gap-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-bold block mb-1">
-                INSTITUTIONAL METRICS
-              </span>
-              <div className="space-y-2 text-xs font-mono">
-                <div className="p-3 bg-white rounded border border-zinc-200 flex items-center justify-between">
-                  <span className="text-zinc-500">Nationwide Reach:</span>
-                  <span className="font-bold text-zinc-900 text-sm">36 States + FCT</span>
-                </div>
-                <div className="p-3 bg-white rounded border border-zinc-200 flex items-center justify-between">
-                  <span className="text-zinc-500">Visibility Baseline:</span>
-                  <span className="font-bold text-brand-primary text-sm">₦120,000 Flat</span>
-                </div>
-                <div className="p-3 bg-white rounded border border-zinc-200 flex items-center justify-between">
-                  <span className="text-zinc-500">Legal Corporate Entity:</span>
-                  <span className="font-bold text-zinc-900">RC Registered</span>
-                </div>
-              </div>
-            </div>
-          </div>
+      {/* Hero Section (Aligned with Landing Page Hero) */}
+      <div className="relative w-full bg-[#030303] text-white overflow-hidden py-24 sm:py-32">
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[70vw] max-w-4xl h-[45vh] rounded-full opacity-50"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 10%, rgba(255, 255, 255, 0.22) 0%, rgba(31, 78, 170, 0.18) 35%, transparent 70%)",
+            filter: "blur(40px)",
+          }}
+        />
+        <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 text-center flex flex-col items-center">
+          <h1 className="font-headline text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white leading-[1.05]">
+            Built on Precision.
+            <br />
+            <span className="text-[#3A6BC4]">Grounded in Integrity.</span>
+          </h1>
+          <p className="mt-6 text-base sm:text-xl text-zinc-200 font-light max-w-2xl leading-relaxed">
+            We eliminate the chaos of unreliable freelancing and vague hardware supply,
+            delivering unambiguous outcomes for ambitious Nigerian enterprises.
+          </p>
         </div>
-      </section>
+      </div>
 
       {/* High-Tech Headquarters & Facility Showcase */}
-      <section className="w-full bg-[#F7F8FA] py-16 sm:py-24 border-b border-brand-border">
+      <div className="w-full bg-[#F7F8FA] py-16 sm:py-24 border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border border-brand-border bg-white rounded-sm overflow-hidden shadow-subtle">
             <div className="lg:col-span-7 relative min-h-[340px] sm:min-h-[420px] bg-zinc-900">
@@ -164,15 +127,12 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Strategic Focus: The Two Pillars */}
-      <section className="w-full bg-white py-16 sm:py-24 border-b border-brand-border">
+      <div className="w-full bg-white py-16 sm:py-24 border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <span className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold block mb-1">
-              STRATEGIC ARCHITECTURE
-            </span>
             <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-brand-text">
               Our Two Distinct Pillars
             </h2>
@@ -188,9 +148,6 @@ export default function AboutPage() {
             <div className="p-8 bg-zinc-50 border border-brand-border rounded-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between pb-3 border-b border-zinc-200 mb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold">
-                    PILLAR 01 // DIGITAL SYSTEMS (PRIMARY)
-                  </span>
                   <span className="font-headline text-2xl font-bold text-zinc-400">01</span>
                 </div>
                 <h3 className="font-headline text-2xl font-bold uppercase tracking-tight text-brand-text mb-3">
@@ -242,9 +199,6 @@ export default function AboutPage() {
             <div className="p-8 bg-zinc-50 border border-brand-border rounded-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between pb-3 border-b border-zinc-200 mb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-600 font-bold">
-                    PILLAR 02 // PHYSICAL GRID (SECONDARY)
-                  </span>
                   <span className="font-headline text-2xl font-bold text-zinc-400">02</span>
                 </div>
                 <h3 className="font-headline text-2xl font-bold uppercase tracking-tight text-brand-text mb-3">
@@ -293,16 +247,13 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* The Peasiah Protocol (3-Step Progression) */}
-      <section className="w-full bg-[#F7F8FA] py-16 sm:py-24 border-b border-brand-border">
+      <div className="w-full bg-[#F7F8FA] py-16 sm:py-24 border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <span className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold block mb-1">
-                STANDARD OPERATING PROCEDURE
-              </span>
               <h2 className="font-headline text-3xl uppercase font-bold tracking-tight text-brand-text">
                 The Peasiah Protocol
               </h2>
@@ -339,16 +290,13 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Bottom CTA Block */}
-      <section className="w-full bg-white py-16 sm:py-24">
+      <div className="w-full bg-white py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="p-8 sm:p-12 border-2 border-brand-primary rounded-sm flex flex-col lg:flex-row items-center justify-between gap-8 bg-brand-primary-pale/30">
             <div className="flex flex-col gap-2 max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold">
-                READY TO ENGAGE?
-              </span>
               <h2 className="font-headline text-3xl sm:text-4xl uppercase font-bold tracking-tight text-brand-text">
                 Work with us today.
               </h2>
@@ -376,7 +324,7 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

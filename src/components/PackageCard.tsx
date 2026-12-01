@@ -31,14 +31,6 @@ export default function PackageCard({ pkg, onSelect }: PackageCardProps) {
         <span>
           {isGrowth ? "TIER 02 // GROWTH PLATFORM" : "TIER 01 // CORE SPECIFICATION"}
         </span>
-        {isGrowth ? (
-          <span className="flex items-center gap-1 bg-white text-brand-primary px-2 py-0.5 rounded text-[10px] font-bold">
-            <Check className="w-3 h-3 stroke-[3]" />
-            RECOMMENDED
-          </span>
-        ) : (
-          <span className="text-[10px] text-zinc-600 font-medium">ESSENTIAL MARKET ENTRY</span>
-        )}
       </div>
 
       <div className="p-6 sm:p-8 flex-1 flex flex-col">
@@ -74,7 +66,7 @@ export default function PackageCard({ pkg, onSelect }: PackageCardProps) {
               {pkg.priceSubtext}
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-700 bg-white px-2.5 py-1 rounded border border-zinc-200">
+          <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-600">
             <Clock className="w-3.5 h-3.5 text-brand-primary" />
             <span>{pkg.turnaround}</span>
           </div>
@@ -128,19 +120,19 @@ export default function PackageCard({ pkg, onSelect }: PackageCardProps) {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={`w-full py-3.5 px-4 text-xs font-headline font-semibold uppercase tracking-wider flex items-center justify-center gap-2 rounded-sm transition-colors ${
+            className={`group w-full py-3.5 px-4 text-xs font-headline font-semibold uppercase tracking-wider flex items-center justify-center gap-2 rounded-lg transition-all ${
               isGrowth
                 ? "bg-brand-primary hover:bg-brand-primary-dark text-white shadow-sm"
                 : "bg-zinc-800 hover:bg-black text-white"
             }`}
           >
             <span>Enquire on WhatsApp ({pkg.priceFormatted})</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
 
           <a
             href="#intake-desk"
-            className="w-full py-2.5 px-4 text-xs font-mono uppercase tracking-wider text-center text-zinc-600 hover:text-brand-primary border border-zinc-200 hover:border-zinc-300 rounded-sm transition-colors bg-white"
+            className="w-full py-2.5 px-4 text-xs font-mono uppercase tracking-wider text-center text-zinc-600 hover:text-brand-primary border border-zinc-200 hover:border-zinc-300 rounded-lg transition-colors bg-white"
           >
             Or Submit Project Specification
           </a>

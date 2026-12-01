@@ -9,6 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        cinematic: {
+          bg: "#030303",
+          matte: "#080808",
+          charcoal: "#121212",
+          card: "#0d0d0e",
+          border: "#1f1f22",
+          "border-subtle": "#161618",
+          gold: "#D6A83F",
+          "gold-light": "#E7C76B",
+          "gold-pale": "rgba(214, 168, 63, 0.12)",
+          ivory: "#F5F0E6",
+          silver: "#E5E7EB",
+          muted: "#88888C",
+        },
         brand: {
           primary: "#1F4EAA",
           "primary-dark": "#183D88",
@@ -36,7 +50,7 @@ const config: Config = {
       fontFamily: {
         headline: ["var(--font-sora)", "system-ui", "sans-serif"],
         body: ["var(--font-hanken)", "system-ui", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "monospace"],
+        mono: ["var(--font-hanken)", "system-ui", "sans-serif"],
       },
       boxShadow: {
         subtle: "0 1px 2px 0 rgba(0, 0, 0, 0.03)",

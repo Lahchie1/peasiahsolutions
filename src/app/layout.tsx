@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Sora, Hanken_Grotesk, Geist_Mono } from "next/font/google";
+import { Sora, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import SmoothScroll from "@/components/SmoothScroll";
+import PageTransitionCurtain from "@/components/PageTransitionCurtain";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -17,13 +19,6 @@ const hankenGrotesk = Hanken_Grotesk({
   variable: "--font-hanken",
   display: "swap",
   weight: ["400", "500", "600", "700"],
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -77,7 +72,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#1F4EAA",
+  themeColor: "#030303",
 };
 
 export default function RootLayout({
@@ -88,13 +83,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${hankenGrotesk.variable} ${geistMono.variable}`}
+      className={`${sora.variable} ${hankenGrotesk.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-white text-brand-text font-body antialiased selection:bg-brand-primary selection:text-white">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppFloat />
+      <body className="min-h-screen flex flex-col bg-[#030303] text-zinc-100 font-body antialiased selection:bg-[#D6A83F] selection:text-black">
+        <SmoothScroll>
+          <PageTransitionCurtain />
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <WhatsAppFloat />
+        </SmoothScroll>
       </body>
     </html>
   );

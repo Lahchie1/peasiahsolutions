@@ -12,7 +12,7 @@ export default function PrivacyNoticePage() {
   return (
     <div className="w-full flex flex-col bg-white">
       {/* Top Banner */}
-      <section className="w-full bg-[#16181B] text-zinc-300 py-2.5 px-4 sm:px-6 lg:px-8 border-b border-[#25282C] text-xs font-mono">
+      <div className="w-full bg-[#16181B] text-zinc-300 py-2.5 px-4 sm:px-6 lg:px-8 border-b border-[#25282C] text-xs font-mono">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-brand-primary"></span>
@@ -22,7 +22,7 @@ export default function PrivacyNoticePage() {
           </div>
           <span className="text-zinc-400">JURISDICTION: NIGERIA</span>
         </div>
-      </section>
+      </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
         <Link
@@ -41,7 +41,7 @@ export default function PrivacyNoticePage() {
         </p>
 
         <div className="prose prose-zinc max-w-none space-y-6 text-sm text-zinc-700 leading-relaxed">
-          <section>
+          <div>
             <h2 className="font-headline text-lg uppercase font-bold text-brand-text mb-2">
               1. Introduction &amp; Commitment
             </h2>
@@ -51,9 +51,9 @@ export default function PrivacyNoticePage() {
               and are committed to handling all personal and business inquiries with complete
               confidentiality and institutional rigor.
             </p>
-          </section>
+          </div>
 
-          <section>
+          <div>
             <h2 className="font-headline text-lg uppercase font-bold text-brand-text mb-2">
               2. Data Collected &amp; Transient Handling
             </h2>
@@ -76,9 +76,9 @@ export default function PrivacyNoticePage() {
               <code>info@peasiahsolutions.com.ng</code> and followed up via authenticated
               channels.
             </p>
-          </section>
+          </div>
 
-          <section>
+          <div>
             <h2 className="font-headline text-lg uppercase font-bold text-brand-text mb-2">
               3. No Financial or Cardholder Data Collected
             </h2>
@@ -88,9 +88,9 @@ export default function PrivacyNoticePage() {
               corporate bank invoices or secure commercial settlement links provided after
               contract execution.
             </p>
-          </section>
+          </div>
 
-          <section>
+          <div>
             <h2 className="font-headline text-lg uppercase font-bold text-brand-text mb-2">
               4. Service Boundary &amp; Customer Information Protection
             </h2>
@@ -100,9 +100,9 @@ export default function PrivacyNoticePage() {
               Peasiah Solutions engineering and procurement personnel to formulate project
               proposals and coordinate crated logistics dispatch.
             </p>
-          </section>
+          </div>
 
-          <section>
+          <div>
             <h2 className="font-headline text-lg uppercase font-bold text-brand-text mb-2">
               5. Communications &amp; Data Rights
             </h2>
@@ -129,7 +129,7 @@ export default function PrivacyNoticePage() {
               </div>
               <div>Headquarters: Lagos State, Nigeria</div>
             </div>
-          </section>
+          </div>
         </div>
       </div>
     </div>

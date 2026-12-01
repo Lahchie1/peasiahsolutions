@@ -23,12 +23,10 @@ export default function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
       {/* Top Ledger Header Ribbon */}
       <div className="bg-zinc-100 px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-zinc-200">
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-3 flex-wrap">
             <span
-              className={`px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider rounded ${
-                isPower
-                  ? "bg-zinc-800 text-white"
-                  : "bg-brand-primary text-white"
+              className={`text-xs font-mono font-bold uppercase tracking-wider ${
+                isPower ? "text-zinc-900" : "text-brand-primary"
               }`}
             >
               {caseStudy.packageUsed}
@@ -37,8 +35,8 @@ export default function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
               REF: {caseStudy.engagementRef}
             </span>
             {caseStudy.isIllustrative && (
-              <span className="text-[10px] font-mono uppercase bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded">
-                Illustrative Case Example
+              <span className="text-[11px] font-mono uppercase text-amber-800">
+                (Illustrative Case Example)
               </span>
             )}
           </div>
@@ -53,8 +51,8 @@ export default function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 self-start md:self-auto bg-white p-2.5 rounded border border-zinc-200">
-          <div className="flex flex-col text-left md:text-right">
+        <div className="flex items-center gap-4 self-start md:self-auto text-left md:text-right">
+          <div className="flex flex-col">
             <span className="text-[10px] font-mono text-zinc-500 uppercase">
               Turnaround / Bench Time
             </span>
@@ -138,9 +136,8 @@ export default function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
         {/* Step 1: Challenge */}
         <div className="p-6 bg-zinc-50 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-zinc-500 font-bold mb-2">
-              <span className="w-1.5 h-1.5 bg-zinc-500 rounded-full"></span>
-              <span>01 / Operational Challenge</span>
+            <div className="font-mono text-xs uppercase tracking-wider text-zinc-500 font-bold mb-2">
+              01 / Operational Challenge
             </div>
             <h4 className="font-headline text-base uppercase font-bold text-brand-text mb-2">
               {caseStudy.challenge.headline}
@@ -157,9 +154,8 @@ export default function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
         {/* Step 2: Scope Delivered */}
         <div className="p-6 bg-white flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-brand-primary font-bold mb-2">
-              <span className="w-1.5 h-1.5 bg-brand-primary rounded-full"></span>
-              <span>02 / Scope Delivered by Peasiah</span>
+            <div className="font-mono text-xs uppercase tracking-wider text-brand-primary font-bold mb-2">
+              02 / Scope Delivered by Peasiah
             </div>
             <h4 className="font-headline text-base uppercase font-bold text-brand-text mb-2">
               {caseStudy.scopeDelivered.headline}
@@ -181,9 +177,8 @@ export default function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
         {/* Step 3: Verified Outcome & Evidence */}
         <div className="p-6 bg-zinc-50 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-emerald-700 font-bold mb-2">
-              <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full"></span>
-              <span>03 / Verified Outcome & Evidence</span>
+            <div className="font-mono text-xs uppercase tracking-wider text-emerald-700 font-bold mb-2">
+              03 / Verified Outcome &amp; Evidence
             </div>
             <div className="font-headline text-2xl font-bold text-emerald-700 mb-1">
               {caseStudy.outcomeAndEvidence.metricValue}

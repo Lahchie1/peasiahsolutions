@@ -1,227 +1,230 @@
-import React from "react";
+"use client";
+
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { SITE_CONFIG } from "@/lib/data";
-import {
-  MessageSquare,
-  Mail,
-  Phone,
-  MapPin,
-  ShieldCheck,
-  AlertTriangle,
-  ArrowUpRight,
-} from "lucide-react";
+import Image from "next/image";
+import { SITE_CONFIG, VISIBILITY_SERVICES } from "@/lib/data";
+import { ArrowRight, ArrowUp, ArrowUpRight, MessageSquare } from "lucide-react";
+
+const TYPEWRITER_WORDS = ["VISIBILITY", "POWER"];
 
 export default function Footer() {
+  const [wordIndex, setWordIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("VISIBILITY");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentWord = TYPEWRITER_WORDS[wordIndex];
+
+    let timeout: ReturnType<typeof setTimeout>;
+    if (!isDeleting && displayedText === currentWord) {
+      timeout = setTimeout(() => setIsDeleting(true), 1800);
+    } else if (isDeleting && displayedText === "") {
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setWordIndex((prev) => (prev + 1) % TYPEWRITER_WORDS.length);
+      }, 280);
+    } else {
+      const speed = isDeleting ? 65 : 105;
+      timeout = setTimeout(() => {
+        setDisplayedText((prev) =>
+          isDeleting
+            ? currentWord.slice(0, prev.length - 1)
+            : currentWord.slice(0, prev.length + 1)
+        );
+      }, speed);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [displayedText, isDeleting, wordIndex]);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="w-full bg-[#121315] text-[#ECEEF1] border-t border-[#25282C]">
-      {/* Top Pre-Footer Boundary Assurance Banner */}
-      <div className="border-b border-[#25282C] bg-[#16181B] py-4 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs font-mono">
-          <div className="flex items-center gap-2 text-amber-400">
-            <AlertTriangle className="w-4 h-4 shrink-0" />
-            <span className="font-semibold uppercase tracking-wider">
-              Service Boundary Notice:
-            </span>
-            <span className="text-zinc-300">
-              Power hardware is supplied & shipped crated nationwide. Peasiah does{" "}
-              <strong className="text-white underline decoration-amber-400">
-                NOT
-              </strong>{" "}
-              provide on-site installation, wiring, or mounting services.
-            </span>
-          </div>
-          <div className="flex items-center gap-2 text-zinc-400 shrink-0">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>RC Verified Nigerian Enterprise</span>
+    <footer className="w-full overflow-hidden">
+      {/* Dark Typewriter Architectural Band */}
+      <div className="w-full bg-[#0B0B0C] pt-16 sm:pt-20 overflow-hidden flex items-end justify-center select-none">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex justify-center">
+          <div
+            aria-label="Visibility and Power"
+            className="font-headline font-black uppercase tracking-tight text-[#F5F4F0] text-[15vw] sm:text-[13vw] lg:text-[138px] leading-[0.78] -mb-1 sm:-mb-2 whitespace-nowrap min-h-[0.82em] flex items-end"
+          >
+            <span>{displayedText}</span>
+            <span className="inline-block w-[0.06em] h-[0.75em] bg-[#1F4EAA] ml-2 mb-[0.04em] animate-pulse" />
           </div>
         </div>
       </div>
 
-      {/* Main Footer Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 pb-12 border-b border-[#25282C]">
-          {/* Brand Info (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-sm bg-brand-primary flex items-center justify-center text-white font-headline font-bold text-base shadow-sm">
-                <span>P</span>
-                <span className="w-1.5 h-1.5 bg-amber-400 rounded-full -ml-0.5 mt-2"></span>
+      {/* Warm Light Editorial Footer Grid */}
+      <div className="w-full bg-[#F5F4F0] text-[#475569]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 pb-14 border-b border-[#E2E0DA]">
+            {/* Left Brand Statement & Direct Action (5 cols) */}
+            <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+              <div>
+                <Link href="/" className="inline-block mb-5" title="Peasiah Solutions - Home">
+                  <Image
+                    src="/logo/logo-c.png"
+                    alt="Peasiah Solutions"
+                    width={165}
+                    height={38}
+                    className="h-7 w-auto object-contain"
+                  />
+                </Link>
+                <h3 className="font-headline text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-[#0F172A]">
+                  Engineered for authority.
+                  <br />
+                  <span className="text-[#1F4EAA]">Built to stay powered.</span>
+                </h3>
+                <p className="mt-3 text-sm text-[#475569] max-w-sm leading-relaxed">
+                  Precision corporate brand visibility starting at ₦120,000, paired with
+                  bench-tested build-on-request power hardware delivered anywhere within Nigeria.
+                </p>
               </div>
-              <span className="font-headline font-bold text-xl uppercase tracking-tight text-white">
-                Peasiah Solutions
-              </span>
+
+              {/* Direct Inquiry Trigger */}
+              <div className="max-w-sm">
+                <a
+                  href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions%2C%20I%20would%20like%20to%20make%20a%20direct%20inquiry%20about%20your%20Visibility%20or%20Power%20solutions."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between py-2.5 border-b border-[#0F172A]/25 hover:border-[#1F4EAA] text-sm font-medium text-[#0F172A] transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <MessageSquare className="w-4 h-4 text-[#1F4EAA] transition-transform duration-300 group-hover:scale-110" />
+                    <span>Start a direct WhatsApp inquiry</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-[#0F172A] group-hover:text-[#1F4EAA] transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+
+                <div className="mt-5 flex flex-wrap items-center gap-5 text-[11px] font-mono uppercase tracking-wider font-bold text-[#0F172A]">
+                  <Link href="/visibility" className="hover:text-[#1F4EAA] transition-colors">
+                    Visibility
+                  </Link>
+                  <Link href="/power" className="hover:text-[#1F4EAA] transition-colors">
+                    Power
+                  </Link>
+                  <Link href="/work" className="hover:text-[#1F4EAA] transition-colors">
+                    Works
+                  </Link>
+                  <Link href="/contact" className="hover:text-[#1F4EAA] transition-colors">
+                    Contact
+                  </Link>
+                </div>
+              </div>
             </div>
 
-            <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">
-              Helping Nigerian business owners{" "}
-              <span className="text-white font-medium">Be Seen. Stay Powered.</span>{" "}
-              High-precision corporate brand and web presence starting at ₦120,000,
-              backed by certified build-on-demand power supply hardware.
-            </p>
-
-            <div className="flex flex-col gap-2 pt-2 text-xs font-mono text-zinc-400">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-brand-primary" />
-                <span>Lagos Central Hub (Ikeja / Lekki Axis)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-brand-primary" />
-                <span>Interstate Freight to All 36 States & FCT</span>
-              </div>
+            {/* Navigation Column (2 cols) */}
+            <div className="lg:col-span-2 flex flex-col gap-3">
+              <h4 className="font-mono text-[11px] uppercase tracking-widest text-[#0F172A] font-bold mb-1">
+                Navigation
+              </h4>
+              <ul className="space-y-2.5 text-sm text-[#475569]">
+                {[
+                  { href: "/", label: "Home" },
+                  { href: "/about", label: "About" },
+                  { href: "/visibility", label: "Visibility" },
+                  { href: "/power", label: "Power" },
+                  { href: "/work", label: "Works" },
+                  { href: "/contact", label: "Contact" },
+                ].map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="hover:text-[#1F4EAA] transition-colors inline-flex items-center gap-1 group"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
 
-          {/* Solutions Navigation (3 cols) */}
-          <div className="lg:col-span-3 flex flex-col gap-3">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-200 font-bold mb-1">
-              Solutions & Services
-            </h3>
-            <ul className="space-y-2 text-sm text-zinc-400">
-              <li>
-                <Link
-                  href="/visibility"
-                  className="hover:text-white transition-colors flex items-center justify-between group"
-                >
-                  <span>Visibility Architecture (Primary)</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/visibility#packages"
-                  className="hover:text-white transition-colors text-xs text-brand-primary-light"
-                >
-                  • Core Package (₦120,000 Flat)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/visibility#packages"
-                  className="hover:text-white transition-colors text-xs text-brand-primary-light"
-                >
-                  • Growth Package (₦180,000–₦220,000)
-                </Link>
-              </li>
-              <li className="pt-2">
-                <Link
-                  href="/power"
-                  className="hover:text-white transition-colors flex items-center justify-between group"
-                >
-                  <span>Power Hardware (Supply Only)</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/work"
-                  className="hover:text-white transition-colors flex items-center justify-between group"
-                >
-                  <span>Case Studies & Track Record</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-              </li>
-            </ul>
-          </div>
+            {/* Services Column (3 cols) */}
+            <div className="lg:col-span-3 flex flex-col gap-3">
+              <h4 className="font-mono text-[11px] uppercase tracking-widest text-[#0F172A] font-bold mb-1">
+                Visibility &amp; Power
+              </h4>
+              <ul className="space-y-2.5 text-sm text-[#475569]">
+                {VISIBILITY_SERVICES.map((svc) => (
+                  <li key={svc.slug}>
+                    <Link
+                      href={`/visibility/${svc.slug}`}
+                      className="hover:text-[#1F4EAA] transition-colors inline-flex items-center gap-1 group"
+                    >
+                      <span>{svc.shortTitle}</span>
+                      <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    href="/power"
+                    className="hover:text-[#1F4EAA] transition-colors inline-flex items-center gap-1 group"
+                  >
+                    <span>Power Hardware</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Company & Legal (2 cols) */}
-          <div className="lg:col-span-2 flex flex-col gap-3">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-200 font-bold mb-1">
-              Company
-            </h3>
-            <ul className="space-y-2 text-sm text-zinc-400">
-              <li>
-                <Link href="/" className="hover:text-white transition-colors">
-                  Home Overview
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-white transition-colors">
-                  About Peasiah
-                </Link>
-              </li>
-              <li>
-                <Link href="/work" className="hover:text-white transition-colors">
-                  Our Work
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact & Briefs
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy-notice"
-                  className="hover:text-white transition-colors text-xs"
+            {/* Lagos Hub & Inquiries Column (2 cols) */}
+            <div className="lg:col-span-2 flex flex-col justify-between gap-6">
+              <div>
+                <h4 className="font-mono text-[11px] uppercase tracking-widest text-[#0F172A] font-bold mb-3">
+                  Lagos Hub
+                </h4>
+                <p className="text-xs text-[#475569] leading-relaxed">
+                  Delivering across all 36 Nigerian states &amp; FCT.
+                </p>
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="mt-3 block text-xs font-semibold text-[#0F172A] hover:text-[#1F4EAA] transition-colors break-all"
                 >
-                  Privacy Notice
-                </Link>
-              </li>
-            </ul>
-          </div>
+                  {SITE_CONFIG.email}
+                </a>
+                <a
+                  href={`tel:${SITE_CONFIG.whatsappNumber}`}
+                  className="mt-1.5 block text-xs font-mono font-bold text-[#1F4EAA] hover:underline"
+                >
+                  {SITE_CONFIG.whatsappNumber}
+                </a>
+              </div>
 
-          {/* Official Communications Desk (3 cols) */}
-          <div className="lg:col-span-3 flex flex-col gap-3">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-200 font-bold mb-1">
-              Direct Desks
-            </h3>
-
-            <div className="space-y-3">
-              <a
-                href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions,%20I%20am%20enquiring%20from%20your%20website."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 p-3 rounded bg-[#1C1F23] border border-[#2B2F36] hover:border-emerald-500/50 transition-colors group"
-              >
-                <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                  <MessageSquare className="w-4 h-4" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[11px] font-mono uppercase text-zinc-400">
-                    Official WhatsApp
-                  </span>
-                  <span className="text-sm font-semibold text-white group-hover:text-emerald-400 transition-colors">
-                    08066726631
-                  </span>
-                </div>
-              </a>
-
-              <a
-                href="mailto:info@peasiahsolutions.com.ng"
-                className="flex items-center gap-3 p-3 rounded bg-[#1C1F23] border border-[#2B2F36] hover:border-brand-primary/50 transition-colors group"
-              >
-                <div className="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <div className="flex flex-col overflow-hidden">
-                  <span className="text-[11px] font-mono uppercase text-zinc-400">
-                    Official Email
-                  </span>
-                  <span className="text-xs font-semibold text-white truncate group-hover:text-blue-400 transition-colors">
-                    info@peasiahsolutions.com.ng
-                  </span>
-                </div>
-              </a>
-
-              <div className="text-[11px] font-mono text-zinc-500 pt-1">
-                Active Hours: Mon – Sat, 8:00 AM – 6:00 PM WAT
+              {/* Clean Circular Stamp */}
+              <div className="w-12 h-12 rounded-full border border-[#0F172A]/20 bg-white flex items-center justify-center shadow-sm">
+                <Image
+                  src="/logo/logomark-c.png"
+                  alt="Peasiah Mark"
+                  width={26}
+                  height={26}
+                  className="w-6 h-6 object-contain"
+                />
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Bottom Copyright & Verification Line */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
-          <p>© {new Date().getFullYear()} Peasiah Solutions. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/privacy-notice"
-              className="hover:text-zinc-300 transition-colors"
+          {/* Bottom Bar */}
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+              <span>© {new Date().getFullYear()} Peasiah Solutions. Engineered for Nigerian Enterprise.</span>
+              <Link href="/privacy-notice" className="hover:text-[#0F172A] transition-colors">
+                Privacy Notice
+              </Link>
+            </div>
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-bold text-[#0F172A] hover:text-[#1F4EAA] transition-colors"
             >
-              Privacy Notice
-            </Link>
-            <span>•</span>
-            <span className="text-zinc-400">Built for Nigerian Commercial Reality</span>
+              <span>Back to Top</span>
+              <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-1" />
+            </button>
           </div>
         </div>
       </div>

@@ -38,10 +38,8 @@ export default function ServiceBoundaryNotice({
             </div>
 
             <div className="flex flex-col">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-red-800 font-bold">
-                <span>OPERATIONAL REGULATION</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-                <span>SEC. 4.1 SUPPLY PROTOCOL</span>
+              <div className="font-mono text-xs uppercase tracking-wider text-red-800 font-bold">
+                OPERATIONAL REGULATION • SEC. 4.1 SUPPLY PROTOCOL
               </div>
 
               <h2 className="font-headline font-bold text-base sm:text-lg uppercase tracking-tight text-red-900 mt-0.5">
@@ -56,13 +54,6 @@ export default function ServiceBoundaryNotice({
                 Corporate and individual buyers retain responsibility for engaging their own accredited local electrical contractors.
               </p>
             </div>
-          </div>
-
-          <div className="shrink-0 flex items-center gap-2 w-full md:w-auto self-end md:self-center">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider bg-red-100 text-red-900 px-3 py-1.5 rounded-sm font-semibold border border-red-200">
-              <CheckCircle2 className="w-3.5 h-3.5 text-red-700" />
-              STRICT SUPPLY DISPATCH
-            </span>
           </div>
         </div>
       </div>

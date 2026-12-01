@@ -17,6 +17,150 @@ export const SITE_CONFIG = {
   hours: "Monday – Saturday: 8:00 AM – 6:00 PM (WAT)",
 };
 
+export interface VisibilityServiceItem {
+  slug: string;
+  number: string;
+  title: string;
+  shortTitle: string;
+  summary: string;
+  description: string;
+  image: string;
+  deliverables: string[];
+  outcomes: string[];
+  turnaround: string;
+  idealFor: string;
+  whatsappMessage: string;
+}
+
+export const VISIBILITY_SERVICES: VisibilityServiceItem[] = [
+  {
+    slug: "brand-identity",
+    number: "01",
+    title: "Brand Identity",
+    shortTitle: "Brand Identity",
+    summary:
+      "Authoritative visual systems that make corporate buyers trust your business on sight.",
+    description:
+      "We build cohesive, memorable brand identities engineered for Nigerian and international enterprise markets — from primary marks to strict usage guidelines and real-world asset mockups.",
+    image: "/images/scenes/scene-02-brand.jpg",
+    deliverables: [
+      "Logo design",
+      "Brand identity guideline",
+      "Mockups / Brand Asset designs",
+    ],
+    outcomes: [
+      "Instant visual authority in corporate proposals and tenders",
+      "Consistent color, typography, and mark usage across print and digital",
+      "Production-ready vector source files (SVG, PDF, PNG)",
+    ],
+    turnaround: "5 – 8 Business Days",
+    idealFor: "New ventures, rebranding SMEs, and B2B firms pitching institutional clients.",
+    whatsappMessage:
+      "Hello Peasiah Solutions, I would like to inquire about your Brand Identity service.",
+  },
+  {
+    slug: "social-media-kit",
+    number: "02",
+    title: "SOCIAL MEDIA KIT",
+    shortTitle: "Social Media Kit",
+    summary:
+      "Scroll-stopping visual templates, carousels, and short-form edits built for daily commercial consistency.",
+    description:
+      "Stop posting inconsistent graphics that dilute your brand value. We equip your team with cohesive still templates, multi-slide educational carousels, and dynamic reel/video edits.",
+    image: "/images/scenes/scene-03-corporate.jpg",
+    deliverables: [
+      "Still graphics",
+      "Carousels",
+      "Reels / video graphics / edits",
+    ],
+    outcomes: [
+      "Unified feed aesthetics across Instagram, LinkedIn, and X",
+      "Editable templates your internal team can reuse in minutes",
+      "Higher audience retention on product demos and announcements",
+    ],
+    turnaround: "5 – 7 Business Days",
+    idealFor: "Consumer brands, service agencies, and founders building active social pipelines.",
+    whatsappMessage:
+      "Hello Peasiah Solutions, I would like to inquire about your Social Media Kit service.",
+  },
+  {
+    slug: "motion-graphics",
+    number: "03",
+    title: "Motion Graphics",
+    shortTitle: "Motion Graphics",
+    summary:
+      "High-impact animated explainers, logo reveals, and UI motion that communicate complex value in seconds.",
+    description:
+      "Static visuals can't always explain what your product does. Our motion division produces crisp explainer videos, executive title reveals, and interactive UI/app animations.",
+    image: "/images/scenes/scene-01-intro.jpg",
+    deliverables: [
+      "Explainer videos",
+      "Logo / Title reveal",
+      "UI & App animation",
+    ],
+    outcomes: [
+      "Clear product storytelling for pitch decks, ads, and landing pages",
+      "Broadcast-grade brand intros and event screen loops",
+      "Engaging software/app walkthroughs before or after launch",
+    ],
+    turnaround: "7 – 12 Business Days",
+    idealFor: "Tech startups, fintechs, product launches, and corporate presentations.",
+    whatsappMessage:
+      "Hello Peasiah Solutions, I would like to inquire about your Motion Graphics service.",
+  },
+  {
+    slug: "web-app-development",
+    number: "04",
+    title: "Web/App Development",
+    shortTitle: "Web/App Development",
+    summary:
+      "Fast, conversion-engineered websites, multi-page platforms, e-commerce systems, and cross-platform apps.",
+    description:
+      "We engineer zero-bloat digital platforms tuned for Nigerian mobile networks — from high-converting static sites to full CMS/e-commerce platforms, native/cross-platform mobile apps, and desktop software.",
+    image: "/images/scenes/scene-04-mobile.jpg",
+    deliverables: [
+      "Static Websites",
+      "Dynamic & Multi-Page Applications (MPAs) / CMS & E-Commerce Platforms",
+      "Native / Cross-Platform App development",
+      "Hybrid / Desktop App development",
+    ],
+    outcomes: [
+      "Sub-2s load performance on 3G/4G mobile connections",
+      "Native WhatsApp lead routing and conversion telemetry",
+      "Scalable architecture built with modern Next.js, React, and cloud edge hosting",
+    ],
+    turnaround: "7 – 21 Business Days",
+    idealFor: "Growth-stage companies, e-commerce operators, and enterprises replacing outdated sites.",
+    whatsappMessage:
+      "Hello Peasiah Solutions, I would like to inquire about your Web/App Development service.",
+  },
+  {
+    slug: "digital-marketing",
+    number: "05",
+    title: "Digital Marketing",
+    shortTitle: "Digital Marketing",
+    summary:
+      "Data-backed paid media, funnel telemetry, and targeted commercial lead generation that drives measurable enquiries.",
+    description:
+      "Visibility without distribution leaves revenue on the table. We structure paid media campaigns, Meta/GA4 conversion tracking, and targeted B2B/B2C funnels that turn ad spend into qualified WhatsApp and web enquiries.",
+    image: "/images/scenes/scene-05-platforms.jpg",
+    deliverables: [
+      "Campaign Strategy & Paid Media",
+      "Conversion Funnel & Telemetry",
+      "Targeted Commercial Lead Generation",
+    ],
+    outcomes: [
+      "Full visibility into which campaigns and creatives drive real leads",
+      "Lower cost-per-enquiry through structured landing page alignment",
+      "Consistent commercial pipeline across Lagos, Abuja, Port Harcourt, and nationwide",
+    ],
+    turnaround: "Ongoing / 14-Day Sprint Setup",
+    idealFor: "Businesses ready to scale inbound enquiries and track ROI on ad spend.",
+    whatsappMessage:
+      "Hello Peasiah Solutions, I would like to inquire about your Digital Marketing service.",
+  },
+];
+
 export const VISIBILITY_PACKAGES: VisibilityPackage[] = [
   {
     id: "core",
@@ -123,15 +267,15 @@ export const POWER_PRODUCTS: PowerProduct[] = [
     title: "Solar Generators (Modular)",
     tagline: "Self-contained hybrid clean generation units",
     description:
-      "Houses internal high-amperage MPPT solar charger controllers, pure sine wave power stages, and industrial dual AC outputs. Engineered for silent executive backup.",
+      "Houses internal high-amperage MPPT solar charger controllers, clean power stages, and industrial dual AC outputs. Engineered for silent executive backup.",
     image:
-      "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80",
     imageAlt: "Modular solar generator system with MPPT controller and digital monitoring display",
     specs: [
       { label: "Core Capacities", value: "3kVA / 5kVA / 10kVA" },
       { label: "Solar Input", value: "150V – 500V MPPT" },
-      { label: "Waveform", value: "Pure Sine Wave (<3% THD)" },
-      { label: "Dispatch Scope", value: "Crated Supply & Shipping Only" },
+      { label: "Output Quality", value: "Clean Regulated (<3% THD)" },
+      { label: "Delivery", value: "Delivered Anywhere in Nigeria" },
     ],
   },
   {
@@ -150,35 +294,17 @@ export const POWER_PRODUCTS: PowerProduct[] = [
       { label: "Chemistry", value: "Grade-A LiFePO4 Prismatic" },
       { label: "Standard Rack", value: "48V 100Ah / 200Ah / 300Ah" },
       { label: "Duty Lifespan", value: "6,000+ Cycles @ 80% DoD" },
-      { label: "Dispatch Scope", value: "Factory Crated + Insured Freight" },
-    ],
-  },
-  {
-    id: "inverters",
-    categoryNumber: "03",
-    categoryLabel: "POWER CONVERSION",
-    title: "Pure Sine Wave Inverters",
-    tagline: "Heavy toroidal low-frequency transformers",
-    description:
-      "Heavy copper transformer topologies engineered specifically for inductive reactive loads (borehole pumps, compressors, medical refrigeration) and erratic grid phases.",
-    image:
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Industrial low-frequency pure sine wave power inverter with toroidal transformer",
-    specs: [
-      { label: "Surge Capacity", value: "300% Peak Surge Tolerance" },
-      { label: "Voltage Reg.", value: "Integrated Multi-Stage AVR" },
-      { label: "Transfer Speed", value: "<8ms automatic UPS transfer" },
-      { label: "Dispatch Scope", value: "Supply Only (No On-Site Wiring)" },
+      { label: "Delivery", value: "Delivered Anywhere in Nigeria" },
     ],
   },
   {
     id: "e-bikes",
-    categoryNumber: "04",
+    categoryNumber: "03",
     categoryLabel: "CLEAN COMMUTE",
     title: "Electric Commute Bikes (E-Bikes)",
     tagline: "Zero-fuel urban electric transport",
     description:
-      "Commercial-spec urban mobility frames designed for logistics runners and professional commuters dodging severe traffic corridors. Built for Nigerian road durability.",
+      "Commercial-spec urban mobility frames designed for dispatch riders and professional commuters navigating busy city corridors. Built for Nigerian road durability.",
     image:
       "https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=80",
     imageAlt: "Commercial rugged electric commuter bicycle with integrated battery pack and heavy frame",
@@ -186,12 +312,12 @@ export const POWER_PRODUCTS: PowerProduct[] = [
       { label: "Motor Output", value: "48V 750W Brushless Hub" },
       { label: "Per Charge Range", value: "65km – 85km Throttle/PAS" },
       { label: "Frame Class", value: "IP65 Weatherproof + Heavy Shocks" },
-      { label: "Dispatch Scope", value: "Factory Assembled & Waybilled" },
+      { label: "Delivery", value: "Delivered Anywhere in Nigeria" },
     ],
   },
   {
     id: "fans-ups",
-    categoryNumber: "05",
+    categoryNumber: "04",
     categoryLabel: "MISSION CRITICAL",
     title: "Rechargeable Fans & Continuous UPS",
     tagline: "High-CFM ventilation and zero-transfer server protection",
@@ -204,30 +330,30 @@ export const POWER_PRODUCTS: PowerProduct[] = [
       { label: "UPS Transfer", value: "True Online 0ms Transfer" },
       { label: "Fan Motor", value: "Brushless DC (BLDC) High-CFM" },
       { label: "Runtime", value: "12 – 24 Hours on DC Pack" },
-      { label: "Dispatch Scope", value: "Pre-Bench-Checked Supply" },
+      { label: "Delivery", value: "Delivered Anywhere in Nigeria" },
     ],
   },
   {
     id: "power-banks",
-    categoryNumber: "06",
+    categoryNumber: "05",
     categoryLabel: "FIELD REPOSITORIES",
     title: "Mobile Power Banks (Field-Ready)",
     tagline: "High-wattage laptop & multi-device power reserves",
     description:
       "Ruggedized high-capacity power repositories capable of sustaining engineering laptops, field drones, satellite modems, and operational teams during grid downtime.",
     image:
-      "https://images.unsplash.com/photo-1609592424360-bc769f697bfb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=800&q=80",
     imageAlt: "Heavy-duty aluminum laptop power bank with 100W USB-C PD output and digital display",
     specs: [
       { label: "Capacity Range", value: "40,000mAh – 60,000mAh" },
       { label: "PD Delivery", value: "100W Bi-directional USB-C" },
       { label: "Chassis", value: "Aluminum Shock Armour" },
-      { label: "Dispatch Scope", value: "Boxed Express Courier" },
+      { label: "Delivery", value: "Delivered Anywhere in Nigeria" },
     ],
   },
   {
     id: "conversion-kits",
-    categoryNumber: "07",
+    categoryNumber: "06",
     categoryLabel: "RETROFIT PLATFORM",
     title: "Bicycle-to-E-Bike Conversion Kits",
     tagline: "Motorized electric conversion for existing bicycle fleets",
@@ -236,7 +362,6 @@ export const POWER_PRODUCTS: PowerProduct[] = [
     image:
       "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=80",
     imageAlt: "Electric bicycle conversion kit with laced motor wheel, battery cradle, and throttle",
-    spanColumns: true,
     specs: [
       { label: "Hub Class", value: "36V/48V 500W–1000W Motor" },
       { label: "Rim Sizes", value: "26\" / 27.5\" / 29\" Double-wall" },
@@ -338,7 +463,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     engagementRef: "PS-PWR-OG-03",
     turnaroundOrDuration: "72-Hour Bench Stress Test + Freight",
     heroImage:
-      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
     heroImageAlt:
       "Horizon Agri-Cold industrial LiFePO4 battery setup and heavy inverters in Ogun State",
     platformHighlight:
