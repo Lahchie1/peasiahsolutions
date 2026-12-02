@@ -189,9 +189,9 @@ export default function SolarLoadCalculator() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left: Presets + Backup Hours + Appliance List */}
-          <div className="lg:col-span-7 bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6">
+          <div className="lg:col-span-7 bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6 h-full flex flex-col justify-between">
             {/* Quick Presets (Above Desired Backup Duration) */}
             <div className="pb-5 border-b border-[#E2E8F0]">
               <span className="block text-xs font-mono uppercase tracking-wider font-bold text-[#0F172A] mb-3">
@@ -357,13 +357,14 @@ export default function SolarLoadCalculator() {
           </div>
 
           {/* Right: Live Recommendation Panel */}
-          <div className="lg:col-span-5 bg-[#0B0F19] text-white rounded-2xl border border-white/10 p-6 sm:p-8 shadow-2xl lg:sticky lg:top-24">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#3A6BC4] font-bold">
-              Recommended System
-            </span>
-            <h3 className="mt-1 font-headline text-2xl font-bold text-white">
-              Your Custom Power Setup
-            </h3>
+          <div className="lg:col-span-5 bg-[#0B0F19] text-white rounded-2xl border border-white/10 p-6 sm:p-8 shadow-2xl h-full flex flex-col justify-between">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#3A6BC4] font-bold">
+                Recommended System
+              </span>
+              <h3 className="mt-1 font-headline text-2xl font-bold text-white">
+                Your Custom Power Setup
+              </h3>
 
             {/* Live Totals */}
             <div className="mt-6 grid grid-cols-2 gap-3">
@@ -437,6 +438,7 @@ export default function SolarLoadCalculator() {
                   Includes hardware build &amp; delivery (excludes installation).
                 </span>
               </div>
+            </div>
             </div>
 
             {/* CTAs — Filled vs Outlined hierarchy + icon-fly */}

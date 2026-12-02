@@ -7,11 +7,10 @@ import { WORK_CASE_STUDIES } from "@/lib/data";
 import { ArrowRight, TrendingUp } from "lucide-react";
 
 export default function WorkPage() {
-  const [filter, setFilter] = useState<"all" | "identity" | "guidelines">("all");
+  const [filter, setFilter] = useState<"all" | "guidelines">("all");
 
   const filteredStudies = WORK_CASE_STUDIES.filter((cs) => {
     if (filter === "all") return true;
-    if (filter === "identity") return cs.discipline.includes("Identity Design") || cs.discipline.includes("Identity System");
     return cs.discipline.includes("Brand Guidelines");
   });
 
@@ -55,17 +54,6 @@ export default function WorkPage() {
             </button>
             <button
               type="button"
-              onClick={() => setFilter("identity")}
-              className={`px-4 py-2 text-xs font-headline font-semibold uppercase tracking-wider rounded-lg transition-colors ${
-                filter === "identity"
-                  ? "bg-[#1F4EAA] text-white"
-                  : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700"
-              }`}
-            >
-              Brand Identity
-            </button>
-            <button
-              type="button"
               onClick={() => setFilter("guidelines")}
               className={`px-4 py-2 text-xs font-headline font-semibold uppercase tracking-wider rounded-lg transition-colors ${
                 filter === "guidelines"
@@ -73,7 +61,7 @@ export default function WorkPage() {
                   : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700"
               }`}
             >
-              Brand Guidelines
+              Brand Guidelines ({WORK_CASE_STUDIES.filter((cs) => cs.discipline.includes("Brand Guidelines")).length})
             </button>
           </div>
         </div>

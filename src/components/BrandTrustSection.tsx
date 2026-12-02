@@ -7,7 +7,7 @@ interface TrustedBrand {
   id: string;
   name: string;
   greyLogo: string;
-  colorLogo: string;
+  colorLogo?: string;
 }
 
 const TRUSTED_BRANDS: TrustedBrand[] = [
@@ -51,7 +51,6 @@ const TRUSTED_BRANDS: TrustedBrand[] = [
     id: "novotech",
     name: "Novotech",
     greyLogo: "/brands/novotech-g.svg",
-    colorLogo: "/brands/novotech-c.svg",
   },
   {
     id: "omes",
@@ -89,15 +88,21 @@ export default function BrandTrustSection() {
           alt={`${brand.name} logo`}
           fill
           sizes="128px"
-          className="object-contain opacity-100 group-hover:opacity-0 transition-opacity duration-300"
+          className={`object-contain opacity-100 transition-all duration-300 ${
+            brand.colorLogo
+              ? "group-hover:opacity-0"
+              : "group-hover:brightness-50 group-hover:contrast-125"
+          }`}
         />
-        <Image
-          src={brand.colorLogo}
-          alt={`${brand.name} logo`}
-          fill
-          sizes="128px"
-          className="object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        />
+        {brand.colorLogo && (
+          <Image
+            src={brand.colorLogo}
+            alt={`${brand.name} logo`}
+            fill
+            sizes="128px"
+            className="object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          />
+        )}
       </div>
     </div>
   );

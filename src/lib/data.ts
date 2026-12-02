@@ -589,7 +589,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
   {
     slug: "bigti",
     title: "BIGTI",
-    discipline: "Brand Identity Design",
+    discipline: "Brand Guidelines",
     industry: "Community & Service Brand",
     heroSubtitle: "BIGTI — Brand Identity Design | Community & Service Brand",
     shortDescription:
@@ -621,7 +621,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
   {
     slug: "design-identity",
     title: "Design Identity",
-    discipline: "Brand Identity System",
+    discipline: "Brand Guidelines",
     industry: "Creative Studio",
     heroSubtitle: "Design Identity — Brand Identity System | Creative Studio · December 2021",
     shortDescription:
@@ -653,7 +653,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
   {
     slug: "kuoma-hq",
     title: "Kuoma HQ",
-    discipline: "Brand Identity Design",
+    discipline: "Brand Guidelines",
     industry: "Film Production",
     heroSubtitle: "Kuoma HQ — Brand Identity Design | Film Production · “…Beyond entertainment”",
     shortDescription:
@@ -685,7 +685,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
   {
     slug: "unique-sofas",
     title: "Unique Sofas & Interior Designs",
-    discipline: "Brand Identity Design",
+    discipline: "Brand Guidelines",
     industry: "Furniture & Interior",
     heroSubtitle: "Unique Sofas & Interior Designs — Brand Identity | Furniture & Interior Design",
     shortDescription:
@@ -717,7 +717,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
   {
     slug: "xc-global",
     title: "XC Global",
-    discipline: "Brand Guidelines & Identity",
+    discipline: "Brand Guidelines",
     industry: "Marketing & Talent Solutions",
     heroSubtitle: "XC Global — Brand Guidelines & Identity System | Marketing & Talent Solutions · June 2026",
     shortDescription:
@@ -752,7 +752,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
   {
     slug: "altisure",
     title: "Altisure Insurance Brokers",
-    discipline: "Brand Guidelines & Identity",
+    discipline: "Brand Guidelines",
     industry: "Insurance / Fintech",
     heroSubtitle: "Altisure Insurance Brokers — Brand Guidelines & Identity | Insurance / Fintech · October 2026",
     shortDescription:
