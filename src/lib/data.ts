@@ -565,3 +565,222 @@ export const PROTOCOL_STEPS = [
     deliverable: "Deliverable: Complete Ownership & Waybill Key",
   },
 ];
+
+export interface WorkCaseStudyItem {
+  slug: string;
+  title: string;
+  discipline: string;
+  industry: string;
+  heroSubtitle: string;
+  shortDescription: string;
+  resultHighlight?: string;
+  tags: string[];
+  coverImage: string;
+  gallery: Array<{ src: string; caption: string }>;
+  challenge: string;
+  solution: string;
+  deliverables: string[];
+  outcomeTitle: string;
+  outcomePoints: string[];
+  note?: string;
+}
+
+export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
+  {
+    slug: "bigti",
+    title: "BIGTI",
+    discipline: "Brand Identity Design",
+    industry: "Community & Service Brand",
+    heroSubtitle: "BIGTI — Brand Identity Design | Community & Service Brand",
+    shortDescription:
+      "A distinctive identity combining letter B, checkmark, and circle to communicate reliability, community, and excellence.",
+    tags: ["Logo Design", "Brand System", "Guidelines"],
+    coverImage: "/images/works/bigti/shot-01.jpg",
+    gallery: [
+      { src: "/images/works/bigti/shot-02.jpg", caption: "Logo variations & construction grid" },
+      { src: "/images/works/bigti/shot-03.jpg", caption: "Colour (#00579E + #FD7702) & typography board" },
+      { src: "/images/works/bigti/shot-04.jpg", caption: "Brand patterns & stationery applications" },
+      { src: "/images/works/bigti/shot-05.jpg", caption: "Merchandise & packaging mockups" },
+    ],
+    challenge:
+      "BIGTI needed a distinctive yet simple visual identity that could communicate reliability, community, and excellence across digital platforms and physical merchandise.",
+    solution:
+      "We created a custom logomark that intelligently combines the letter “B”, a check mark (representing perfection and exact service), and a circle (symbolizing community and accessibility). The system is flexible, memorable, and easy to apply.",
+    deliverables: [
+      "Primary logo & logomark variations",
+      "Colour system (Blue #00579E + Orange #FD7702)",
+      "Typography system",
+      "Brand patterns",
+      "Application mockups (bags, apparel, bottles, packaging)",
+    ],
+    outcomeTitle: "Outcome",
+    outcomePoints: [
+      "A clean, scalable identity that positions BIGTI as both professional and community-driven.",
+    ],
+  },
+  {
+    slug: "design-identity",
+    title: "Design Identity",
+    discipline: "Brand Identity System",
+    industry: "Creative Studio",
+    heroSubtitle: "Design Identity — Brand Identity System | Creative Studio · December 2021",
+    shortDescription:
+      "Bold studio identity reflecting creativity and timeless design solutions through a dynamic “D” mark.",
+    tags: ["Logo Design", "Brand Guidelines", "Creative Studio"],
+    coverImage: "/images/works/design-identity/page-01.jpg",
+    gallery: [
+      { src: "/images/works/design-identity/page-02.jpg", caption: "Logo concept & pencil motif construction" },
+      { src: "/images/works/design-identity/page-03.jpg", caption: "Final logo lockups & spacing rules" },
+      { src: "/images/works/design-identity/page-04.jpg", caption: "Colour psychology & usage rules" },
+      { src: "/images/works/design-identity/page-05.jpg", caption: "Typography hierarchy & digital/print applications" },
+    ],
+    challenge:
+      "As a design studio offering graphics, product design, and motion graphics, Design Identity needed a strong identity that reflected creativity and timeless solutions.",
+    solution:
+      "We developed a bold identity centered on a dynamic “D” mark integrated with a pencil motif — symbolizing the creative process. A high-contrast black and orange palette reinforces energy and professionalism.",
+    deliverables: [
+      "Full logo system",
+      "Brand guidelines document",
+      "Colour psychology & usage rules",
+      "Typography hierarchy",
+      "Visual language for digital and print",
+    ],
+    outcomeTitle: "Outcome",
+    outcomePoints: [
+      "A distinctive studio brand that clearly communicates creativity and positions Design Identity as a serious creative partner.",
+    ],
+  },
+  {
+    slug: "kuoma-hq",
+    title: "Kuoma HQ",
+    discipline: "Brand Identity Design",
+    industry: "Film Production",
+    heroSubtitle: "Kuoma HQ — Brand Identity Design | Film Production · “…Beyond entertainment”",
+    shortDescription:
+      "Cinematic identity for a film production company focused on original, sophisticated storytelling.",
+    tags: ["Logo Design", "Brand System", "Entertainment"],
+    coverImage: "/images/works/kuoma-hq/page-01.jpg",
+    gallery: [
+      { src: "/images/works/kuoma-hq/page-02.jpg", caption: "Play-button concept development & K-mark" },
+      { src: "/images/works/kuoma-hq/page-03.jpg", caption: "Logo on dark cinematic backgrounds" },
+      { src: "/images/works/kuoma-hq/page-04.jpg", caption: "Brand guidelines spreads & gold palette" },
+      { src: "/images/works/kuoma-hq/page-05.jpg", caption: "Film-style & promotional applications" },
+    ],
+    challenge:
+      "Kuoma HQ needed an identity that felt original, sophisticated, and cinematic while remaining versatile for digital platforms and promotional materials.",
+    solution:
+      "We designed a sharp modern logomark that combines a stylized “K” with a play-button motif — directly referencing film and storytelling. A refined black and gold palette conveys sophistication and ambition.",
+    deliverables: [
+      "Primary logo & logomark",
+      "Full brand guidelines",
+      "Colour system",
+      "Typography",
+      "Application examples",
+    ],
+    outcomeTitle: "Outcome",
+    outcomePoints: [
+      "A cinematic and professional identity that positions Kuoma HQ as a serious player in quality storytelling and documentary production.",
+    ],
+  },
+  {
+    slug: "unique-sofas",
+    title: "Unique Sofas & Interior Designs",
+    discipline: "Brand Identity Design",
+    industry: "Furniture & Interior",
+    heroSubtitle: "Unique Sofas & Interior Designs — Brand Identity | Furniture & Interior Design",
+    shortDescription:
+      "Elegant luxury identity built around a refined “U” mark for a premium furniture and interior brand.",
+    tags: ["Logo Design", "Brand Guidelines", "Luxury"],
+    coverImage: "/images/works/unique-sofas/shot-01.jpg",
+    gallery: [
+      { src: "/images/works/unique-sofas/shot-02.jpg", caption: "Refined “U” logomark & chair-inspired curves" },
+      { src: "/images/works/unique-sofas/shot-03.jpg", caption: "Colour (#0F0906 + #EC5800) & typography (Cinzel Decorative + Poppins)" },
+      { src: "/images/works/unique-sofas/shot-04.jpg", caption: "Pattern close-ups & brand elements" },
+      { src: "/images/works/unique-sofas/shot-05.jpg", caption: "Lifestyle & packaging mockups" },
+    ],
+    challenge:
+      "The brand needed an elegant identity that communicated luxury, craftsmanship, and sophistication in a competitive furniture market.",
+    solution:
+      "We created a refined logomark based on the letter “U”, incorporating subtle chair-inspired curves and thin elegant strokes. The system uses a rich black and persimmon orange palette to balance luxury with warmth.",
+    deliverables: [
+      "Primary logo and logomark variations",
+      "Full brand guidelines",
+      "Colour system (#0F0906 + #EC5800)",
+      "Typography (Cinzel Decorative + Poppins)",
+      "Pattern system and merchandise applications",
+    ],
+    outcomeTitle: "Outcome",
+    outcomePoints: [
+      "A premium, timeless identity that elevates the brand’s perception across packaging, store materials, and digital platforms.",
+    ],
+  },
+  {
+    slug: "xc-global",
+    title: "XC Global",
+    discipline: "Brand Guidelines & Identity",
+    industry: "Marketing & Talent Solutions",
+    heroSubtitle: "XC Global — Brand Guidelines & Identity System | Marketing & Talent Solutions · June 2026",
+    shortDescription:
+      "Professional brand system that elevated visibility and perception for a growth-focused African company.",
+    resultHighlight: "Profile visits grew from 1–2 to 10+ daily",
+    tags: ["Brand Guidelines", "Logo System", "B2B"],
+    coverImage: "/images/works/xc-global/page-01.jpg",
+    gallery: [
+      { src: "/images/works/xc-global/page-02.jpg", caption: "Brand guidelines overview & positioning" },
+      { src: "/images/works/xc-global/page-03.jpg", caption: "Logo variations & clearspace rules" },
+      { src: "/images/works/xc-global/page-04.jpg", caption: "Colour palette & typography system" },
+      { src: "/images/works/xc-global/page-05.jpg", caption: "Digital & corporate asset applications" },
+    ],
+    challenge:
+      "XC Global needed a professional brand identity that would elevate perception, increase visibility, and support its positioning as a growth partner for ambitious tech and e-commerce brands across Africa.",
+    solution:
+      "We delivered a complete brand guidelines system focused on clarity, ambition, and modern professionalism — covering logo, colour, typography, visual elements, and corporate applications.",
+    deliverables: [
+      "Full brand guidelines document",
+      "Logo system",
+      "Colour palette and usage rules",
+      "Typography system",
+      "Corporate assets and applications",
+    ],
+    outcomeTitle: "Results",
+    outcomePoints: [
+      "Daily profile visits increased from 1–2 to over 10",
+      "Significant growth in followers and brand visibility",
+      "Stronger professional perception among target clients",
+    ],
+  },
+  {
+    slug: "altisure",
+    title: "Altisure Insurance Brokers",
+    discipline: "Brand Guidelines & Identity",
+    industry: "Insurance / Fintech",
+    heroSubtitle: "Altisure Insurance Brokers — Brand Guidelines & Identity | Insurance / Fintech · October 2026",
+    shortDescription:
+      "Trustworthy modern identity that positions Altisure as a technology-enabled insurance partner.",
+    resultHighlight: "Stronger professional brand perception",
+    tags: ["Brand Guidelines", "Logo System", "Fintech"],
+    coverImage: "/images/works/altisure/page-01.jpg",
+    gallery: [
+      { src: "/images/works/altisure/page-02.jpg", caption: "Brand guidelines introduction & trust framework" },
+      { src: "/images/works/altisure/page-03.jpg", caption: "Logo on light and dark backgrounds" },
+      { src: "/images/works/altisure/page-04.jpg", caption: "Colour palette & modern typography" },
+      { src: "/images/works/altisure/page-05.jpg", caption: "Digital product & trust-focused visual applications" },
+    ],
+    challenge:
+      "Altisure required a trustworthy, modern identity that would make advanced insurance technology feel simple, reliable, and customer-centric — especially important in the Nigerian market.",
+    solution:
+      "We developed a complete brand guidelines system that balances professionalism with approachability, supporting Altisure’s goal of becoming a leading digital insurance brokerage platform.",
+    deliverables: [
+      "Full brand guidelines",
+      "Logo system and variations",
+      "Colour palette",
+      "Typography",
+      "Visual language and applications",
+    ],
+    outcomeTitle: "Outcome",
+    outcomePoints: [
+      "A clean, trustworthy identity that strengthens brand perception and positions Altisure as a modern, technology-enabled insurance partner.",
+    ],
+    note: "Project referred by XC Global",
+  },
+];
