@@ -535,9 +535,7 @@ export default function CinematicContentSections() {
   const [powerExit, setPowerExit] = useState(0);
   const [powerEntry, setPowerEntry] = useState(0);
   const [whyInView, setWhyInView] = useState(false);
-  const [whyStage, setWhyStage] = useState(0); // 0..4 discrete core reveal stages (no scroll-pixel re-renders)
-  const [activeWorkIdx, setActiveWorkIdx] = useState<number>(0);
-  const [workHovering, setWorkHovering] = useState(false);
+  const [whyStage, setWhyStage] = useState(1); // Card 1 visible immediately as stroke begins
   const [testiInView, setTestiInView] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [exitingTestimonial, setExitingTestimonial] = useState<number | null>(null);
@@ -578,7 +576,7 @@ export default function CinematicContentSections() {
     if (testiPaused || reduced) return;
     const timer = setInterval(() => {
       advanceTestimonial();
-    }, 10000);
+    }, 5000);
     return () => clearInterval(timer);
   }, [testiPaused, advanceTestimonial]);
 
@@ -692,7 +690,7 @@ export default function CinematicContentSections() {
           whyTargetRef.current = prog;
 
           const stage =
-            prog >= 0.78 ? 4 : prog >= 0.54 ? 3 : prog >= 0.30 ? 2 : prog >= 0.08 ? 1 : 0;
+            prog >= 0.70 ? 4 : prog >= 0.46 ? 3 : prog >= 0.24 ? 2 : 1;
           setWhyStage((prev) => (prev === stage ? prev : stage));
         }
       });
@@ -865,16 +863,16 @@ export default function CinematicContentSections() {
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SELECTED WORKS (Two26 Editorial List + Interactive Hover/Tap Preview)
+          SELECTED WORKS (3 Priority Projects from /work, Viewport-Contained, Wave Hover)
           ═══════════════════════════════════════════════════════ */}
-      <section className="relative z-20 w-full min-h-screen flex flex-col justify-center bg-[#F8FAFC] bg-subtle-texture py-14 sm:py-16 border-b border-[#E2E8F0]">
+      <section className="relative z-20 w-full min-h-screen flex flex-col justify-center bg-[#F8FAFC] bg-subtle-texture py-12 sm:py-16 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-[#E2E8F0]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
               <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0F172A]">
                 Selected Works
               </h2>
-              <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
                 Featured brand identities, guidelines, and digital systems engineered for ambitious
                 Nigerian and global businesses.
               </p>
@@ -896,123 +894,67 @@ export default function CinematicContentSections() {
             </div>
           </div>
 
-          {/* Interactive 2-Column Editorial Portfolio Stage */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left: Vertically Arranged Editorial Project List */}
-            <div
-              className="lg:col-span-7 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]"
-              onMouseLeave={() => setWorkHovering(false)}
-            >
-              {SELECTED_HOME_WORKS.map((cs, idx) => {
-                const isActive = activeWorkIdx === idx;
-                return (
-                  <Link
-                    key={cs.slug}
-                    href={`/work/${cs.slug}`}
-                    onMouseEnter={() => {
-                      setActiveWorkIdx(idx);
-                      setWorkHovering(true);
-                    }}
-                    onFocus={() => {
-                      setActiveWorkIdx(idx);
-                      setWorkHovering(true);
-                    }}
-                    onTouchStart={() => setActiveWorkIdx(idx)}
-                    className={`group flex items-center justify-between gap-4 py-6 sm:py-8 px-3 sm:px-5 transition-all duration-300 ${
-                      isActive
-                        ? "bg-white/90 translate-x-1 sm:translate-x-2"
-                        : "hover:bg-white/60"
-                    }`}
-                  >
-                    <div className="flex items-start sm:items-center gap-4 sm:gap-6 min-w-0">
-                      <span
-                        className={`text-xs font-mono font-bold transition-colors ${
-                          isActive ? "text-[#1F4EAA]" : "text-zinc-400"
-                        }`}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {SELECTED_HOME_WORKS.map((cs) => {
+              const initials = cs.title
+                .split(" ")
+                .slice(0, 2)
+                .map((w) => w[0])
+                .join("")
+                .toUpperCase();
+              return (
+                <Link
+                  key={cs.slug}
+                  href={`/work/${cs.slug}`}
+                  className="group relative flex flex-col justify-between bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#1F4EAA] overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500"
+                >
+                  <div className="relative w-full h-64 sm:h-72 bg-zinc-900 overflow-hidden">
+                    <Image
+                      src={cs.coverImage}
+                      alt={cs.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+
+                    {/* Curved Wave Reveal Rising From Bottom on Hover (Two26 Style) */}
+                    <div className="pointer-events-none absolute inset-x-0 -bottom-1 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                      <svg
+                        viewBox="0 0 400 72"
+                        className="w-full h-16 block"
+                        preserveAspectRatio="none"
                       >
-                        0{idx + 1}
-                      </span>
+                        <path
+                          d="M0,44 C95,8 175,64 275,24 C325,4 368,26 400,16 L400,72 L0,72 Z"
+                          fill="#EBF2FF"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+
+                  {/* Clean Bottom Metadata Strip */}
+                  <div className="p-5 bg-white border-t border-[#E2E8F0] flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-full bg-[#1F4EAA]/10 border border-[#1F4EAA]/20 text-[#1F4EAA] font-headline font-bold text-xs flex items-center justify-center shrink-0">
+                        {initials}
+                      </div>
                       <div className="min-w-0">
-                        <h3
-                          className={`font-headline text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight transition-colors duration-300 truncate ${
-                            isActive
-                              ? "text-[#1F4EAA]"
-                              : "text-[#0F172A] group-hover:text-[#1F4EAA]"
-                          }`}
-                        >
+                        <h3 className="font-headline text-sm sm:text-base font-extrabold uppercase text-[#0F172A] truncate group-hover:text-[#1F4EAA] transition-colors">
                           {cs.title}
                         </h3>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#64748B]">
-                          <span className="font-semibold text-[#1F4EAA]">{cs.discipline}</span>
-                          <span>•</span>
-                          <span>{cs.industry}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <span
-                      className={`w-11 h-11 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ${
-                        isActive
-                          ? "bg-[#1F4EAA] text-white shadow-md scale-105"
-                          : "bg-white text-[#0F172A] border border-[#E2E8F0] group-hover:bg-[#1F4EAA] group-hover:text-white group-hover:border-[#1F4EAA]"
-                      }`}
-                    >
-                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-
-            {/* Right: Fluid Animated Visual Preview Frame */}
-            <div className="lg:col-span-5">
-              <Link
-                href={`/work/${SELECTED_HOME_WORKS[activeWorkIdx].slug}`}
-                className="group block relative w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border border-[#E2E8F0] bg-zinc-900 shadow-2xl"
-              >
-                {SELECTED_HOME_WORKS.map((cs, idx) => {
-                  const isCurrent = activeWorkIdx === idx;
-                  return (
-                    <div
-                      key={cs.slug}
-                      className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                        isCurrent
-                          ? `opacity-100 ${workHovering ? "scale-105" : "scale-100"} translate-y-0 z-10`
-                          : "opacity-0 scale-95 translate-y-3 z-0 pointer-events-none"
-                      }`}
-                    >
-                      <Image
-                        src={cs.coverImage}
-                        alt={cs.title}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 40vw"
-                        className="object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                      <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                        <div>
-                          <span className="text-[11px] font-mono uppercase tracking-wider text-blue-300 font-bold block">
-                            {cs.industry}
-                          </span>
-                          <p className="font-headline text-xl font-bold text-white mt-0.5">
-                            {cs.title}
-                          </p>
-                          {cs.resultHighlight && (
-                            <p className="text-xs text-zinc-200 mt-1 line-clamp-1">
-                              {cs.resultHighlight}
-                            </p>
-                          )}
-                        </div>
-                        <span className="px-3.5 h-9 rounded-lg bg-white text-[#1F4EAA] font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0 shadow">
-                          <span>Open</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#1F4EAA] font-semibold block truncate">
+                          {cs.industry}
                         </span>
                       </div>
                     </div>
-                  );
-                })}
-              </Link>
-            </div>
+                    <span className="w-10 h-10 rounded-lg bg-[#1F4EAA] group-hover:bg-[#183D88] text-white flex items-center justify-center shrink-0 transition-colors shadow-sm">
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1177,9 +1119,9 @@ export default function CinematicContentSections() {
         ref={whyRef}
         className="relative w-full bg-[#F8FAFC] bg-subtle-texture md:h-[220vh]"
       >
-        <div className="md:sticky md:top-0 md:h-screen w-full flex flex-col justify-between overflow-hidden pt-16 sm:pt-20 pb-0">
+        <div className="md:sticky md:top-0 md:h-screen w-full flex flex-col justify-between overflow-hidden pt-20 sm:pt-24 pb-0">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
-            <div className="text-center max-w-3xl mx-auto mb-4">
+            <div className="text-center max-w-3xl mx-auto mb-2">
               <h2 className="font-headline text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[#0F172A]">
                 Why Choose Our Engineering Standard
               </h2>
@@ -1187,26 +1129,28 @@ export default function CinematicContentSections() {
                 Eliminating freelance unpredictability and vague hardware trading across Nigeria.
               </p>
             </div>
+          </div>
 
-            {/* Desktop Pinned Thick Wavy SVG Roadmap (Stroke continues seamlessly into Testimonials) */}
-            <div className="hidden md:block relative w-full max-w-6xl mx-auto h-[500px]">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full flex-1 flex items-end">
+            {/* Desktop Pinned Thick Wavy SVG Roadmap (Reaches 4th Card then touches bottom border cleanly) */}
+            <div className="hidden md:block relative w-full max-w-6xl mx-auto h-full min-h-[440px]">
               <svg
-                viewBox="0 0 1200 520"
-                className="w-full h-full overflow-visible"
+                viewBox="0 0 1200 540"
+                className="w-full h-full overflow-visible block"
                 fill="none"
                 preserveAspectRatio="none"
               >
                 {/* Lighter Primary Track */}
                 <path
-                  d="M 20,105 C 260,30 460,185 700,105 C 940,25 1120,135 1030,245 C 930,360 440,210 230,335 C 70,430 480,415 620,445 C 710,465 600,500 600,540"
+                  d="M 20,95 C 260,25 460,175 700,95 C 940,15 1120,125 1030,235 C 930,350 440,200 230,320 C 70,410 720,400 960,395 C 1070,392 780,470 600,540"
                   stroke="#BFDBFE"
                   strokeWidth="16"
                   strokeLinecap="round"
                 />
-                {/* Primary Color Progress Fill (Updated via Ref for zero scroll friction) */}
+                {/* Primary Color Progress Fill (Touches bottom y=540 with zero gap) */}
                 <path
                   ref={whyPathRef}
-                  d="M 20,105 C 260,30 460,185 700,105 C 940,25 1120,135 1030,245 C 930,360 440,210 230,335 C 70,430 480,415 620,445 C 710,465 600,500 600,540"
+                  d="M 20,95 C 260,25 460,175 700,95 C 940,15 1120,125 1030,235 C 930,350 440,200 230,320 C 70,410 720,400 960,395 C 1070,392 780,470 600,540"
                   stroke="#1F4EAA"
                   strokeWidth="16"
                   strokeLinecap="round"
@@ -1411,7 +1355,7 @@ export default function CinematicContentSections() {
                         style={{
                           animation: testiPaused
                             ? "none"
-                            : "progressFill10s 10s linear forwards",
+                            : "progressFill5s 5s linear forwards",
                         }}
                         className="absolute inset-0 bg-white origin-left"
                       />
