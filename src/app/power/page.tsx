@@ -74,7 +74,7 @@ export default function PowerPage() {
             </h2>
             <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               Self-contained power units and full bicycle-to-e-bike retrofits engineered, assembled,
-              and bench-tested to your exact specifications upon request. (No pre-stocked
+              and quality assurance checked to your exact specifications upon request. (No pre-stocked
               off-the-shelf inventory.)
             </p>
           </div>

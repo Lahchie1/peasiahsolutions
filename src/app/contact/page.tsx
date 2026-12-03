@@ -305,7 +305,7 @@ function ContactPageContent() {
                 </div>
                 <div className="flex items-start gap-3 text-zinc-600">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Bench-tested hardware with OEM warranty before dispatch.</span>
+                  <span>Quality assurance checked hardware with OEM warranty before dispatch.</span>
                 </div>
                 <div className="flex items-start gap-3 text-zinc-600">
                   <Clock className="w-4 h-4 text-zinc-400 shrink-0 mt-0.5" />

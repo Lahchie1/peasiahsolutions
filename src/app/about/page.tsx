@@ -65,7 +65,7 @@ export default function AboutPage() {
                 </div>
                 <div className="p-4 rounded-xl bg-white/10 border border-white/15">
                   <span className="text-blue-200 block mb-1">QA BENCHMARKING</span>
-                  <span className="font-bold text-white">Bench-Tested Before Dispatch</span>
+                  <span className="font-bold text-white">Quality Assurance Checked Before Dispatch</span>
                 </div>
                 <div className="p-4 rounded-xl bg-white/10 border border-white/15">
                   <span className="text-blue-200 block mb-1">NATIONWIDE LOGISTICS</span>
@@ -200,7 +200,7 @@ export default function AboutPage() {
                 </div>
 
                 <p className="text-sm text-[#475569] leading-relaxed mb-5">
-                  Every system is <strong>built on request</strong> and bench-tested for Nigerian
+                  Every system is <strong>built on request</strong> and quality assurance checked for Nigerian
                   grid conditions across <strong>{POWER_PRODUCTS.length} offerings</strong>: modular
                   Solar Generators (&lt;1kVA to 10kVA+), Custom Battery Builds (12V–48V+), Mobile
                   Power Banks, and full Bicycle-to-E-Bike Conversions.
@@ -289,41 +289,75 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* 5. BOTTOM CTA BLOCK */}
-      <div className="w-full bg-[#F8FAFC] py-16 sm:py-24">
+      {/* 5. VISIBILITY TOOLS & APPLICATIONS */}
+      <div className="w-full bg-[#F8FAFC] bg-subtle-texture py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 border border-[#1F4EAA]/30 rounded-2xl flex flex-col lg:flex-row items-center justify-between gap-8 bg-white shadow-sm">
-            <div className="flex flex-col gap-2 max-w-2xl">
-              <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
-                Work with us today.
-              </h2>
-              <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-                Engage our Lagos team for structured digital visibility or custom build-on-request
-                power hardware shipped directly to your location.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
-              <Link
-                href="/contact"
-                className="group h-11 px-6 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm"
+          <div className="max-w-2xl mb-12">
+            <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
+              Visibility Tools &amp; Applications
+            </h2>
+            <p className="text-sm sm:text-base text-[#475569] mt-2 leading-relaxed">
+              The industry-standard creative, motion, and web engineering stack we use to craft
+              high-trust brand systems and fast digital experiences.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                name: "Adobe Illustrator",
+                role: "Vector Identity & Brand Systems",
+                desc: "Master logo suites, custom typography marks, packaging dielines, and print-ready brand guidelines.",
+              },
+              {
+                name: "Figma",
+                role: "UI/UX & Design Systems",
+                desc: "Interactive web prototypes, component libraries, responsive layouts, and editable social templates.",
+              },
+              {
+                name: "Adobe After Effects",
+                role: "Motion Graphics & 3D Reels",
+                desc: "Logo stings, kinetic typography, launch teasers, and animated product explainers.",
+              },
+              {
+                name: "Adobe Photoshop",
+                role: "Art Direction & Mockups",
+                desc: "Photorealistic brand mockups, campaign key visuals, and high-resolution asset retouching.",
+              },
+              {
+                name: "Adobe Premiere Pro",
+                role: "Video Editing & Brand Reels",
+                desc: "Commercial cuts, social video storytelling, color grading, and audio-synced promos.",
+              },
+              {
+                name: "Next.js & React",
+                role: "Web & App Engineering",
+                desc: "Sub-1.8s SEO-ready corporate sites, interactive calculators, and custom web applications.",
+              },
+              {
+                name: "Tailwind CSS",
+                role: "Design Token Architecture",
+                desc: "Consistent responsive grids, crisp typography scales, and accessible UI states across devices.",
+              },
+              {
+                name: "Canva Pro",
+                role: "Client Handover Kits",
+                desc: "Editable everyday social media templates so internal teams can publish on-brand fast.",
+              },
+            ].map((tool) => (
+              <div
+                key={tool.name}
+                className="p-6 bg-white border border-[#E2E8F0] hover:border-[#1F4EAA]/50 rounded-2xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
               >
-                <span>Start Formal Brief</span>
-                <span className="inline-flex overflow-hidden">
-                  <ArrowRight className="w-3.5 h-3.5 icon-fly" />
-                </span>
-              </Link>
-              <a
-                href="https://wa.me/2348066726631"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group h-11 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm"
-              >
-                <span className="inline-flex overflow-hidden">
-                  <MessageSquare className="w-3.5 h-3.5 icon-fly" />
-                </span>
-                <span>WhatsApp Desk</span>
-              </a>
-            </div>
+                <div>
+                  <h3 className="font-headline text-lg font-bold text-[#0F172A]">{tool.name}</h3>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#1F4EAA] font-semibold block mt-1 mb-3">
+                    {tool.role}
+                  </span>
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{tool.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

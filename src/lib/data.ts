@@ -605,7 +605,7 @@ export const PROTOCOL_STEPS = [
   },
   {
     step: "02",
-    title: "Engineering & Bench QA Check",
+    title: "Engineering & Quality Assurance Check",
     description:
       "Digital systems are built on private staging environments; power hardware undergoes physical voltage benchmarking, cell resistance pairing, and serial authentication in Lagos.",
     deliverable: "Deliverable: Dual Quality Assurance Pass",

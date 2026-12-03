@@ -110,7 +110,7 @@ const HOME_FAQS = [
   },
   {
     q: "Are your Solar Generators and Custom Battery Builds stocked or built to order?",
-    a: "Every Solar Generator, Custom LiFePO4/Lithium-ion Battery Bank, and Mobile Power Bank is engineered, assembled, and bench-tested on request to match your exact load, voltage (12V–48V+), and runtime requirements—never generic off-the-shelf inventory.",
+    a: "Every Solar Generator, Custom LiFePO4/Lithium-ion Battery Bank, and Mobile Power Bank is engineered, assembled, and quality assurance checked on request to match your exact load, voltage (12V–48V+), and runtime requirements—never generic off-the-shelf inventory.",
   },
   {
     q: "Do you sell standalone bicycles, rechargeable fans, or UPS units?",
@@ -118,7 +118,7 @@ const HOME_FAQS = [
   },
   {
     q: "How long does a typical Visibility or Power build take?",
-    a: "Core Visibility engagements deliver in 7–10 business days, while Growth platforms take 14–21 business days. Custom Power builds are sized, assembled, bench-tested, and dispatched nationwide across all 36 Nigerian states & FCT within agreed engineering timelines.",
+    a: "Core Visibility engagements deliver in 7–10 business days, while Growth platforms take 14–21 business days. Custom Power builds are sized, assembled, quality assurance checked, and dispatched nationwide across all 36 Nigerian states & FCT within agreed engineering timelines.",
   },
   {
     q: "How do I get an accurate quote for my home, office, or clinic power setup?",
@@ -216,7 +216,7 @@ const clientTestimonials = [
     name: "Dr. Ngozi Okafor",
     role: "Medical Director, Abuja",
     quote:
-      "Our diagnostic lab runs 14 hours daily without diesel noise. The 10kVA custom battery bank arrived crated, bench-tested, and ready for our facility engineer.",
+      "Our diagnostic lab runs 14 hours daily without diesel noise. The 10kVA custom battery bank arrived crated, quality assurance checked, and ready for our facility engineer.",
   },
   {
     company: "ZaraPay Micro",
@@ -813,7 +813,7 @@ export default function CinematicContentSections() {
                 </p>
 
                 <p className="text-sm sm:text-base leading-relaxed font-light text-blue-100/90">
-                  {"We believe that modern businesses should not be constrained by fragmented freelance agencies or erratic power outages. By uniting precision digital branding with robust, bench-tested power hardware, we provide institutional stability from our Lagos dispatch hub to commercial operators across all 36 Nigerian states."
+                  {"We believe that modern businesses should not be constrained by fragmented freelance agencies or erratic power outages. By uniting precision digital branding with robust, quality assurance checked power hardware, we provide institutional stability from our Lagos dispatch hub to commercial operators across all 36 Nigerian states."
                     .split(" ")
                     .map((word, idx, arr) => {
                       const threshold = 0.48 + (idx / arr.length) * 0.42;
@@ -1076,7 +1076,7 @@ export default function CinematicContentSections() {
                   Power Solutions
                 </h2>
                 <p className="mt-4 text-sm sm:text-base text-blue-100 leading-relaxed font-light">
-                  Bench-tested in Lagos. Engineered to withstand high-amplitude voltage fluctuations
+                  Quality assurance checked in Lagos. Engineered to withstand high-amplitude voltage fluctuations
                   and environmental demands across Nigeria.
                 </p>
               </div>

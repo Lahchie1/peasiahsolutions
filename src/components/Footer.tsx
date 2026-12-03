@@ -64,7 +64,7 @@ export default function Footer() {
                   Be Seen. Stay Powered.
                 </h3>
                 <p className="mt-2.5 text-sm text-zinc-400 max-w-md leading-relaxed">
-                  Precision digital presence paired with bench-tested energy systems engineered for
+                  Precision digital presence paired with quality assurance checked energy systems engineered for
                   Nigerian commercial resilience.
                 </p>
 
