@@ -21,6 +21,7 @@ interface ApplianceItem {
 }
 
 const DEFAULT_APPLIANCES: ApplianceItem[] = [
+  { id: "phone", name: "Smartphones / Tablets", watts: 20, qty: 2 },
   { id: "led-bulb", name: "LED Light Bulbs", watts: 10, qty: 6 },
   { id: "fan", name: "Standing / Ceiling Fans", watts: 60, qty: 2 },
   { id: "laptop", name: "Laptops / Workstations", watts: 65, qty: 2 },
@@ -41,12 +42,12 @@ const PRESETS: Array<{
   {
     label: "Workstation / Basic",
     hours: 6,
-    quantities: { "led-bulb": 2, fan: 1, laptop: 1, router: 1 },
+    quantities: { phone: 2, "led-bulb": 2, fan: 1, laptop: 1, router: 1 },
   },
   {
     label: "Home Office",
     hours: 8,
-    quantities: { "led-bulb": 6, fan: 2, laptop: 2, router: 1, tv: 1, fridge: 1 },
+    quantities: { phone: 2, "led-bulb": 6, fan: 2, laptop: 2, router: 1, tv: 1, fridge: 1 },
   },
   {
     label: "Retail / Boutique",
@@ -350,7 +351,7 @@ export default function SolarLoadCalculator() {
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
                 placeholder="Custom appliance (e.g. Water Pump)"
-                className="flex-1 h-10 px-3.5 text-xs sm:text-sm bg-white border border-zinc-300 rounded-lg focus:outline-none focus:border-[#1F4EAA]"
+                className="flex-1 h-10 px-3.5 text-xs sm:text-sm font-medium bg-white text-[#0F172A] placeholder:text-zinc-400 border border-zinc-300 rounded-lg focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15"
               />
               <input
                 type="number"
@@ -358,7 +359,7 @@ export default function SolarLoadCalculator() {
                 value={customWatts}
                 onChange={(e) => setCustomWatts(e.target.value)}
                 placeholder="Watts (e.g. 750)"
-                className="w-full sm:w-32 h-10 px-3.5 text-xs sm:text-sm bg-white border border-zinc-300 rounded-lg focus:outline-none focus:border-[#1F4EAA]"
+                className="w-full sm:w-32 h-10 px-3.5 text-xs sm:text-sm font-medium bg-white text-[#0F172A] placeholder:text-zinc-400 border border-zinc-300 rounded-lg focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15"
               />
               <button
                 type="submit"
