@@ -152,75 +152,78 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Quick Links (2 cols) */}
-            <div className="lg:col-span-2">
-              <h4 className="text-xs font-semibold text-white mb-4">Quick links</h4>
-              <ul className="space-y-2.5 text-xs">
-                {[
-                  { href: "/", label: "Home" },
-                  { href: "/about", label: "About" },
-                  { href: "/visibility", label: "Visibility" },
-                  { href: "/power", label: "Power" },
-                  { href: "/power#solar-calculator", label: "Solar Packages" },
-                  { href: "/work", label: "Works" },
-                  { href: "/contact", label: "Contact" },
-                ].map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="hover:text-white transition-colors">
-                      {item.label}
+            {/* Quick Links, Visibility & Legal — 3 Columns on Mobile, lg:contents on Desktop */}
+            <div className="grid grid-cols-3 gap-4 lg:contents">
+              {/* Quick Links (2 cols) */}
+              <div className="lg:col-span-2">
+                <h4 className="text-xs font-semibold text-white mb-4">Quick links</h4>
+                <ul className="space-y-2.5 text-xs">
+                  {[
+                    { href: "/", label: "Home" },
+                    { href: "/about", label: "About" },
+                    { href: "/visibility", label: "Visibility" },
+                    { href: "/power", label: "Power" },
+                    { href: "/power#solar-calculator", label: "Solar Packages" },
+                    { href: "/work", label: "Works" },
+                    { href: "/contact", label: "Contact" },
+                  ].map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className="hover:text-white transition-colors">
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Visibility Divisions (3 cols) */}
+              <div className="lg:col-span-3">
+                <h4 className="text-xs font-semibold text-white mb-4">Visibility</h4>
+                <ul className="space-y-2.5 text-xs">
+                  {VISIBILITY_SERVICES.map((svc) => (
+                    <li key={svc.slug}>
+                      <Link
+                        href={`/visibility/${svc.slug}`}
+                        className="hover:text-white transition-colors"
+                      >
+                        {svc.shortTitle}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Legal & Actions (2 cols) */}
+              <div className="lg:col-span-2">
+                <h4 className="text-xs font-semibold text-white mb-4">Legal</h4>
+                <ul className="space-y-2.5 text-xs">
+                  <li>
+                    <Link href="/privacy-notice" className="hover:text-white transition-colors">
+                      Privacy notice
                     </Link>
                   </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Visibility Divisions (3 cols) */}
-            <div className="lg:col-span-3">
-              <h4 className="text-xs font-semibold text-white mb-4">Visibility</h4>
-              <ul className="space-y-2.5 text-xs">
-                {VISIBILITY_SERVICES.map((svc) => (
-                  <li key={svc.slug}>
-                    <Link
-                      href={`/visibility/${svc.slug}`}
+                  <li>
+                    <a
+                      href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions%2C%20I%20would%20like%20to%20make%20a%20direct%20inquiry."
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="hover:text-white transition-colors"
                     >
-                      {svc.shortTitle}
-                    </Link>
+                      WhatsApp desk
+                    </a>
                   </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Legal & Actions (2 cols) */}
-            <div className="lg:col-span-2">
-              <h4 className="text-xs font-semibold text-white mb-4">Legal</h4>
-              <ul className="space-y-2.5 text-xs">
-                <li>
-                  <Link href="/privacy-notice" className="hover:text-white transition-colors">
-                    Privacy notice
-                  </Link>
-                </li>
-                <li>
-                  <a
-                    href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions%2C%20I%20would%20like%20to%20make%20a%20direct%20inquiry."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
-                  >
-                    WhatsApp desk
-                  </a>
-                </li>
-                <li className="pt-2">
-                  <button
-                    type="button"
-                    onClick={scrollToTop}
-                    className="group inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"
-                  >
-                    <span>Back to top</span>
-                    <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-1" />
-                  </button>
-                </li>
-              </ul>
+                  <li className="pt-2">
+                    <button
+                      type="button"
+                      onClick={scrollToTop}
+                      className="group inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"
+                    >
+                      <span>Back to top</span>
+                      <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-1" />
+                    </button>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
 

@@ -51,6 +51,7 @@ const TRUSTED_BRANDS: TrustedBrand[] = [
     id: "novotech",
     name: "Novotech",
     greyLogo: "/brands/novotech-g.svg",
+    colorLogo: "/brands/novotech-c.png",
   },
   {
     id: "omes",

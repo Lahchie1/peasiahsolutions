@@ -474,34 +474,22 @@ function PinnedCardCarousel<
         {headerContent}
       </div>
 
-      {/* Centered Peek Carousel Viewport */}
+      {/* Continuous Infinite Loop Carousel Viewport */}
       <div
         className={`w-full overflow-hidden mt-8 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}
       >
-        <div
-          className="flex items-stretch transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-          style={{
-            gap: cardGap,
-            transform: `translateX(calc(50% - ${activeIndex} * (min(520px, 76vw) + ${cardGap}px) - min(520px, 76vw) / 2))`,
-          }}
-        >
-          {cards.map((card, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <div
-                key={card.id}
-                onClick={() => onSelectCard?.(idx)}
-                style={{ width: "min(520px, 76vw)" }}
-                className={`shrink-0 cursor-pointer transition-all duration-300 ease-out ${
-                  isActive ? "opacity-100 scale-100" : "opacity-50 scale-[0.95] hover:opacity-75"
-                }`}
-              >
-                {renderCard(card, isActive)}
-              </div>
-            );
-          })}
+        <div className="flex w-max animate-marquee-loop items-stretch gap-6 px-3">
+          {[...cards, ...cards].map((card, idx) => (
+            <div
+              key={`${card.id}-${idx}`}
+              style={{ width: "min(520px, 78vw)" }}
+              className="shrink-0 transition-transform duration-300 hover:scale-[1.01]"
+            >
+              {renderCard(card, true)}
+            </div>
+          ))}
         </div>
       </div>
 
@@ -535,7 +523,8 @@ export default function CinematicContentSections() {
   const [powerExit, setPowerExit] = useState(0);
   const [powerEntry, setPowerEntry] = useState(0);
   const [whyInView, setWhyInView] = useState(false);
-  const [whyStage, setWhyStage] = useState(1); // Card 1 visible immediately as stroke begins
+  const [whyStage, setWhyStage] = useState(0); // Pop-up only when fill reaches each circled point
+  const [hoveredWorkIdx, setHoveredWorkIdx] = useState<number | null>(null);
   const [testiInView, setTestiInView] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [exitingTestimonial, setExitingTestimonial] = useState<number | null>(null);
@@ -586,10 +575,19 @@ export default function CinematicContentSections() {
       const target = whyTargetRef.current;
       const current = whyCurrentRef.current;
       const next = current + (target - current) * 0.14;
-      whyCurrentRef.current = Math.abs(target - next) < 0.0005 ? target : next;
+      const clamped = Math.abs(target - next) < 0.0005 ? target : next;
+      whyCurrentRef.current = clamped;
+
       if (whyPathRef.current) {
-        whyPathRef.current.style.strokeDashoffset = String(Math.max(0, 1 - whyCurrentRef.current));
+        // Hide completely at prog ~0 so no phantom dot shows at the end before filling starts
+        whyPathRef.current.style.opacity = clamped > 0.005 ? "1" : "0";
+        whyPathRef.current.style.strokeDashoffset = String(Math.max(0, 1 - clamped));
       }
+
+      const stage =
+        clamped >= 0.78 ? 4 : clamped >= 0.54 ? 3 : clamped >= 0.28 ? 2 : clamped >= 0.02 ? 1 : 0;
+      setWhyStage((prev) => (prev === stage ? prev : stage));
+
       rafLoop = requestAnimationFrame(tick);
     };
     rafLoop = requestAnimationFrame(tick);
@@ -686,12 +684,7 @@ export default function CinematicContentSections() {
           if (r.top <= wH * 0.9 && r.bottom > 80) setWhyInView(true);
           const scrollable = Math.max(1, whyEl.offsetHeight - wH);
           const scrolled = Math.max(0, -r.top);
-          const prog = Math.min(1, Math.max(0, scrolled / scrollable));
-          whyTargetRef.current = prog;
-
-          const stage =
-            prog >= 0.70 ? 4 : prog >= 0.46 ? 3 : prog >= 0.24 ? 2 : 1;
-          setWhyStage((prev) => (prev === stage ? prev : stage));
+          whyTargetRef.current = Math.min(1, Math.max(0, scrolled / scrollable));
         }
       });
     };
@@ -863,98 +856,116 @@ export default function CinematicContentSections() {
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SELECTED WORKS (3 Priority Projects from /work, Viewport-Contained, Wave Hover)
+          SELECTED WORKS (Centered Header, 600px Cards, Dual-Image Liquid Fill, Transparent Footer)
           ═══════════════════════════════════════════════════════ */}
-      <section className="relative z-20 w-full min-h-screen flex flex-col justify-center bg-[#F8FAFC] bg-subtle-texture py-12 sm:py-16 border-b border-[#E2E8F0]">
+      <section className="relative z-20 w-full bg-[#F8FAFC] bg-subtle-texture py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0F172A]">
-                Selected Works
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
-                Featured brand identities, guidelines, and digital systems engineered for ambitious
-                Nigerian and global businesses.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
-              <span className="text-xs font-mono text-[#1F4EAA] font-semibold flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#1F4EAA] animate-ping" />
-                <span>More builds inside —</span>
-              </span>
-              <Link
-                href="/work"
-                className="group h-11 px-5 rounded-lg bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-xl"
-              >
-                <span>View All Works ({WORK_CASE_STUDIES.length})</span>
-                <span className="inline-flex overflow-hidden">
-                  <ArrowRight className="w-3.5 h-3.5 icon-fly" />
-                </span>
-              </Link>
-            </div>
+          {/* Centered Header (Removed top-right View All button) */}
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0F172A]">
+              Selected Works
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+              Featured brand identities, guidelines, and digital systems engineered for ambitious
+              Nigerian and global businesses.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SELECTED_HOME_WORKS.map((cs) => {
-              const initials = cs.title
-                .split(" ")
-                .slice(0, 2)
-                .map((w) => w[0])
-                .join("")
-                .toUpperCase();
+          {/* 3 Tall Cards (~600px) with Dual-Image Primary Liquid Fill/Unfill Hover */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {SELECTED_HOME_WORKS.map((cs, idx) => {
+              const isHovered = hoveredWorkIdx === idx;
+              const secondImage =
+                cs.gallery[1]?.src || cs.gallery[0]?.src || cs.coverImage;
               return (
                 <Link
                   key={cs.slug}
                   href={`/work/${cs.slug}`}
-                  className="group relative flex flex-col justify-between bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#1F4EAA] overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500"
+                  onMouseEnter={() => setHoveredWorkIdx(idx)}
+                  onMouseLeave={() => setHoveredWorkIdx((prev) => (prev === idx ? null : prev))}
+                  className="group flex flex-col"
                 >
-                  <div className="relative w-full h-64 sm:h-72 bg-zinc-900 overflow-hidden">
+                  {/* ~600px Tall Image Frame */}
+                  <div className="relative w-full h-[480px] sm:h-[600px] rounded-2xl overflow-hidden bg-zinc-900 shadow-md group-hover:shadow-2xl transition-shadow duration-500">
+                    {/* Image 1 (Default) */}
                     <Image
                       src={cs.coverImage}
                       alt={cs.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                      className={`object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isHovered ? "opacity-0 scale-105" : "opacity-100 scale-100"
+                      }`}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
-                    {/* Curved Wave Reveal Rising From Bottom on Hover (Two26 Style) */}
-                    <div className="pointer-events-none absolute inset-x-0 -bottom-1 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                    {/* Image 2 (Revealed as Liquid Unfills) */}
+                    <Image
+                      src={secondImage}
+                      alt={`${cs.title} showcase`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className={`object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isHovered ? "opacity-100 scale-105" : "opacity-0 scale-100"
+                      }`}
+                    />
+
+                    {/* Smooth Primary-Color Liquid Wave Curtain */}
+                    <div
+                      key={isHovered ? `fill-${idx}` : `unfill-${idx}`}
+                      style={
+                        isHovered
+                          ? { animation: "liquidSweepUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards" }
+                          : { transform: "translateY(105%)" }
+                      }
+                      className="pointer-events-none absolute inset-0 z-20 will-change-transform"
+                    >
                       <svg
-                        viewBox="0 0 400 72"
-                        className="w-full h-16 block"
+                        viewBox="0 0 400 80"
+                        className="w-full h-14 -mt-12 block"
                         preserveAspectRatio="none"
                       >
                         <path
-                          d="M0,44 C95,8 175,64 275,24 C325,4 368,26 400,16 L400,72 L0,72 Z"
-                          fill="#EBF2FF"
+                          d="M0,45 C100,5 200,80 300,30 C345,8 375,28 400,18 L400,80 L0,80 Z"
+                          fill="#1F4EAA"
                         />
                       </svg>
+                      <div className="w-full h-full bg-[#1F4EAA]" />
                     </div>
                   </div>
 
-                  {/* Clean Bottom Metadata Strip */}
-                  <div className="p-5 bg-white border-t border-[#E2E8F0] flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-full bg-[#1F4EAA]/10 border border-[#1F4EAA]/20 text-[#1F4EAA] font-headline font-bold text-xs flex items-center justify-center shrink-0">
-                        {initials}
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="font-headline text-sm sm:text-base font-extrabold uppercase text-[#0F172A] truncate group-hover:text-[#1F4EAA] transition-colors">
-                          {cs.title}
-                        </h3>
-                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#1F4EAA] font-semibold block truncate">
-                          {cs.industry}
-                        </span>
-                      </div>
+                  {/* Transparent Metadata Under Card (No Background Color) */}
+                  <div className="pt-4 px-1 flex items-center justify-between gap-3 bg-transparent">
+                    <div className="min-w-0">
+                      <h3 className="font-headline text-lg sm:text-xl font-extrabold uppercase text-[#0F172A] truncate group-hover:text-[#1F4EAA] transition-colors">
+                        {cs.title}
+                      </h3>
+                      <span className="text-xs font-mono uppercase tracking-wider text-[#1F4EAA] font-semibold block truncate mt-0.5">
+                        {cs.industry}
+                      </span>
                     </div>
-                    <span className="w-10 h-10 rounded-lg bg-[#1F4EAA] group-hover:bg-[#183D88] text-white flex items-center justify-center shrink-0 transition-colors shadow-sm">
+                    <span className="w-10 h-10 rounded-lg bg-[#1F4EAA] group-hover:bg-[#183D88] text-white flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
                       <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>
                 </Link>
               );
             })}
+          </div>
+
+          {/* Catchy Writeup & View All Works CTA After Cards */}
+          <div className="mt-14 text-center flex flex-col items-center gap-4">
+            <p className="text-base sm:text-lg font-medium text-[#334155]">
+              We could list more but there&apos;s a whole page for that.
+            </p>
+            <Link
+              href="/work"
+              className="group h-11 px-6 rounded-lg bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-xl"
+            >
+              <span>View All Works</span>
+              <span className="inline-flex overflow-hidden">
+                <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+              </span>
+            </Link>
           </div>
         </div>
       </section>

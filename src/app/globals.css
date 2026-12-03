@@ -167,6 +167,35 @@
     }
   }
 
+  @keyframes liquidSweepUp {
+    0% {
+      transform: translateY(105%);
+    }
+    48% {
+      transform: translateY(0%);
+    }
+    100% {
+      transform: translateY(-110%);
+    }
+  }
+
+  @keyframes marqueeLoop {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee-loop {
+    animation: marqueeLoop 36s linear infinite;
+  }
+
+  .animate-marquee-loop:hover {
+    animation-play-state: paused;
+  }
+
   .animate-wave-ltr {
     animation: waveScrollLTR 34s linear infinite;
   }

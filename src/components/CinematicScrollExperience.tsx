@@ -283,13 +283,14 @@ export default function CinematicScrollExperience() {
     ? Math.min(1, (scrollProgress - transitionStart) / (1 - transitionStart))
     : 0;
 
-  // Exact navbar width calculation (matches max-w-7xl with px-4/px-8 margin)
-  const targetWidthPx = Math.min(viewportWidth - 48, 1280);
-  // Maintain initial aspect ratio: 16:9 (aspect-video)
-  const targetHeightPx = Math.min(
-    Math.round(targetWidthPx * (9 / 16)),
-    viewportHeight - 64
-  );
+  const isMobileViewport = viewportWidth < 768;
+  const targetWidthPx = isMobileViewport
+    ? Math.max(280, viewportWidth - 28)
+    : Math.min(viewportWidth - 48, 1280);
+  // Desktop: 16:9 card; Mobile: tall editorial frame filling the marked viewport area
+  const targetHeightPx = isMobileViewport
+    ? Math.max(420, viewportHeight - 110)
+    : Math.min(Math.round(targetWidthPx * (9 / 16)), viewportHeight - 64);
 
   const currentWidthPx = isTransitioning
     ? viewportWidth - (viewportWidth - targetWidthPx) * transitionFactor
@@ -318,7 +319,7 @@ export default function CinematicScrollExperience() {
           isTransitioning ? "bg-[#FFFFFF]" : "bg-[#030303]"
         }`}
       >
-        {/* RESIZING HERO CARD WRAPPER (Maintains Initial 16:9 Aspect Ratio) */}
+        {/* RESIZING HERO CARD WRAPPER (Desktop 16:9, Mobile Tall Editorial Frame) */}
         <div
           className="relative flex items-center justify-center transition-all duration-300 overflow-hidden mx-auto"
           style={{
@@ -326,7 +327,7 @@ export default function CinematicScrollExperience() {
             height: isTransitioning ? `${currentHeightPx}px` : "100vh",
             maxWidth: isTransitioning ? `${targetWidthPx}px` : "100%",
             maxHeight: isTransitioning ? `${targetHeightPx}px` : "100vh",
-            aspectRatio: isTransitioning ? "16 / 9" : "unset",
+            aspectRatio: isTransitioning && !isMobileViewport ? "16 / 9" : "unset",
             borderRadius: `${cardBorderRadius}px`,
             boxShadow: cardShadow,
             transform: `scale(${cardScale})`,

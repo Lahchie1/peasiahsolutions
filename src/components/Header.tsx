@@ -27,6 +27,7 @@ export default function Header() {
   const isHomePage = pathname === "/";
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileVisibilityOpen, setMobileVisibilityOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(false);
   const [isOpaque, setIsOpaque] = useState(false);
 
@@ -286,6 +287,50 @@ export default function Header() {
               const isActive =
                 pathname === link.href ||
                 (link.hasDropdown && pathname.startsWith("/visibility"));
+
+              if (link.hasDropdown) {
+                return (
+                  <div key={link.label}>
+                    <button
+                      type="button"
+                      onClick={() => setMobileVisibilityOpen(!mobileVisibilityOpen)}
+                      aria-expanded={mobileVisibilityOpen}
+                      className={`w-full px-3 py-3 rounded-[8px] text-sm font-mono uppercase tracking-wider flex items-center justify-between ${
+                        isActive
+                          ? "bg-[#1F4EAA]/10 text-[#1F4EAA] font-bold border border-[#1F4EAA]/20"
+                          : "text-[#6B6D70] hover:bg-zinc-100 hover:text-[#1A1A1A]"
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          mobileVisibilityOpen ? "rotate-180 text-[#1F4EAA]" : "text-zinc-400"
+                        }`}
+                      />
+                    </button>
+                    {mobileVisibilityOpen && (
+                      <div className="pl-4 mt-1 mb-2 space-y-1 border-l-2 border-[#1F4EAA]/30 ml-3">
+                        <Link
+                          href="/visibility"
+                          className="block px-3 py-2 text-xs font-semibold text-[#1F4EAA] hover:bg-[#EBF2FF] rounded-lg"
+                        >
+                          Overview &amp; Packages
+                        </Link>
+                        {VISIBILITY_SERVICES.map((svc) => (
+                          <Link
+                            key={svc.slug}
+                            href={`/visibility/${svc.slug}`}
+                            className="block px-3 py-1.5 text-xs text-[#475569] hover:text-[#1F4EAA] rounded-lg"
+                          >
+                            {svc.shortTitle}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               return (
                 <div key={link.label}>
                   <Link
@@ -299,19 +344,6 @@ export default function Header() {
                     <span>{link.label}</span>
                     <ChevronRight className="w-4 h-4 text-zinc-400" />
                   </Link>
-                  {link.hasDropdown && (
-                    <div className="pl-4 mt-1 mb-2 space-y-1 border-l-2 border-[#E2E8F0] ml-3">
-                      {VISIBILITY_SERVICES.map((svc) => (
-                        <Link
-                          key={svc.slug}
-                          href={`/visibility/${svc.slug}`}
-                          className="block px-3 py-1.5 text-xs text-[#475569] hover:text-[#1F4EAA] rounded-lg"
-                        >
-                          {svc.shortTitle}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
                 </div>
               );
             })}
