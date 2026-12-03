@@ -535,17 +535,67 @@ export default function CinematicContentSections() {
   const [powerExit, setPowerExit] = useState(0);
   const [powerEntry, setPowerEntry] = useState(0);
   const [whyInView, setWhyInView] = useState(false);
-  const [whyProgress, setWhyProgress] = useState(0);
+  const [whyStage, setWhyStage] = useState(0); // 0..4 discrete core reveal stages (no scroll-pixel re-renders)
+  const [activeWorkIdx, setActiveWorkIdx] = useState<number>(0);
+  const [workHovering, setWorkHovering] = useState(false);
   const [testiInView, setTestiInView] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [exitingTestimonial, setExitingTestimonial] = useState<number | null>(null);
+  const [testiPaused, setTestiPaused] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [ctaInView, setCtaInView] = useState(false);
 
+  const whyPathRef = useRef<SVGPathElement>(null);
+  const whyTargetRef = useRef(0);
+  const whyCurrentRef = useRef(0);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
+
+  const advanceTestimonial = useCallback((nextIdx?: number) => {
+    setActiveTestimonial((prev) => {
+      const target =
+        typeof nextIdx === "number"
+          ? (nextIdx + clientTestimonials.length) % clientTestimonials.length
+          : (prev + 1) % clientTestimonials.length;
+      if (target !== prev) {
+        setExitingTestimonial(prev);
+        setTimeout(() => setExitingTestimonial(null), 650);
+      }
+      return target;
+    });
+  }, []);
+
+  const handleTestimonialInteract = useCallback(() => {
+    setTestiPaused(true);
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      setTestiPaused(false);
+    }, 3500);
+  }, []);
+
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (testiPaused || reduced) return;
     const timer = setInterval(() => {
-      setActiveTestimonial((prev) => (prev + 1) % clientTestimonials.length);
-    }, 5000);
+      advanceTestimonial();
+    }, 10000);
     return () => clearInterval(timer);
+  }, [testiPaused, advanceTestimonial]);
+
+  useEffect(() => {
+    let rafLoop = 0;
+    const tick = () => {
+      const target = whyTargetRef.current;
+      const current = whyCurrentRef.current;
+      const next = current + (target - current) * 0.14;
+      whyCurrentRef.current = Math.abs(target - next) < 0.0005 ? target : next;
+      if (whyPathRef.current) {
+        whyPathRef.current.style.strokeDashoffset = String(Math.max(0, 1 - whyCurrentRef.current));
+      }
+      rafLoop = requestAnimationFrame(tick);
+    };
+    rafLoop = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafLoop);
   }, []);
 
   const aboutRef = useRef<HTMLDivElement>(null);
@@ -631,14 +681,19 @@ export default function CinematicContentSections() {
           }
         }
 
-        /* Why Choose Our Engineering Standard — Pinned Thick Wavy SVG Progress */
+        /* Why Choose Our Engineering Standard — Zero-Friction Pinned SVG Progress */
         const whyEl = whyRef.current;
         if (whyEl) {
           const r = whyEl.getBoundingClientRect();
           if (r.top <= wH * 0.9 && r.bottom > 80) setWhyInView(true);
           const scrollable = Math.max(1, whyEl.offsetHeight - wH);
           const scrolled = Math.max(0, -r.top);
-          setWhyProgress(Math.min(1, Math.max(0, scrolled / scrollable)));
+          const prog = Math.min(1, Math.max(0, scrolled / scrollable));
+          whyTargetRef.current = prog;
+
+          const stage =
+            prog >= 0.78 ? 4 : prog >= 0.54 ? 3 : prog >= 0.30 ? 2 : prog >= 0.08 ? 1 : 0;
+          setWhyStage((prev) => (prev === stage ? prev : stage));
         }
       });
     };
@@ -810,16 +865,16 @@ export default function CinematicContentSections() {
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SELECTED WORKS (3 Priority Projects from /work, Viewport-Contained, Wave Hover)
+          SELECTED WORKS (Two26 Editorial List + Interactive Hover/Tap Preview)
           ═══════════════════════════════════════════════════════ */}
-      <section className="relative z-20 w-full min-h-screen flex flex-col justify-center bg-[#F8FAFC] bg-subtle-texture py-12 sm:py-16 border-b border-[#E2E8F0]">
+      <section className="relative z-20 w-full min-h-screen flex flex-col justify-center bg-[#F8FAFC] bg-subtle-texture py-14 sm:py-16 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-[#E2E8F0]">
             <div className="max-w-2xl">
               <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0F172A]">
                 Selected Works
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+              <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
                 Featured brand identities, guidelines, and digital systems engineered for ambitious
                 Nigerian and global businesses.
               </p>
@@ -841,67 +896,123 @@ export default function CinematicContentSections() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SELECTED_HOME_WORKS.map((cs) => {
-              const initials = cs.title
-                .split(" ")
-                .slice(0, 2)
-                .map((w) => w[0])
-                .join("")
-                .toUpperCase();
-              return (
-                <Link
-                  key={cs.slug}
-                  href={`/work/${cs.slug}`}
-                  className="group relative flex flex-col justify-between bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#1F4EAA] overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500"
-                >
-                  <div className="relative w-full h-64 sm:h-72 bg-zinc-900 overflow-hidden">
-                    <Image
-                      src={cs.coverImage}
-                      alt={cs.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-
-                    {/* Curved Wave Reveal Rising From Bottom on Hover (Two26 Style) */}
-                    <div className="pointer-events-none absolute inset-x-0 -bottom-1 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
-                      <svg
-                        viewBox="0 0 400 72"
-                        className="w-full h-16 block"
-                        preserveAspectRatio="none"
+          {/* Interactive 2-Column Editorial Portfolio Stage */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left: Vertically Arranged Editorial Project List */}
+            <div
+              className="lg:col-span-7 divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]"
+              onMouseLeave={() => setWorkHovering(false)}
+            >
+              {SELECTED_HOME_WORKS.map((cs, idx) => {
+                const isActive = activeWorkIdx === idx;
+                return (
+                  <Link
+                    key={cs.slug}
+                    href={`/work/${cs.slug}`}
+                    onMouseEnter={() => {
+                      setActiveWorkIdx(idx);
+                      setWorkHovering(true);
+                    }}
+                    onFocus={() => {
+                      setActiveWorkIdx(idx);
+                      setWorkHovering(true);
+                    }}
+                    onTouchStart={() => setActiveWorkIdx(idx)}
+                    className={`group flex items-center justify-between gap-4 py-6 sm:py-8 px-3 sm:px-5 transition-all duration-300 ${
+                      isActive
+                        ? "bg-white/90 translate-x-1 sm:translate-x-2"
+                        : "hover:bg-white/60"
+                    }`}
+                  >
+                    <div className="flex items-start sm:items-center gap-4 sm:gap-6 min-w-0">
+                      <span
+                        className={`text-xs font-mono font-bold transition-colors ${
+                          isActive ? "text-[#1F4EAA]" : "text-zinc-400"
+                        }`}
                       >
-                        <path
-                          d="M0,44 C95,8 175,64 275,24 C325,4 368,26 400,16 L400,72 L0,72 Z"
-                          fill="#EBF2FF"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Clean Bottom Metadata Strip */}
-                  <div className="p-5 bg-white border-t border-[#E2E8F0] flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-full bg-[#1F4EAA]/10 border border-[#1F4EAA]/20 text-[#1F4EAA] font-headline font-bold text-xs flex items-center justify-center shrink-0">
-                        {initials}
-                      </div>
+                        0{idx + 1}
+                      </span>
                       <div className="min-w-0">
-                        <h3 className="font-headline text-sm sm:text-base font-extrabold uppercase text-[#0F172A] truncate group-hover:text-[#1F4EAA] transition-colors">
+                        <h3
+                          className={`font-headline text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight transition-colors duration-300 truncate ${
+                            isActive
+                              ? "text-[#1F4EAA]"
+                              : "text-[#0F172A] group-hover:text-[#1F4EAA]"
+                          }`}
+                        >
                           {cs.title}
                         </h3>
-                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#1F4EAA] font-semibold block truncate">
-                          {cs.industry}
+                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#64748B]">
+                          <span className="font-semibold text-[#1F4EAA]">{cs.discipline}</span>
+                          <span>•</span>
+                          <span>{cs.industry}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <span
+                      className={`w-11 h-11 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ${
+                        isActive
+                          ? "bg-[#1F4EAA] text-white shadow-md scale-105"
+                          : "bg-white text-[#0F172A] border border-[#E2E8F0] group-hover:bg-[#1F4EAA] group-hover:text-white group-hover:border-[#1F4EAA]"
+                      }`}
+                    >
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Right: Fluid Animated Visual Preview Frame */}
+            <div className="lg:col-span-5">
+              <Link
+                href={`/work/${SELECTED_HOME_WORKS[activeWorkIdx].slug}`}
+                className="group block relative w-full h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border border-[#E2E8F0] bg-zinc-900 shadow-2xl"
+              >
+                {SELECTED_HOME_WORKS.map((cs, idx) => {
+                  const isCurrent = activeWorkIdx === idx;
+                  return (
+                    <div
+                      key={cs.slug}
+                      className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        isCurrent
+                          ? `opacity-100 ${workHovering ? "scale-105" : "scale-100"} translate-y-0 z-10`
+                          : "opacity-0 scale-95 translate-y-3 z-0 pointer-events-none"
+                      }`}
+                    >
+                      <Image
+                        src={cs.coverImage}
+                        alt={cs.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                      <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                        <div>
+                          <span className="text-[11px] font-mono uppercase tracking-wider text-blue-300 font-bold block">
+                            {cs.industry}
+                          </span>
+                          <p className="font-headline text-xl font-bold text-white mt-0.5">
+                            {cs.title}
+                          </p>
+                          {cs.resultHighlight && (
+                            <p className="text-xs text-zinc-200 mt-1 line-clamp-1">
+                              {cs.resultHighlight}
+                            </p>
+                          )}
+                        </div>
+                        <span className="px-3.5 h-9 rounded-lg bg-white text-[#1F4EAA] font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0 shadow">
+                          <span>Open</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
                         </span>
                       </div>
                     </div>
-                    <span className="w-10 h-10 rounded-lg bg-[#1F4EAA] group-hover:bg-[#183D88] text-white flex items-center justify-center shrink-0 transition-colors shadow-sm">
-                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
+                  );
+                })}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -1059,111 +1170,112 @@ export default function CinematicContentSections() {
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION D — WHY CHOOSE OUR ENGINEERING STANDARD (Pinned Thick Wavy SVG Roadmap)
+          SECTION D — WHY CHOOSE OUR ENGINEERING STANDARD (Pinned Zero-Friction Wavy SVG Roadmap)
           ═══════════════════════════════════════════════════════ */}
       <div
         id="why-choose-us"
         ref={whyRef}
-        className="relative w-full bg-[#F8FAFC] bg-subtle-texture border-b border-[#E2E8F0] md:h-[230vh]"
+        className="relative w-full bg-[#F8FAFC] bg-subtle-texture md:h-[220vh]"
       >
-        <div className="md:sticky md:top-0 md:h-screen w-full flex flex-col justify-center overflow-hidden py-14 sm:py-16">
+        <div className="md:sticky md:top-0 md:h-screen w-full flex flex-col justify-between overflow-hidden pt-16 sm:pt-20 pb-0">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
-            <div className="text-center max-w-3xl mx-auto mb-8 md:mb-4">
+            <div className="text-center max-w-3xl mx-auto mb-4">
               <h2 className="font-headline text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[#0F172A]">
                 Why Choose Our Engineering Standard
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+              <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
                 Eliminating freelance unpredictability and vague hardware trading across Nigeria.
               </p>
             </div>
 
-            {/* Desktop Pinned Thick Wavy SVG Roadmap (4 Cores) */}
-            <div className="hidden md:block relative w-full max-w-6xl mx-auto h-[440px]">
+            {/* Desktop Pinned Thick Wavy SVG Roadmap (Stroke continues seamlessly into Testimonials) */}
+            <div className="hidden md:block relative w-full max-w-6xl mx-auto h-[500px]">
               <svg
-                viewBox="0 0 1200 460"
+                viewBox="0 0 1200 520"
                 className="w-full h-full overflow-visible"
                 fill="none"
                 preserveAspectRatio="none"
               >
                 {/* Lighter Primary Track */}
                 <path
-                  d="M 20,95 C 240,25 460,180 700,95 C 940,15 1130,135 1040,245 C 940,360 440,210 220,335 C 60,425 420,445 1180,385"
+                  d="M 20,105 C 260,30 460,185 700,105 C 940,25 1120,135 1030,245 C 930,360 440,210 230,335 C 70,430 480,415 620,445 C 710,465 600,500 600,540"
                   stroke="#BFDBFE"
                   strokeWidth="16"
                   strokeLinecap="round"
                 />
-                {/* Primary Color Progress Fill */}
+                {/* Primary Color Progress Fill (Updated via Ref for zero scroll friction) */}
                 <path
-                  d="M 20,95 C 240,25 460,180 700,95 C 940,15 1130,135 1040,245 C 940,360 440,210 220,335 C 60,425 420,445 1180,385"
+                  ref={whyPathRef}
+                  d="M 20,105 C 260,30 460,185 700,105 C 940,25 1120,135 1030,245 C 930,360 440,210 230,335 C 70,430 480,415 620,445 C 710,465 600,500 600,540"
                   stroke="#1F4EAA"
                   strokeWidth="16"
                   strokeLinecap="round"
                   pathLength={1}
                   strokeDasharray="1"
-                  strokeDashoffset={1 - whyProgress}
+                  strokeDashoffset={1}
                 />
               </svg>
 
-              {/* 4 Core Nodes Positioned Along the Wavy Roadmap */}
+              {/* 4 Core Nodes — Solid White Cards Positioned Clear of Stroke, Revealed as Stroke Arrives */}
               {[
                 {
                   ...ENGINEERING_PILLARS[0],
-                  threshold: 0.08,
-                  posClass: "top-[10%] left-[3%]",
-                  tiltClass: "-rotate-2",
+                  stageReq: 1,
+                  posClass: "top-[16%] left-[2%]",
+                  tiltClass: "-rotate-1",
                 },
                 {
                   ...ENGINEERING_PILLARS[1],
-                  threshold: 0.32,
-                  posClass: "top-[8%] right-[6%]",
-                  tiltClass: "rotate-2",
+                  stageReq: 2,
+                  posClass: "top-[14%] right-[4%]",
+                  tiltClass: "rotate-1",
                 },
                 {
                   ...ENGINEERING_PILLARS[2],
-                  threshold: 0.58,
+                  stageReq: 3,
                   posClass: "bottom-[22%] left-[12%]",
                   tiltClass: "-rotate-1",
                 },
                 {
                   ...ENGINEERING_PILLARS[3],
-                  threshold: 0.82,
-                  posClass: "bottom-[6%] right-[4%]",
+                  stageReq: 4,
+                  posClass: "bottom-[10%] right-[4%]",
                   tiltClass: "rotate-1",
                 },
               ].map((core) => {
                 const Icon = core.icon;
-                const active = whyProgress >= core.threshold;
+                const active = whyStage >= core.stageReq;
                 return (
                   <div
                     key={core.number}
-                    className={`absolute ${core.posClass} max-w-[320px] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      active ? "opacity-100 scale-100 translate-y-0" : "opacity-20 scale-95 translate-y-3"
+                    className={`absolute ${core.posClass} max-w-[330px] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      active
+                        ? "opacity-100 scale-100 translate-y-0"
+                        : "opacity-0 scale-90 translate-y-4 pointer-events-none"
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 mb-2">
-                      <span
-                        className={`w-10 h-10 rounded-lg flex items-center justify-center shadow-md transition-colors ${
-                          active ? "bg-[#1F4EAA] text-white" : "bg-[#BFDBFE] text-[#1F4EAA]"
-                        }`}
-                      >
-                        <Icon className="w-5 h-5" />
-                      </span>
-                      <h3 className="font-headline text-lg sm:text-xl font-black uppercase tracking-tight text-[#1F4EAA]">
-                        {core.title}
-                      </h3>
-                    </div>
-                    <p
-                      className={`inline-block ${core.tiltClass} rounded-xl border border-[#1F4EAA]/35 bg-white/95 backdrop-blur-sm px-4 py-2 text-xs sm:text-sm text-[#0F172A] shadow-sm`}
+                    <div
+                      className={`${core.tiltClass} rounded-2xl border border-[#1F4EAA]/25 bg-white px-5 py-4 shadow-lg`}
                     >
-                      {core.desc}
-                    </p>
+                      <div className="flex items-center gap-2.5 mb-2">
+                        <span className="w-9 h-9 rounded-lg bg-[#1F4EAA] text-white flex items-center justify-center shrink-0 shadow-sm">
+                          <Icon className="w-4 h-4" />
+                        </span>
+                        <h3 className="font-headline text-sm sm:text-base font-black uppercase tracking-tight text-[#1F4EAA]">
+                          {core.title}
+                        </h3>
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                        {core.desc}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
             </div>
 
             {/* Mobile Vertical 4-Core Roadmap */}
-            <div className="md:hidden space-y-4 border-l-4 border-[#1F4EAA] pl-5">
+            <div className="md:hidden space-y-4 border-l-4 border-[#1F4EAA] pl-5 pb-12">
               {ENGINEERING_PILLARS.slice(0, 4).map((core) => {
                 const Icon = core.icon;
                 return (
@@ -1186,11 +1298,26 @@ export default function CinematicContentSections() {
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION D2 — TESTIMONIALS (Stacked Deck on Primary Blue, Auto-Switches Every 5s)
+          SECTION D2 — TESTIMONIALS (Physical Stacked Deck, 10s Auto-Cycle & Flight)
           ═══════════════════════════════════════════════════════ */}
       <div
         id="testimonials"
         ref={testiRef}
+        onMouseEnter={() => setTestiPaused(true)}
+        onMouseLeave={() => setTestiPaused(false)}
+        onFocus={handleTestimonialInteract}
+        onTouchStart={(e) => {
+          touchStartXRef.current = e.touches[0].clientX;
+          handleTestimonialInteract();
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartXRef.current === null) return;
+          const diff = e.changedTouches[0].clientX - touchStartXRef.current;
+          if (Math.abs(diff) > 40) {
+            advanceTestimonial(diff < 0 ? activeTestimonial + 1 : activeTestimonial - 1);
+          }
+          touchStartXRef.current = null;
+        }}
         className="relative w-full min-h-screen flex flex-col justify-center py-16 sm:py-20 bg-[#1F4EAA] bg-subtle-texture-dark overflow-hidden"
       >
         <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
@@ -1200,82 +1327,98 @@ export default function CinematicContentSections() {
             </h2>
           </div>
 
-          <div className="relative flex items-center justify-center">
-            {/* Stacked Deck Background Cards */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 mx-auto max-w-3xl rounded-3xl bg-white/85 shadow-xl -rotate-3 scale-[0.96] transition-transform duration-700"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 mx-auto max-w-3xl rounded-3xl bg-white/75 shadow-lg rotate-2 scale-[0.94] transition-transform duration-700"
-            />
+          <div className="relative flex flex-col lg:flex-row items-center justify-center gap-8">
+            {/* Stacked Physical Card Deck */}
+            <div className="relative w-full max-w-3xl h-[380px] sm:h-[360px]">
+              {clientTestimonials.map((item, idx) => {
+                const total = clientTestimonials.length;
+                const offset = (idx - activeTestimonial + total) % total;
+                const isExiting = exitingTestimonial === idx;
 
-            {/* Front Active Testimonial Card */}
-            <div className="relative z-10 w-full max-w-3xl bg-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-white/40">
-              <div
-                key={activeTestimonial}
-                style={{ animation: "fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1)" }}
-                className="flex flex-col gap-8"
-              >
-                {/* Top Bold Headline Quote */}
-                <blockquote className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1F4EAA] leading-[1.15] tracking-tight">
-                  &ldquo;{clientTestimonials[activeTestimonial].quote}&rdquo;
-                </blockquote>
+                // Show active card (offset 0), next 3 stacked cards underneath, and exiting card flying up behind
+                if (!isExiting && offset > 3) return null;
 
-                {/* Bottom Split: Client Avatar & Name (Left) + Company & Role Context (Right) */}
-                <div className="pt-6 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                  <div className="sm:col-span-5 flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-full bg-[#1F4EAA] text-white font-headline font-bold text-base flex items-center justify-center shrink-0 shadow-md">
-                      {clientTestimonials[activeTestimonial].initials}
-                    </div>
-                    <div>
-                      <p className="font-headline text-base font-bold text-[#1F4EAA]">
-                        {clientTestimonials[activeTestimonial].name}
-                      </p>
-                      <p className="text-xs text-[#64748B] mt-0.5">
-                        {clientTestimonials[activeTestimonial].role}
-                      </p>
+                const rotations = [0, -2.5, 2.5, -1.5];
+                const yOffsets = [0, 8, 14, 20];
+                const scales = [1, 0.97, 0.94, 0.91];
+
+                return (
+                  <div
+                    key={item.company}
+                    style={
+                      isExiting
+                        ? {
+                            animation: "cardFlyBehind 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards",
+                            zIndex: 40,
+                          }
+                        : {
+                            transform: `translateY(${yOffsets[offset]}px) rotate(${rotations[offset]}deg) scale(${scales[offset]})`,
+                            zIndex: 30 - offset,
+                            opacity: offset === 0 ? 1 : 0.92 - offset * 0.08,
+                          }
+                    }
+                    className="absolute inset-0 bg-white rounded-3xl p-7 sm:p-11 shadow-2xl border border-white/50 flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  >
+                    <blockquote className="font-headline text-xl sm:text-2xl md:text-3xl font-extrabold text-[#1F4EAA] leading-[1.18] tracking-tight">
+                      &ldquo;{item.quote}&rdquo;
+                    </blockquote>
+
+                    <div className="pt-5 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                      <div className="sm:col-span-5 flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-full bg-[#1F4EAA] text-white font-headline font-bold text-sm flex items-center justify-center shrink-0 shadow-md">
+                          {item.initials}
+                        </div>
+                        <div>
+                          <p className="font-headline text-sm sm:text-base font-bold text-[#1F4EAA]">
+                            {item.name}
+                          </p>
+                          <p className="text-xs text-[#64748B] mt-0.5">{item.role}</p>
+                        </div>
+                      </div>
+                      <div className="sm:col-span-7">
+                        <p className="text-xs sm:text-sm text-[#1F4EAA]/85 font-medium leading-relaxed">
+                          Verified partner engagement with{" "}
+                          <span className="font-bold text-[#0F172A]">{item.company}</span> —
+                          engineered for measurable market credibility and operational uptime.
+                        </p>
+                      </div>
                     </div>
                   </div>
-                  <div className="sm:col-span-7">
-                    <p className="text-sm sm:text-base text-[#1F4EAA]/85 font-medium leading-relaxed">
-                      Verified partner engagement with{" "}
-                      <span className="font-bold text-[#0F172A]">
-                        {clientTestimonials[activeTestimonial].company}
-                      </span>{" "}
-                      — engineered for measurable market credibility and operational uptime.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
 
-            {/* Right Progress Bars + Next Button */}
-            <div className="hidden lg:flex flex-col items-center gap-4 ml-8">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveTestimonial((prev) => (prev + 1) % clientTestimonials.length)
-                }
-                aria-label="Next testimonial"
-                className="w-10 h-10 rounded-lg bg-[#0F172A] hover:bg-black text-white flex items-center justify-center shadow-lg transition-colors"
-              >
-                <ArrowUp className="w-4 h-4" />
-              </button>
-              <div className="flex flex-col items-center gap-2 py-2">
-                {clientTestimonials.map((item, idx) => (
+            {/* Slim Horizontal Progress Indicators Beside Stack (10s animated fill) */}
+            <div className="flex lg:flex-col items-center gap-3 shrink-0">
+              {clientTestimonials.map((item, idx) => {
+                const isActive = activeTestimonial === idx;
+                return (
                   <button
                     key={item.company}
                     type="button"
                     aria-label={`View testimonial from ${item.company}`}
-                    onClick={() => setActiveTestimonial(idx)}
-                    className={`h-1 rounded-full transition-all duration-300 ${
-                      activeTestimonial === idx ? "w-6 bg-white" : "w-3 bg-white/40 hover:bg-white/70"
+                    onClick={() => {
+                      handleTestimonialInteract();
+                      advanceTestimonial(idx);
+                    }}
+                    className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 ${
+                      isActive ? "w-10 bg-white/30" : "w-4 bg-white/30 hover:bg-white/60"
                     }`}
-                  />
-                ))}
-              </div>
+                  >
+                    {isActive && (
+                      <span
+                        key={`prog-${activeTestimonial}`}
+                        style={{
+                          animation: testiPaused
+                            ? "none"
+                            : "progressFill10s 10s linear forwards",
+                        }}
+                        className="absolute inset-0 bg-white origin-left"
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
