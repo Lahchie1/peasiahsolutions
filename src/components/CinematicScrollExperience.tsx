@@ -50,17 +50,22 @@ export default function CinematicScrollExperience() {
   const [viewportHeight, setViewportHeight] = useState<number>(900);
   const [heroHeadingRevealed, setHeroHeadingRevealed] = useState<boolean>(false);
 
-  // Animate Heading 01 into view before scroll starts, immediately after navbar comes in
+  // Animate Heading 01 into view immediately on revisit, or right after intro curtain completes
   useEffect(() => {
+    if ((window as unknown as { __peasiahIntroDone?: boolean }).__peasiahIntroDone) {
+      setHeroHeadingRevealed(true);
+      return;
+    }
+
     let revealTimer: ReturnType<typeof setTimeout> | null = null;
     const handleRevealed = () => {
       revealTimer = setTimeout(() => {
         setHeroHeadingRevealed(true);
-      }, 350);
+      }, 200);
     };
 
     window.addEventListener("homepage-revealed", handleRevealed);
-    const safetyTimer = setTimeout(() => setHeroHeadingRevealed(true), 3800);
+    const safetyTimer = setTimeout(() => setHeroHeadingRevealed(true), 3500);
 
     return () => {
       window.removeEventListener("homepage-revealed", handleRevealed);

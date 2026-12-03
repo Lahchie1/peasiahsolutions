@@ -1,32 +1,26 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { PROTOCOL_STEPS } from "@/lib/data";
+import { PROTOCOL_STEPS, POWER_PRODUCTS, VISIBILITY_SERVICES } from "@/lib/data";
+import AboutStarShowcase from "@/components/AboutStarShowcase";
 import {
-  ShieldCheck,
   Check,
-  MapPin,
-  Clock,
   ArrowRight,
   Layers,
   Zap,
-  Lock,
-  MessageSquare,
   AlertOctagon,
-  FileText,
+  MessageSquare,
 } from "lucide-react";
 
 export const metadata = {
-  title: "About Us: Corporate Doctrine & Engineering Grounding",
+  title: "About Us: Corporate Doctrine & Dual-Pathway Solutions",
   description:
-    "Peasiah Solutions eliminates informal freelancing and gray-market hardware supply, providing structured brand presence and certified power hardware across Nigeria.",
+    "Peasiah Solutions unites structured digital brand visibility (₦120k Core to Custom Enterprise) with build-on-request power systems, e-bike conversions, and custom lithium battery packs shipped across Nigeria.",
 };
 
 export default function AboutPage() {
   return (
     <div className="w-full flex flex-col">
-
-      {/* Hero Section (Aligned with Landing Page Hero) */}
+      {/* 1. HERO SECTION */}
       <div className="relative w-full bg-[#030303] text-white overflow-hidden py-24 sm:py-32">
         <div
           className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[70vw] max-w-4xl h-[45vh] rounded-full opacity-50"
@@ -43,205 +37,209 @@ export default function AboutPage() {
             <span className="text-[#3A6BC4]">Grounded in Integrity.</span>
           </h1>
           <p className="mt-6 text-base sm:text-xl text-zinc-200 font-light max-w-2xl leading-relaxed">
-            We eliminate the chaos of unreliable freelancing and vague hardware supply,
-            delivering unambiguous outcomes for ambitious Nigerian enterprises.
+            We eliminate the chaos of unreliable freelancing and vague hardware trading, delivering
+            structured digital visibility and build-on-request power solutions across Nigeria.
           </p>
         </div>
       </div>
 
-      {/* High-Tech Headquarters & Facility Showcase */}
-      <div className="w-full bg-[#F7F8FA] py-16 sm:py-24 border-b border-brand-border">
+      {/* 2. 3D BRAND MARK & INSTITUTIONAL GROUNDING */}
+      <div className="w-full bg-[#1F4EAA] bg-subtle-texture-dark text-white py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border border-brand-border bg-white rounded-sm overflow-hidden shadow-subtle">
-            <div className="lg:col-span-7 relative min-h-[340px] sm:min-h-[420px] bg-zinc-900">
-              <Image
-                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80"
-                alt="Peasiah Solutions modern headquarters and engineering workstation in Lagos"
-                fill
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover opacity-85"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-              <div className="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-sm p-3.5 rounded text-xs font-mono text-white flex items-center justify-between">
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span>LAGOS CENTRAL COMMAND &amp; DISPATCH CONTROL</span>
-                </span>
-                <span className="text-zinc-400 hidden sm:inline">
-                  LAT: 6.5244° N / LON: 3.3792° E
-                </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.05]">
+                We Turn Ideas{" "}
+                <span className="text-blue-200">Into Lasting Impact.</span>
+              </h2>
+              <p className="text-base sm:text-lg text-blue-100 font-light leading-relaxed">
+                Peasiah Solutions operates from our Lagos dispatch and engineering hub with strict
+                institutional discipline. We reject fragmented informality in brand design and
+                unverified gray-market power hardware.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs font-mono">
+                <div className="p-4 rounded-xl bg-white/10 border border-white/15">
+                  <span className="text-blue-200 block mb-1">CORPORATE STRUCTURE</span>
+                  <span className="font-bold text-white">RC Registered Enterprise</span>
+                </div>
+                <div className="p-4 rounded-xl bg-white/10 border border-white/15">
+                  <span className="text-blue-200 block mb-1">QA BENCHMARKING</span>
+                  <span className="font-bold text-white">Bench-Tested Before Dispatch</span>
+                </div>
+                <div className="p-4 rounded-xl bg-white/10 border border-white/15">
+                  <span className="text-blue-200 block mb-1">NATIONWIDE LOGISTICS</span>
+                  <span className="font-bold text-white">All 36 Nigerian States &amp; FCT</span>
+                </div>
+                <div className="p-4 rounded-xl bg-white/10 border border-white/15">
+                  <span className="text-blue-200 block mb-1">CLIENT GOVERNANCE</span>
+                  <span className="font-bold text-white">Contract-Locked Milestones</span>
+                </div>
+              </div>
+
+              <div className="pt-2 flex flex-wrap gap-3">
+                <a
+                  href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions,%20I%20would%20like%20to%20learn%20more%20about%20your%20Visibility%20and%20Power%20solutions."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group h-11 px-6 bg-white hover:bg-blue-50 text-[#1F4EAA] font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 rounded-lg transition-all shadow-md"
+                >
+                  <span className="inline-flex overflow-hidden">
+                    <MessageSquare className="w-3.5 h-3.5 icon-fly" />
+                  </span>
+                  <span>Direct WhatsApp Desk</span>
+                </a>
+                <Link
+                  href="/work"
+                  className="group h-11 px-6 bg-transparent hover:bg-white/10 text-white border border-white/35 font-headline text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 rounded-lg transition-all"
+                >
+                  <span>Explore Case Studies</span>
+                  <span className="inline-flex overflow-hidden">
+                    <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+                  </span>
+                </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between bg-zinc-50 border-t lg:border-t-0 lg:border-l border-zinc-200">
-              <div>
-                <div className="flex items-center justify-between pb-2 border-b border-zinc-200 mb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-zinc-500 font-bold">
-                    FACILITY LEDGER
-                  </span>
-                  <span className="font-mono text-[10px] uppercase font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                    STATUS: ACTIVE
-                  </span>
-                </div>
-                <h3 className="font-headline text-2xl font-bold uppercase tracking-tight text-brand-text mb-3">
-                  Institutional Grounding
-                </h3>
-                <p className="text-sm text-zinc-600 leading-relaxed mb-6">
-                  Peasiah operates with structured institutional discipline. We reject the
-                  fragmented informality prevalent in local web agencies and unverified
-                  gray-market power trading. Every engagement operates under standard
-                  corporate governance.
-                </p>
-
-                <div className="space-y-2 text-xs font-mono divide-y divide-zinc-200/80">
-                  <div className="flex justify-between py-1.5">
-                    <span className="text-zinc-500">Corporate Structure:</span>
-                    <span className="font-semibold text-zinc-900">RC Registered Enterprise</span>
-                  </div>
-                  <div className="flex justify-between py-1.5">
-                    <span className="text-zinc-500">QA Testing Protocol:</span>
-                    <span className="font-semibold text-zinc-900">Dual Bench-Check on Staging</span>
-                  </div>
-                  <div className="flex justify-between py-1.5">
-                    <span className="text-zinc-500">Freight Integrity:</span>
-                    <span className="font-semibold text-zinc-900">Insured Waybill Registry</span>
-                  </div>
-                  <div className="flex justify-between py-1.5">
-                    <span className="text-zinc-500">Client Transparency:</span>
-                    <span className="font-semibold text-zinc-900">Itemized Commercial SLA</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-4 border-t border-zinc-200">
-                <a
-                  href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions,%20I%20am%20requesting%20institutional%20verification."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 px-4 bg-brand-text hover:bg-black text-white font-headline text-xs font-semibold uppercase tracking-wider flex items-center justify-between rounded-sm transition-colors"
-                >
-                  <span>Connect with Verification Desk</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
+            {/* Interactive 3D Element for Brand Clarity */}
+            <div className="lg:col-span-6 rounded-2xl bg-black/20 border border-white/15 p-4 sm:p-6">
+              <AboutStarShowcase />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Strategic Focus: The Two Pillars */}
-      <div className="w-full bg-white py-16 sm:py-24 border-b border-brand-border">
+      {/* 3. OUR TWO DISTINCT PILLARS (Updated with Visibility & Power Page Offerings) */}
+      <div className="w-full bg-[#F8FAFC] bg-subtle-texture py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-brand-text">
+          <div className="max-w-2xl mb-12">
+            <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
               Our Two Distinct Pillars
             </h2>
-            <p className="text-sm text-zinc-600 mt-1 max-w-xl">
-              By specializing strictly in digital visibility systems and pure hardware
-              procurement, we eliminate cross-discipline dilution and maintain institutional
-              precision.
+            <p className="text-sm sm:text-base text-[#475569] mt-2 leading-relaxed">
+              Specializing strictly in digital visibility systems and build-on-request power
+              solutions so every client receives focused engineering precision.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            {/* Pillar 01: Digital Visibility */}
-            <div className="p-8 bg-zinc-50 border border-brand-border rounded-sm flex flex-col justify-between">
+            {/* Pillar 01: Visibility Solutions */}
+            <div className="p-8 bg-white border border-[#E2E8F0] rounded-2xl shadow-sm flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between pb-3 border-b border-zinc-200 mb-4">
-                  <span className="font-headline text-2xl font-bold text-zinc-400">01</span>
+                <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0] mb-5">
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-lg bg-[#1F4EAA] text-white flex items-center justify-center">
+                      <Layers className="w-5 h-5" />
+                    </span>
+                    <h3 className="font-headline text-2xl font-bold uppercase tracking-tight text-[#0F172A]">
+                      Visibility Solutions
+                    </h3>
+                  </div>
+                  <span className="font-headline text-xl font-bold text-[#1F4EAA]">01</span>
                 </div>
-                <h3 className="font-headline text-2xl font-bold uppercase tracking-tight text-brand-text mb-3">
-                  Visibility Architecture
-                </h3>
-                <p className="text-sm text-zinc-600 leading-relaxed mb-6">
-                  Nigerian businesses consistently lose high-value mandates by looking informal
-                  online. We engineer corporate-grade digital dignity and deterministic lead
-                  pipelines starting at a flat ₦120,000 baseline.
+
+                <p className="text-sm text-[#475569] leading-relaxed mb-6">
+                  We help Nigerian and global businesses command institutional trust across{" "}
+                  <strong>{VISIBILITY_SERVICES.length} specialized disciplines</strong>: Brand
+                  Identity, Social Media Kits, Motion Graphics, Web/App Development, and Digital
+                  Marketing.
                 </p>
 
-                <div className="space-y-3 bg-white p-5 rounded border border-zinc-200 text-xs text-zinc-700">
-                  <div className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-brand-primary shrink-0 mt-0.5 stroke-[3]" />
+                <div className="space-y-3 bg-[#F8FAFC] p-5 rounded-xl border border-[#E2E8F0] text-xs text-[#334155]">
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#1F4EAA] shrink-0 mt-0.5 stroke-[3]" />
                     <span>
-                      <strong>Zero Freelance Creep:</strong> Fixed schedules, bound scope,
-                      guaranteed delivery dates.
+                      <strong>Structured Pricing Tiers:</strong> Core Visibility (₦120,000 flat),
+                      Growth Visibility (₦180,000–₦220,000), Custom Enterprise (₦250,000+), and
+                      Custom Single-Service Scopes under ₦120,000.
                     </span>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-brand-primary shrink-0 mt-0.5 stroke-[3]" />
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#1F4EAA] shrink-0 mt-0.5 stroke-[3]" />
                     <span>
-                      <strong>Native Conversion Mechanics:</strong> Integrated Direct WhatsApp
-                      pipelines for Nigerian buyer habits.
+                      <strong>Native Conversion Architecture:</strong> Direct WhatsApp routing,
+                      sub-1.8s Nigerian mobile speed, and analytics telemetry.
                     </span>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-brand-primary shrink-0 mt-0.5 stroke-[3]" />
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#1F4EAA] shrink-0 mt-0.5 stroke-[3]" />
                     <span>
-                      <strong>Nigerian Bandwidth Speed:</strong> Sub-1.8s load times engineered
-                      for 3G/4G local conditions.
+                      <strong>Contract-Locked Schedules:</strong> 7–10 business days (Core) and
+                      14–21 business days (Growth) with zero surprise scope creep.
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-zinc-200">
+              <div className="mt-8 pt-4 border-t border-[#E2E8F0]">
                 <Link
                   href="/visibility"
-                  className="w-full py-3 px-4 bg-brand-primary hover:bg-brand-primary-dark text-white font-headline text-xs font-semibold uppercase tracking-wider flex items-center justify-between rounded-sm transition-colors shadow-sm"
+                  className="group w-full h-11 px-5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center justify-between rounded-lg transition-colors shadow-sm"
                 >
-                  <span>View Visibility Packages</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Explore Visibility Packages</span>
+                  <span className="inline-flex overflow-hidden">
+                    <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+                  </span>
                 </Link>
               </div>
             </div>
 
-            {/* Pillar 02: Hardware Power Supply */}
-            <div className="p-8 bg-zinc-50 border border-brand-border rounded-sm flex flex-col justify-between">
+            {/* Pillar 02: Build-on-Request Power Solutions */}
+            <div className="p-8 bg-white border border-[#E2E8F0] rounded-2xl shadow-sm flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between pb-3 border-b border-zinc-200 mb-4">
-                  <span className="font-headline text-2xl font-bold text-zinc-400">02</span>
+                <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0] mb-5">
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-lg bg-[#0F172A] text-white flex items-center justify-center">
+                      <Zap className="w-5 h-5" />
+                    </span>
+                    <h3 className="font-headline text-2xl font-bold uppercase tracking-tight text-[#0F172A]">
+                      Power Solutions
+                    </h3>
+                  </div>
+                  <span className="font-headline text-xl font-bold text-[#0F172A]">02</span>
                 </div>
-                <h3 className="font-headline text-2xl font-bold uppercase tracking-tight text-brand-text mb-3">
-                  Disciplined Power Supply
-                </h3>
-                <p className="text-sm text-zinc-600 leading-relaxed mb-6">
-                  Unaccredited technicians routinely overpromise on erratic installation jobs.
-                  Peasiah takes the honest, disciplined route: we source, bench-test, and freight
-                  certified hardware with zero false promises.
+
+                <p className="text-sm text-[#475569] leading-relaxed mb-5">
+                  Every system is <strong>built on request</strong> and bench-tested for Nigerian
+                  grid conditions across <strong>{POWER_PRODUCTS.length} offerings</strong>: modular
+                  Solar Generators (&lt;1kVA to 10kVA+), Custom Battery Builds (12V–48V+), Mobile
+                  Power Banks, and full Bicycle-to-E-Bike Conversions.
                 </p>
 
-                {/* Boundary Alert Box */}
-                <div className="bg-red-50/80 border-l-4 border-red-700 p-4 rounded text-xs text-red-950 mb-6">
-                  <div className="flex items-center gap-1.5 font-mono uppercase font-bold text-red-900 mb-1">
-                    <AlertOctagon className="w-3.5 h-3.5 text-red-700" />
-                    <span>SACRED BOUNDARY: SUPPLY ONLY</span>
+                <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl text-xs text-amber-950 mb-5">
+                  <div className="flex items-center gap-1.5 font-mono uppercase font-bold text-amber-900 mb-1">
+                    <AlertOctagon className="w-3.5 h-3.5 text-amber-700" />
+                    <span>Clear Supply Scope</span>
                   </div>
-                  <p className="leading-snug">
-                    We do NOT do on-site installation or impromptu roof solar mounting. We
-                    deliver pure sine wave inverters, Tier-1 lithium cells, and solar units in
-                    factory crating with verified test logs.
+                  <p className="leading-relaxed">
+                    For existing e-bikes, rechargeable fans, and UPS units, we engineer and supply{" "}
+                    <strong>custom lithium battery packs only</strong>—standalone bicycles, fans,
+                    and UPS units are not sold. We ship nationwide (hardware supply only, excluding
+                    on-site installation).
                   </p>
                 </div>
 
-                <div className="space-y-2 text-xs font-mono text-zinc-700">
-                  <div className="flex justify-between py-1 border-b border-zinc-200">
-                    <span className="text-zinc-500">Core Inventory:</span>
-                    <span className="font-semibold">Grade-A LiFePO4 &amp; Pure Sine Wave</span>
+                <div className="space-y-2 text-xs font-mono text-[#334155] bg-[#F8FAFC] p-4 rounded-xl border border-[#E2E8F0]">
+                  <div className="flex justify-between py-1 border-b border-[#E2E8F0]">
+                    <span className="text-[#64748B]">Cell Chemistry:</span>
+                    <span className="font-semibold text-[#0F172A]">Grade-A LiFePO4 &amp; Lithium-ion</span>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-zinc-500">Logistics Route:</span>
-                    <span className="font-semibold">Bench-Tested Dispatch to 36 States + FCT</span>
+                    <span className="text-[#64748B]">Dispatch Coverage:</span>
+                    <span className="font-semibold text-[#0F172A]">All 36 States + FCT</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-zinc-200">
+              <div className="mt-8 pt-4 border-t border-[#E2E8F0]">
                 <Link
                   href="/power"
-                  className="w-full py-3 px-4 bg-zinc-800 hover:bg-black text-white font-headline text-xs font-semibold uppercase tracking-wider flex items-center justify-between rounded-sm transition-colors"
+                  className="group w-full h-11 px-5 bg-[#0F172A] hover:bg-black text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center justify-between rounded-lg transition-colors shadow-sm"
                 >
-                  <span>Review Power Logistics</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Explore Power &amp; Sizing Calculator</span>
+                  <span className="inline-flex overflow-hidden">
+                    <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+                  </span>
                 </Link>
               </div>
             </div>
@@ -249,39 +247,40 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* The Peasiah Protocol (3-Step Progression) */}
-      <div className="w-full bg-[#F7F8FA] py-16 sm:py-24 border-b border-brand-border">
+      {/* 4. THE PEASIAH PROTOCOL */}
+      <div className="w-full bg-white py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-2 max-w-2xl mb-12">
-            <span className="font-mono text-xs text-zinc-500 uppercase font-bold tracking-wider">
-              Governance Specification: V3.4
-            </span>
-            <h2 className="font-headline text-3xl uppercase font-bold tracking-tight text-brand-text">
+            <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
               The Peasiah Protocol
             </h2>
+            <p className="text-sm sm:text-base text-[#475569]">
+              Three structured stages from initial scope audit to verified handover and nationwide
+              freight.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {PROTOCOL_STEPS.map((step, idx) => (
               <div
                 key={idx}
-                className="p-8 bg-white border border-brand-border rounded-sm flex flex-col justify-between shadow-subtle"
+                className="p-8 bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl flex flex-col justify-between shadow-sm"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold uppercase text-brand-primary bg-brand-primary-pale px-2.5 py-1 rounded">
+                    <span className="font-mono text-xs font-bold uppercase text-[#1F4EAA] bg-[#EBF2FF] px-2.5 py-1 rounded-lg">
                       PHASE {step.step}
                     </span>
                     <span className="font-mono text-xs text-zinc-400">SOP</span>
                   </div>
-                  <h3 className="font-headline text-xl uppercase font-bold text-brand-text mb-2">
+                  <h3 className="font-headline text-xl uppercase font-bold text-[#0F172A] mb-2">
                     {step.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                     {step.description}
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-zinc-100 text-xs font-mono text-zinc-500 font-semibold">
+                <div className="mt-6 pt-4 border-t border-[#E2E8F0] text-xs font-mono text-[#64748B] font-semibold">
                   {step.deliverable}
                 </div>
               </div>
@@ -290,34 +289,39 @@ export default function AboutPage() {
         </div>
       </div>
 
-      {/* Bottom CTA Block */}
-      <div className="w-full bg-white py-16 sm:py-24">
+      {/* 5. BOTTOM CTA BLOCK */}
+      <div className="w-full bg-[#F8FAFC] py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 border-2 border-brand-primary rounded-sm flex flex-col lg:flex-row items-center justify-between gap-8 bg-brand-primary-pale/30">
+          <div className="p-8 sm:p-12 border border-[#1F4EAA]/30 rounded-2xl flex flex-col lg:flex-row items-center justify-between gap-8 bg-white shadow-sm">
             <div className="flex flex-col gap-2 max-w-2xl">
-              <h2 className="font-headline text-3xl sm:text-4xl uppercase font-bold tracking-tight text-brand-text">
+              <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
                 Work with us today.
               </h2>
-              <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
-                Choose unambiguous deliverables over uncertainty. Join Nigerian institutional
-                directors, consultants, and commercial operators who rely on Peasiah Solutions.
+              <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+                Engage our Lagos team for structured digital visibility or custom build-on-request
+                power hardware shipped directly to your location.
               </p>
             </div>
-
             <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
               <Link
                 href="/contact"
-                className="py-3.5 px-6 bg-brand-primary hover:bg-brand-primary-dark text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors shadow-sm text-center"
+                className="group h-11 px-6 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm"
               >
-                Start An Engagement
+                <span>Start Formal Brief</span>
+                <span className="inline-flex overflow-hidden">
+                  <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+                </span>
               </Link>
               <a
-                href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions,%20I%20would%20like%20to%20connect%20regarding%20an%20engagement."
+                href="https://wa.me/2348066726631"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3.5 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors shadow-sm text-center"
+                className="group h-11 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm"
               >
-                WhatsApp Direct (08066726631)
+                <span className="inline-flex overflow-hidden">
+                  <MessageSquare className="w-3.5 h-3.5 icon-fly" />
+                </span>
+                <span>WhatsApp Desk</span>
               </a>
             </div>
           </div>

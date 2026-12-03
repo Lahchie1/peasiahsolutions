@@ -474,7 +474,7 @@ function PinnedCardCarousel<
         {headerContent}
       </div>
 
-      {/* Continuous Infinite Loop Carousel Viewport */}
+      {/* Continuous Infinite Loop Carousel Viewport (Indicators removed as requested) */}
       <div
         className={`w-full overflow-hidden mt-8 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -492,19 +492,6 @@ function PinnedCardCarousel<
           ))}
         </div>
       </div>
-
-      {/* Shared Indicator */}
-      <CardIndicator
-        total={count}
-        activeIndex={activeIndex}
-        progress={scrollProgress}
-        color={color}
-        trackColor={trackColor}
-        exitProgress={exitProgress}
-        entryProgress={entryProgress}
-        showExitPath={showExitPath}
-        onSelectCard={onSelectCard}
-      />
     </div>
   );
 }
@@ -514,6 +501,7 @@ function PinnedCardCarousel<
    ───────────────────────────────────────────────────────────── */
 export default function CinematicContentSections() {
   const [aboutInView, setAboutInView] = useState(false);
+  const [aboutScroll, setAboutScroll] = useState(0);
   const [arrowDrop, setArrowDrop] = useState(0);
   const [visInView, setVisInView] = useState(false);
   const [visProgress, setVisProgress] = useState(0);
@@ -585,7 +573,7 @@ export default function CinematicContentSections() {
       }
 
       const stage =
-        clamped >= 0.78 ? 4 : clamped >= 0.54 ? 3 : clamped >= 0.28 ? 2 : clamped >= 0.02 ? 1 : 0;
+        clamped >= 0.84 ? 4 : clamped >= 0.60 ? 3 : clamped >= 0.28 ? 2 : clamped >= 0.02 ? 1 : 0;
       setWhyStage((prev) => (prev === stage ? prev : stage));
 
       rafLoop = requestAnimationFrame(tick);
@@ -617,7 +605,7 @@ export default function CinematicContentSections() {
       rafId = requestAnimationFrame(() => {
         const wH = window.innerHeight;
 
-        /* About Us pinned progress */
+        /* About Us pinned progress + scroll-scrubbed text reveal */
         const aboutEl = aboutRef.current;
         if (aboutEl) {
           const r = aboutEl.getBoundingClientRect();
@@ -628,6 +616,10 @@ export default function CinematicContentSections() {
           const scrolled = Math.max(0, -r.top);
           const drop = Math.min(1, scrolled / scrollable);
           aboutDropRef.current = drop;
+
+          const revealRange = Math.max(1, wH * 0.85 + scrollable * 0.55);
+          const revealProg = Math.min(1, Math.max(0, (wH * 0.85 - r.top) / revealRange));
+          setAboutScroll(revealProg);
         }
 
         /* Visibility pinned card progress */
@@ -677,13 +669,14 @@ export default function CinematicContentSections() {
           }
         }
 
-        /* Why Choose Our Engineering Standard — Zero-Friction Pinned SVG Progress */
+        /* Why Choose Our Solutions? — Fill begins right as the light-blue curve enters viewport */
         const whyEl = whyRef.current;
         if (whyEl) {
           const r = whyEl.getBoundingClientRect();
           if (r.top <= wH * 0.9 && r.bottom > 80) setWhyInView(true);
-          const scrollable = Math.max(1, whyEl.offsetHeight - wH);
-          const scrolled = Math.max(0, -r.top);
+          const entryOffset = wH * 0.65;
+          const scrollable = Math.max(1, whyEl.offsetHeight - wH + entryOffset);
+          const scrolled = Math.max(0, entryOffset - r.top);
           whyTargetRef.current = Math.min(1, Math.max(0, scrolled / scrollable));
         }
       });
@@ -767,63 +760,75 @@ export default function CinematicContentSections() {
               <div className="lg:col-span-6 flex flex-col gap-6">
                 <h2 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[1.05] text-white">
                   <span className="block">
-                    {["We", "Turn", "Ideas"].map((word, wIdx) => (
-                      <span
-                        key={word}
-                        style={{ transitionDelay: `${wIdx * 70}ms` }}
-                        className={`inline-block mr-3 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                          aboutInView ? "opacity-100 translate-y-0" : "opacity-20 translate-y-4"
-                        }`}
-                      >
-                        {word}
-                      </span>
-                    ))}
+                    {["We", "Turn", "Ideas"].map((word, wIdx) => {
+                      const threshold = wIdx * 0.04;
+                      const lit = aboutScroll >= threshold;
+                      return (
+                        <span
+                          key={word}
+                          className={`inline-block mr-3 transition-all duration-300 ${
+                            lit ? "opacity-100 translate-y-0" : "opacity-20 translate-y-2"
+                          }`}
+                        >
+                          {word}
+                        </span>
+                      );
+                    })}
                   </span>
                   <span className="block text-blue-200">
-                    {["Into", "Impact."].map((word, wIdx) => (
-                      <span
-                        key={word}
-                        style={{ transitionDelay: `${(wIdx + 3) * 70}ms` }}
-                        className={`inline-block mr-3 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                          aboutInView ? "opacity-100 translate-y-0" : "opacity-20 translate-y-4"
-                        }`}
-                      >
-                        {word}
-                      </span>
-                    ))}
+                    {["Into", "Impact."].map((word, wIdx) => {
+                      const threshold = (wIdx + 3) * 0.04;
+                      const lit = aboutScroll >= threshold;
+                      return (
+                        <span
+                          key={word}
+                          className={`inline-block mr-3 transition-all duration-300 ${
+                            lit ? "opacity-100 translate-y-0" : "opacity-20 translate-y-2"
+                          }`}
+                        >
+                          {word}
+                        </span>
+                      );
+                    })}
                   </span>
                 </h2>
 
                 <p className="text-lg sm:text-xl font-light leading-relaxed text-blue-100">
                   {"Peasiah Solutions is Nigeria's dedicated dual-pathway growth partner. We bridge the critical gap between digital visibility and physical operational resilience for ambitious commercial enterprises."
                     .split(" ")
-                    .map((word, idx) => (
-                      <span
-                        key={idx}
-                        style={{ transitionDelay: `${160 + idx * 22}ms` }}
-                        className={`inline-block mr-[0.28em] transition-all duration-500 ease-out ${
-                          aboutInView ? "opacity-100 translate-y-0" : "opacity-20 translate-y-2"
-                        }`}
-                      >
-                        {word}
-                      </span>
-                    ))}
+                    .map((word, idx, arr) => {
+                      const threshold = 0.14 + (idx / arr.length) * 0.36;
+                      const lit = aboutScroll >= threshold;
+                      return (
+                        <span
+                          key={idx}
+                          className={`inline-block mr-[0.28em] transition-opacity duration-200 ${
+                            lit ? "opacity-100" : "opacity-25"
+                          }`}
+                        >
+                          {word}
+                        </span>
+                      );
+                    })}
                 </p>
 
                 <p className="text-sm sm:text-base leading-relaxed font-light text-blue-100/90">
                   {"We believe that modern businesses should not be constrained by fragmented freelance agencies or erratic power outages. By uniting precision digital branding with robust, bench-tested power hardware, we provide institutional stability from our Lagos dispatch hub to commercial operators across all 36 Nigerian states."
                     .split(" ")
-                    .map((word, idx) => (
-                      <span
-                        key={idx}
-                        style={{ transitionDelay: `${360 + idx * 14}ms` }}
-                        className={`inline-block mr-[0.26em] transition-all duration-500 ease-out ${
-                          aboutInView ? "opacity-100 translate-y-0" : "opacity-15 translate-y-2"
-                        }`}
-                      >
-                        {word}
-                      </span>
-                    ))}
+                    .map((word, idx, arr) => {
+                      const threshold = 0.48 + (idx / arr.length) * 0.42;
+                      const lit = aboutScroll >= threshold;
+                      return (
+                        <span
+                          key={idx}
+                          className={`inline-block mr-[0.26em] transition-opacity duration-200 ${
+                            lit ? "opacity-100" : "opacity-20"
+                          }`}
+                        >
+                          {word}
+                        </span>
+                      );
+                    })}
                 </p>
 
                 <div

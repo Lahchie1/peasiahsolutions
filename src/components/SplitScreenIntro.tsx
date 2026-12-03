@@ -18,6 +18,7 @@ export default function SplitScreenIntro() {
   useEffect(() => {
     if (shouldSkip) {
       hasPlayedIntro = true;
+      (window as unknown as { __peasiahIntroDone?: boolean }).__peasiahIntroDone = true;
       window.dispatchEvent(new CustomEvent("homepage-revealed"));
       return;
     }
@@ -30,6 +31,7 @@ export default function SplitScreenIntro() {
     // Stage 2: Curtain split animation takes 1.2s (total 3.2s from load)
     const doneTimer = setTimeout(() => {
       hasPlayedIntro = true;
+      (window as unknown as { __peasiahIntroDone?: boolean }).__peasiahIntroDone = true;
       setStage("done");
       // Notify navigation bar and other components that homepage is fully revealed
       window.dispatchEvent(new CustomEvent("homepage-revealed"));
