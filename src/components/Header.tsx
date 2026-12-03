@@ -104,25 +104,25 @@ export default function Header() {
           : "bg-transparent border-b border-transparent py-4 text-white"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo: White on dark hero, Full Color on white background */}
-        <Link
-          href="/"
-          className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4EAA] rounded-[8px]"
-          title="Peasiah Solutions - Home"
-        >
-          <Image
-            src={isOpaque ? "/logo/logo-c.png" : "/logo/logo-w.png"}
-            alt="Peasiah Solutions"
-            width={160}
-            height={40}
-            className="h-7 sm:h-8 w-auto object-contain transition-transform group-hover:scale-105"
-            priority
-          />
-        </Link>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex md:grid md:grid-cols-3 items-center justify-between">
+        {/* Left on Desktop: Minimal Desktop Nav Links | Left on Mobile: Brand Logo */}
+        <div className="flex items-center md:justify-self-start">
+          <Link
+            href="/"
+            className="flex md:hidden items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4EAA] rounded-[8px]"
+            title="Peasiah Solutions - Home"
+          >
+            <Image
+              src={isOpaque ? "/logo/logo-c.png" : "/logo/logo-w.png"}
+              alt="Peasiah Solutions"
+              width={160}
+              height={40}
+              className="h-7 w-auto object-contain transition-transform group-hover:scale-105"
+              priority
+            />
+          </Link>
 
-        {/* Minimal Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
           {NAV_LINKS.map((link) => {
             const isActive =
               pathname === link.href ||
@@ -198,10 +198,29 @@ export default function Header() {
               </Link>
             );
           })}
-        </nav>
+          </nav>
+        </div>
 
-        {/* Action Area: Direct Inquiry + Start a Conversation */}
-        <div className="hidden sm:flex items-center gap-3">
+        {/* Center on Desktop: Brand Logo */}
+        <div className="hidden md:flex items-center justify-self-center">
+          <Link
+            href="/"
+            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F4EAA] rounded-[8px]"
+            title="Peasiah Solutions - Home"
+          >
+            <Image
+              src={isOpaque ? "/logo/logo-c.png" : "/logo/logo-w.png"}
+              alt="Peasiah Solutions"
+              width={160}
+              height={40}
+              className="h-7 sm:h-8 w-auto object-contain transition-transform group-hover:scale-105"
+              priority
+            />
+          </Link>
+        </div>
+
+        {/* Right: Action Area: Direct Inquiry + Start a Conversation */}
+        <div className="hidden sm:flex items-center gap-3 md:justify-self-end">
           <a
             href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions%2C%20I%20would%20like%20to%20make%20a%20direct%20inquiry%20about%20your%20Visibility%20or%20Power%20solutions."
             target="_blank"

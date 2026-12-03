@@ -477,54 +477,68 @@ export default function CinematicScrollExperience() {
             </div>
 
             {/* ========================================================
-                4 SCATTERED SOCIAL PROOFS (Pop up immediately after Heading 01)
+                4 SOCIAL PROOFS (Left & Right pairs, 40px vertical spacing, visible glass)
                 ======================================================== */}
             {[
               {
-                stat: "20+ Forward Thinking Businesses",
-                sub: "Across all 36 Nigerian states",
-                pos: "top-[10%] left-4 lg:left-8",
-                delay: "200ms",
+                sideClass: "left-4 lg:left-8",
+                items: [
+                  {
+                    stat: "20+ Forward Thinking Businesses",
+                    sub: "Across all 36 Nigerian states",
+                    delay: "200ms",
+                  },
+                  {
+                    stat: "Quick response time",
+                    sub: "Direct WhatsApp advisory desk",
+                    delay: "480ms",
+                  },
+                ],
               },
               {
-                stat: "Creative & Distinctive Designs",
-                sub: "Crafted for market authority",
-                pos: "top-[12%] right-4 lg:right-8",
-                delay: "340ms",
+                sideClass: "right-4 lg:right-8",
+                items: [
+                  {
+                    stat: "Creative & Distinctive Designs",
+                    sub: "Crafted for market authority",
+                    delay: "340ms",
+                  },
+                  {
+                    stat: "Result driven marketing",
+                    sub: "Built for measurable growth",
+                    delay: "620ms",
+                  },
+                ],
               },
-              {
-                stat: "Quick response time",
-                sub: "Direct WhatsApp advisory desk",
-                pos: "bottom-[13%] left-4 lg:left-10",
-                delay: "480ms",
-              },
-              {
-                stat: "Result driven marketing",
-                sub: "Built for measurable growth",
-                pos: "bottom-[11%] right-4 lg:right-10",
-                delay: "620ms",
-              },
-            ].map((proof) => {
+            ].map((group, gIdx) => {
               const showProof =
                 heroHeadingRevealed && currentTimeSec <= HEADING_WINDOWS[0].endSec;
               return (
                 <div
-                  key={proof.stat}
-                  style={{ transitionDelay: showProof ? proof.delay : "0ms" }}
-                  className={`hidden md:flex items-center gap-3 absolute ${proof.pos} px-4 py-3 rounded-xl bg-black/65 backdrop-blur-md border border-white/15 shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    showProof
-                      ? "opacity-100 scale-100 translate-y-0"
-                      : "opacity-0 scale-90 translate-y-3"
-                  }`}
+                  key={gIdx}
+                  className={`hidden md:flex flex-col gap-[40px] absolute top-1/2 -translate-y-1/2 ${group.sideClass}`}
                 >
-                  <div>
-                    <p className="font-headline text-xs font-bold text-white leading-tight">
-                      {proof.stat}
-                    </p>
-                    <p className="text-[11px] text-zinc-400 leading-tight mt-0.5">
-                      {proof.sub}
-                    </p>
-                  </div>
+                  {group.items.map((proof) => (
+                    <div
+                      key={proof.stat}
+                      style={{ transitionDelay: showProof ? proof.delay : "0ms" }}
+                      className={`flex items-center gap-3 px-4 py-3 rounded-xl bg-white/12 backdrop-blur-md border border-white/25 shadow-[0_8px_32px_rgba(31,78,170,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        showProof
+                          ? "opacity-100 scale-100 translate-y-0"
+                          : "opacity-0 scale-90 translate-y-3"
+                      }`}
+                    >
+                      <span className="w-2 h-2 rounded-full bg-[#3A6BC4] shrink-0 shadow-[0_0_8px_rgba(58,107,196,0.9)]" />
+                      <div>
+                        <p className="font-headline text-xs font-bold text-white leading-tight">
+                          {proof.stat}
+                        </p>
+                        <p className="text-[11px] text-zinc-200/85 leading-tight mt-0.5">
+                          {proof.sub}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               );
             })}

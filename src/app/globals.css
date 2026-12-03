@@ -97,8 +97,58 @@
     }
   }
 
-  .group:hover .icon-fly {
+  button:hover .icon-fly,
+  a:hover .icon-fly {
     animation: iconFly 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Subtle tactile architectural dot texture for backgrounds */
+  .bg-subtle-texture {
+    background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .bg-subtle-texture-dark {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  @keyframes waveScrollLTR {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  @keyframes waveBob {
+    0%,
+    100% {
+      transform: translateY(-10px);
+    }
+    50% {
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes fadeSlideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-wave-ltr {
+    animation: waveScrollLTR 34s linear infinite;
+  }
+
+  .animate-wave-ltr:hover {
+    animation-play-state: paused;
   }
 
   @media (pointer: fine) {

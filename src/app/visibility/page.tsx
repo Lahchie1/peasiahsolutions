@@ -161,7 +161,7 @@ export default function VisibilityPage() {
                 pathname: "/contact",
                 query: { division: "visibility", budgetTier: "under-120k" },
               }}
-              className="group shrink-0 h-11 px-6 rounded-full bg-[#0F172A] hover:bg-black text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm"
+              className="group shrink-0 h-11 px-6 rounded-lg bg-[#0F172A] hover:bg-black text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm"
             >
               <span>Request Custom Scope</span>
               <span className="inline-flex overflow-hidden">

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { POWER_PRODUCTS, SITE_CONFIG } from "@/lib/data";
+import { POWER_PRODUCTS, SITE_CONFIG, WORK_CASE_STUDIES } from "@/lib/data";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -25,7 +25,105 @@ import {
   Fan,
   HardDrive,
   Wrench,
+  Plus,
 } from "lucide-react";
+
+function getSelectedHomeWorks() {
+  const picked: typeof WORK_CASE_STUDIES = [];
+  const tryPick = (matcher: (cs: (typeof WORK_CASE_STUDIES)[number]) => boolean) => {
+    const found = WORK_CASE_STUDIES.find((cs) => !picked.includes(cs) && matcher(cs));
+    if (found) picked.push(found);
+  };
+
+  tryPick((cs) =>
+    `${cs.discipline} ${cs.tags.join(" ")}`.toLowerCase().match(/brand|logo|identity|guidelines/) !== null
+  );
+  tryPick((cs) =>
+    `${cs.discipline} ${cs.tags.join(" ")}`.toLowerCase().match(/web|app|development|software/) !== null
+  );
+  tryPick((cs) =>
+    `${cs.discipline} ${cs.tags.join(" ")}`.toLowerCase().match(/social|motion|video|media/) !== null
+  );
+
+  for (const cs of WORK_CASE_STUDIES) {
+    if (picked.length >= 3) break;
+    if (!picked.includes(cs)) picked.push(cs);
+  }
+  return picked.slice(0, 3);
+}
+
+const SELECTED_HOME_WORKS = getSelectedHomeWorks();
+
+const ENGINEERING_PILLARS = [
+  {
+    number: "01",
+    title: "Clarity Over Complexity",
+    desc: "We believe businesses grow faster when their brand and message are clear. No fluff, no confusion — just precise visibility that works.",
+    icon: Sparkles,
+    cardClass: "bg-[#1F4EAA] border-[#3A6BC4]/50 text-white",
+    subClass: "text-blue-100",
+    waveDelay: "0s",
+  },
+  {
+    number: "02",
+    title: "Quality That Matches Reality",
+    desc: "We deliver work that respects Nigerian economic realities while still raising the standard. Premium results without unnecessary cost.",
+    icon: Scale,
+    cardClass: "bg-[#0F172A] border-white/15 text-white",
+    subClass: "text-slate-300",
+    waveDelay: "-1.2s",
+  },
+  {
+    number: "03",
+    title: "Honesty in Scope",
+    desc: "We say exactly what we will do and what we will not do. Transparent boundaries and contract-locked milestones build lasting trust.",
+    icon: ShieldCheck,
+    cardClass: "bg-[#183D88] border-[#3A6BC4]/40 text-white",
+    subClass: "text-blue-100",
+    waveDelay: "-2.4s",
+  },
+  {
+    number: "04",
+    title: "Results You Can Measure",
+    desc: "We focus on outcomes that matter — stronger perception, higher-value enquiries, and power systems that perform under local conditions.",
+    icon: TrendingUp,
+    cardClass: "bg-[#0B0F19] border-white/15 text-white",
+    subClass: "text-zinc-300",
+    waveDelay: "-3.6s",
+  },
+  {
+    number: "05",
+    title: "Direct Human Support",
+    desc: "Real people, real conversations. No bots, no ticket queues — just clear engineering and creative guidance when you need it.",
+    icon: MessageSquare,
+    cardClass: "bg-white border-[#E2E8F0] text-[#0F172A]",
+    subClass: "text-[#475569]",
+    waveDelay: "-4.8s",
+  },
+];
+
+const HOME_FAQS = [
+  {
+    q: "How do your Visibility Solutions packages work?",
+    a: "We offer structured, contract-locked tiers: Core Visibility (₦120,000 flat), Growth Visibility (₦180,000–₦220,000), Custom Enterprise (₦250,000+), and Custom Single-Service Scopes under ₦120,000 for individual brand, web, social, or motion deliverables.",
+  },
+  {
+    q: "Are your Solar Generators and Custom Battery Builds stocked or built to order?",
+    a: "Every Solar Generator, Custom LiFePO4/Lithium-ion Battery Bank, and Mobile Power Bank is engineered, assembled, and bench-tested on request to match your exact load, voltage (12V–48V+), and runtime requirements—never generic off-the-shelf inventory.",
+  },
+  {
+    q: "Do you sell standalone bicycles, rechargeable fans, or UPS units?",
+    a: "No. For existing e-bikes, rechargeable fans, and UPS units, we engineer and supply custom replacement or upgraded lithium battery packs only. If you already own a manual bicycle, we also offer a full Bicycle-to-E-Bike conversion service.",
+  },
+  {
+    q: "How long does a typical Visibility or Power build take?",
+    a: "Core Visibility engagements deliver in 7–10 business days, while Growth platforms take 14–21 business days. Custom Power builds are sized, assembled, bench-tested, and dispatched nationwide across all 36 Nigerian states & FCT within agreed engineering timelines.",
+  },
+  {
+    q: "How do I get an accurate quote for my home, office, or clinic power setup?",
+    a: "Use our interactive Solar Load Sizing Calculator on the Power page to select your appliances and backup hours, then click 'Request Quote for This Setup' or 'Send Sizing via WhatsApp' to send your exact wattage and battery specs straight to our engineering desk.",
+  },
+];
 
 const PeasiahStar3D = dynamic(() => import("./PeasiahStar3D"), { ssr: false });
 
@@ -438,7 +536,17 @@ export default function CinematicContentSections() {
   const [whyInView, setWhyInView] = useState(false);
   const [testiInView, setTestiInView] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [testiPaused, setTestiPaused] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [ctaInView, setCtaInView] = useState(false);
+
+  useEffect(() => {
+    if (testiPaused) return;
+    const timer = setInterval(() => {
+      setActiveTestimonial((prev) => (prev + 1) % clientTestimonials.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [testiPaused]);
 
   const aboutRef = useRef<HTMLDivElement>(null);
   const visRef = useRef<HTMLDivElement>(null);
@@ -587,7 +695,7 @@ export default function CinematicContentSections() {
       <div
         id="about-section"
         ref={aboutRef}
-        className="relative z-20 w-full bg-[#1F4EAA] text-white"
+        className="relative z-20 w-full bg-[#1F4EAA] bg-subtle-texture-dark text-white"
         style={{ height: "118vh" }}
       >
         <div className="sticky top-0 min-h-screen w-full flex items-center overflow-hidden py-20 sm:py-24">
@@ -601,53 +709,80 @@ export default function CinematicContentSections() {
           <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6 flex flex-col gap-6">
-                <h2
-                  className={`font-headline text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[1.05] text-white transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    aboutInView ? "translate-y-0" : "translate-y-12"
-                  }`}
-                >
-                  <span className="block">We Turn Ideas</span>
-                  <span
-                    className={`block text-blue-200 transition-transform duration-700 delay-150 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      aboutInView ? "translate-y-0" : "translate-y-8"
-                    }`}
-                  >
-                    Into Impact.
+                <h2 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[1.05] text-white">
+                  <span className="block">
+                    {["We", "Turn", "Ideas"].map((word, wIdx) => (
+                      <span
+                        key={word}
+                        style={{ transitionDelay: `${wIdx * 70}ms` }}
+                        className={`inline-block mr-3 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                          aboutInView ? "opacity-100 translate-y-0" : "opacity-20 translate-y-4"
+                        }`}
+                      >
+                        {word}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="block text-blue-200">
+                    {["Into", "Impact."].map((word, wIdx) => (
+                      <span
+                        key={word}
+                        style={{ transitionDelay: `${(wIdx + 3) * 70}ms` }}
+                        className={`inline-block mr-3 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                          aboutInView ? "opacity-100 translate-y-0" : "opacity-20 translate-y-4"
+                        }`}
+                      >
+                        {word}
+                      </span>
+                    ))}
                   </span>
                 </h2>
 
-                <p
-                  className={`text-lg sm:text-xl font-light leading-relaxed text-blue-100 transition-transform duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    aboutInView ? "translate-y-0" : "translate-y-10"
-                  }`}
-                >
-                  Peasiah Solutions is Nigeria&apos;s dedicated dual-pathway growth partner. We bridge
-                  the critical gap between digital visibility and physical operational resilience for
-                  ambitious commercial enterprises.
+                <p className="text-lg sm:text-xl font-light leading-relaxed text-blue-100">
+                  {"Peasiah Solutions is Nigeria's dedicated dual-pathway growth partner. We bridge the critical gap between digital visibility and physical operational resilience for ambitious commercial enterprises."
+                    .split(" ")
+                    .map((word, idx) => (
+                      <span
+                        key={idx}
+                        style={{ transitionDelay: `${160 + idx * 22}ms` }}
+                        className={`inline-block mr-[0.28em] transition-all duration-500 ease-out ${
+                          aboutInView ? "opacity-100 translate-y-0" : "opacity-20 translate-y-2"
+                        }`}
+                      >
+                        {word}
+                      </span>
+                    ))}
                 </p>
 
-                <p
-                  className={`text-sm sm:text-base leading-relaxed font-light text-blue-100/90 transition-transform duration-700 delay-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    aboutInView ? "translate-y-0" : "translate-y-10"
-                  }`}
-                >
-                  We believe that modern businesses should not be constrained by fragmented freelance
-                  agencies or erratic power outages. By uniting precision digital branding with
-                  robust, bench-tested power hardware, we provide institutional stability from our
-                  Lagos dispatch hub to commercial operators across all 36 Nigerian states.
+                <p className="text-sm sm:text-base leading-relaxed font-light text-blue-100/90">
+                  {"We believe that modern businesses should not be constrained by fragmented freelance agencies or erratic power outages. By uniting precision digital branding with robust, bench-tested power hardware, we provide institutional stability from our Lagos dispatch hub to commercial operators across all 36 Nigerian states."
+                    .split(" ")
+                    .map((word, idx) => (
+                      <span
+                        key={idx}
+                        style={{ transitionDelay: `${360 + idx * 14}ms` }}
+                        className={`inline-block mr-[0.26em] transition-all duration-500 ease-out ${
+                          aboutInView ? "opacity-100 translate-y-0" : "opacity-15 translate-y-2"
+                        }`}
+                      >
+                        {word}
+                      </span>
+                    ))}
                 </p>
 
                 <div
-                  className={`pt-4 flex flex-wrap items-center gap-4 transition-transform duration-700 delay-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    aboutInView ? "translate-y-0" : "translate-y-8"
+                  className={`pt-4 flex flex-wrap items-center gap-4 transition-all duration-700 delay-[520ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    aboutInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                   }`}
                 >
                   <Link
                     href="/about"
-                    className="group px-6 py-3.5 font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] transition-all flex items-center gap-2 shadow-md bg-white hover:bg-blue-50 text-[#1F4EAA]"
+                    className="group h-11 px-6 font-headline text-xs font-semibold uppercase tracking-wider rounded-lg transition-all flex items-center gap-2 shadow-md bg-white hover:bg-blue-50 text-[#1F4EAA]"
                   >
                     <span>Read Corporate Doctrine</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <span className="inline-flex overflow-hidden">
+                      <ArrowRight className="w-4 h-4 icon-fly" />
+                    </span>
                   </Link>
                 </div>
               </div>
@@ -663,6 +798,92 @@ export default function CinematicContentSections() {
           </div>
         </div>
       </div>
+
+      {/* ═══════════════════════════════════════════════════════
+          SELECTED WORKS (3 Priority Projects from /work)
+          ═══════════════════════════════════════════════════════ */}
+      <section className="relative z-20 w-full bg-[#F8FAFC] bg-subtle-texture py-20 sm:py-24 border-b border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold block mb-2">
+                Selected Works
+              </span>
+              <h2 className="font-headline text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#0F172A]">
+                Crafted for Market Authority
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+                Featured brand identities, guidelines, and digital systems engineered for ambitious
+                Nigerian and global businesses.
+              </p>
+            </div>
+            <Link
+              href="/work"
+              className="group shrink-0 h-11 px-5 rounded-lg bg-[#0F172A] hover:bg-black text-white font-headline text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all shadow-sm"
+            >
+              <span>View All Works</span>
+              <span className="inline-flex overflow-hidden">
+                <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+              </span>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {SELECTED_HOME_WORKS.map((cs) => (
+              <Link
+                key={cs.slug}
+                href={`/work/${cs.slug}`}
+                className="group relative flex flex-col justify-between bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#1F4EAA] overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500"
+              >
+                <div>
+                  <div className="relative w-full h-60 bg-zinc-900 overflow-hidden">
+                    <Image
+                      src={cs.coverImage}
+                      alt={cs.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover group-hover:scale-108 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+
+                    {/* Top Floating Pill + Hover Arrow */}
+                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                      <span className="px-3 py-1 rounded-lg bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-wider text-white font-semibold">
+                        {cs.industry}
+                      </span>
+                      <span className="w-9 h-9 rounded-lg bg-white text-[#1F4EAA] flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </div>
+
+                    {/* Bottom Reveal Caption on Image */}
+                    <div className="absolute bottom-4 left-4 right-4 translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-blue-300 font-bold block">
+                        {cs.discipline}
+                      </span>
+                      <h3 className="font-headline text-xl font-bold text-white mt-0.5">
+                        {cs.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="p-6">
+                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed line-clamp-2">
+                      {cs.shortDescription}
+                    </p>
+                    {cs.resultHighlight && (
+                      <div className="mt-4 px-3 py-2 rounded-lg bg-[#EBF2FF] border border-[#1F4EAA]/20 text-xs font-semibold text-[#1F4EAA] flex items-center gap-2">
+                        <TrendingUp className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">{cs.resultHighlight}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ═══════════════════════════════════════════════════════
           SECTION B — VISIBILITY SOLUTIONS (Pinned card carousel)
@@ -817,16 +1038,22 @@ export default function CinematicContentSections() {
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION D — WHY CHOOSE US (Bento Grid)
+          SECTION D — WHY CHOOSE OUR ENGINEERING STANDARD (Wavy LTR "This Is Our Thing")
           ═══════════════════════════════════════════════════════ */}
-      <div id="why-choose-us" ref={whyRef} className="relative w-full py-20 bg-[#F8FAFC]">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
-          {/* Header */}
+      <div
+        id="why-choose-us"
+        ref={whyRef}
+        className="relative w-full py-24 bg-[#F8FAFC] bg-subtle-texture overflow-hidden border-b border-[#E2E8F0]"
+      >
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 mb-12">
           <div
-            className={`text-center max-w-3xl mx-auto mb-12 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            className={`text-center max-w-3xl mx-auto transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               whyInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
+            <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold block mb-2">
+              This Is Our Thing
+            </span>
             <h2 className="text-3xl md:text-4xl font-bold text-[#0F172A]">
               Why Choose Our Engineering Standard
             </h2>
@@ -834,117 +1061,58 @@ export default function CinematicContentSections() {
               Eliminating freelance unpredictability and vague hardware trading across Nigeria.
             </p>
           </div>
+        </div>
 
-          {/* Bento Grid — Sketch Layout with Vibrant Readable Card Colors */}
-          <div className="grid grid-cols-12 lg:grid-rows-3 gap-4">
-            {/* Card 1 — Left Tall (Full Height) */}
-            <div
-              style={{ transitionDelay: "120ms" }}
-              className={`col-span-12 lg:col-span-4 lg:row-span-3 relative bg-[#1F4EAA] rounded-2xl border border-[#183D88] p-8 flex flex-col justify-between hover:shadow-lg transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                whyInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
-            >
-              <div>
-                <div className="p-3 rounded-xl bg-white/15 text-white w-fit mb-6">
-                  <Sparkles className="w-5 h-5" />
+        {/* Continuous Left-to-Right Wavy Stream */}
+        <div className="relative w-full py-6 overflow-hidden">
+          <div className="flex w-max animate-wave-ltr gap-6 px-3">
+            {[...ENGINEERING_PILLARS, ...ENGINEERING_PILLARS].map((pillar, idx) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={`${pillar.number}-${idx}`}
+                  style={{
+                    animation: "waveBob 4.6s ease-in-out infinite",
+                    animationDelay: pillar.waveDelay,
+                  }}
+                  className={`w-[300px] sm:w-[330px] shrink-0 rounded-2xl border p-7 flex flex-col justify-between shadow-md hover:shadow-xl transition-shadow ${pillar.cardClass}`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="p-2.5 rounded-xl bg-current/10 w-fit">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-mono font-bold opacity-60">
+                        {pillar.number}
+                      </span>
+                    </div>
+                    <h3 className="font-headline text-xl font-bold mb-3">{pillar.title}</h3>
+                    <p className={`text-sm leading-relaxed ${pillar.subClass}`}>{pillar.desc}</p>
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-4">Clarity Over Complexity</h3>
-                <p className="text-sm sm:text-base text-blue-100 leading-relaxed">
-                  We believe businesses grow faster when their brand and message are clear. No
-                  fluff, no confusion — just precise visibility that works.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 2 — Top-Right Wide */}
-            <div
-              style={{ transitionDelay: "200ms" }}
-              className={`col-span-12 lg:col-span-8 lg:row-span-1 relative bg-[#0F172A] rounded-2xl border border-[#1E293B] p-8 flex flex-col justify-between hover:shadow-lg transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                whyInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-4 mb-3">
-                <h3 className="text-xl font-bold text-white">Quality That Matches Reality</h3>
-                <div className="p-2.5 rounded-xl bg-white/10 text-white shrink-0">
-                  <Scale className="w-5 h-5" />
-                </div>
-              </div>
-              <p className="text-sm text-slate-300 leading-relaxed max-w-2xl">
-                We deliver work that respects Nigerian economic realities while still raising the
-                standard. Premium results without unnecessary cost.
-              </p>
-            </div>
-
-            {/* Card 3 — Bottom-Middle Tall */}
-            <div
-              style={{ transitionDelay: "280ms" }}
-              className={`col-span-12 md:col-span-6 lg:col-span-4 lg:row-span-2 relative bg-[#0F766E] rounded-2xl border border-[#0D9488] p-8 flex flex-col justify-between hover:shadow-lg transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                whyInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
-            >
-              <div>
-                <div className="p-2.5 rounded-xl bg-white/15 text-white w-fit mb-5">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3">Honesty in Scope</h3>
-                <p className="text-sm text-teal-50 leading-relaxed">
-                  We say exactly what we will do and what we will not do. Transparent boundaries
-                  build lasting trust.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 4 — Bottom-Right Top */}
-            <div
-              style={{ transitionDelay: "360ms" }}
-              className={`col-span-12 md:col-span-6 lg:col-span-4 lg:row-span-1 relative bg-[#047857] rounded-2xl border border-[#059669] p-7 flex flex-col justify-between hover:shadow-lg transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                whyInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-4 mb-2.5">
-                <h3 className="text-lg font-bold text-white">Results You Can Measure</h3>
-                <div className="p-2 rounded-xl bg-white/15 text-white shrink-0">
-                  <TrendingUp className="w-4 h-4" />
-                </div>
-              </div>
-              <p className="text-sm text-emerald-50 leading-relaxed">
-                We focus on outcomes that matter — better perception, more enquiries, and systems
-                that actually perform under local conditions.
-              </p>
-            </div>
-
-            {/* Card 5 — Bottom-Right Bottom */}
-            <div
-              style={{ transitionDelay: "440ms" }}
-              className={`col-span-12 lg:col-span-4 lg:row-span-1 relative bg-[#4338CA] rounded-2xl border border-[#4F46E5] p-7 flex flex-col justify-between hover:shadow-lg transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                whyInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-4 mb-2.5">
-                <h3 className="text-lg font-bold text-white">Direct Human Support</h3>
-                <div className="p-2 rounded-xl bg-white/15 text-white shrink-0">
-                  <MessageSquare className="w-4 h-4" />
-                </div>
-              </div>
-              <p className="text-sm text-indigo-100 leading-relaxed">
-                Real people, real conversations. No bots, no ticket queues — just clear communication
-                when you need it.
-              </p>
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION D2 — TESTIMONIALS (8 Selectors Around Container)
+          SECTION D2 — TESTIMONIALS (Auto-switches every 5s, Brand Palette)
           ═══════════════════════════════════════════════════════ */}
-      <div id="testimonials" ref={testiRef} className="relative w-full py-24 bg-[#FFFFFF]">
+      <div
+        id="testimonials"
+        ref={testiRef}
+        className="relative w-full py-24 bg-[#FFFFFF] bg-subtle-texture border-b border-[#E2E8F0]"
+      >
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
           <div
             className={`text-center max-w-3xl mx-auto mb-12 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               testiInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
+            <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold block mb-2">
+              Client Voices
+            </span>
             <h2 className="text-3xl md:text-4xl font-bold text-[#0F172A]">
               What Are Our Clients Saying?
             </h2>
@@ -954,9 +1122,11 @@ export default function CinematicContentSections() {
             </p>
           </div>
 
-          {/* Review Container with 8 Selectors All Around */}
+          {/* Review Container with 8 Selectors All Around + 5s Auto-Switch */}
           <div
-            className={`bg-[#111111] rounded-2xl overflow-hidden border border-white/10 shadow-xl transition-all duration-700 delay-150 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            onMouseEnter={() => setTestiPaused(true)}
+            onMouseLeave={() => setTestiPaused(false)}
+            className={`bg-[#0B0F19] rounded-2xl overflow-hidden border border-[#1E293B] shadow-2xl transition-all duration-700 delay-150 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               testiInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
@@ -972,10 +1142,14 @@ export default function CinematicContentSections() {
                     onClick={() => setActiveTestimonial(idx)}
                     className={`relative py-5 px-4 text-center transition-colors duration-200 ${
                       idx === 0 ? "border-r border-white/10" : ""
-                    } ${isActive ? "bg-[#1A1A1A] text-white" : "bg-[#121212] text-zinc-500 hover:text-zinc-300"}`}
+                    } ${
+                      isActive
+                        ? "bg-[#111827] text-white"
+                        : "bg-[#0B0F19] text-zinc-500 hover:text-zinc-300"
+                    }`}
                   >
                     {isActive && (
-                      <span className="absolute top-0 inset-x-0 h-[2px] bg-[#D6A83F]" />
+                      <span className="absolute top-0 inset-x-0 h-[3px] bg-[#3A6BC4]" />
                     )}
                     <span className="font-headline text-xs sm:text-sm font-bold uppercase tracking-wider">
                       {item.company}
@@ -987,7 +1161,6 @@ export default function CinematicContentSections() {
 
             {/* Middle Row: Left 2 Selectors + Central Review + Right 2 Selectors */}
             <div className="flex flex-col lg:flex-row items-stretch">
-              {/* Left 2 Selectors (desktop vertical stack, mobile 2-col row) */}
               <div className="grid grid-cols-2 lg:grid-cols-1 lg:w-48 shrink-0 border-b lg:border-b-0 lg:border-r border-white/10">
                 {[6, 7].map((idx, pos) => {
                   const item = clientTestimonials[idx];
@@ -999,10 +1172,14 @@ export default function CinematicContentSections() {
                       onClick={() => setActiveTestimonial(idx)}
                       className={`relative py-5 px-4 text-center flex items-center justify-center transition-colors duration-200 ${
                         pos === 0 ? "border-r lg:border-r-0 lg:border-b border-white/10" : ""
-                      } ${isActive ? "bg-[#1A1A1A] text-white" : "bg-[#121212] text-zinc-500 hover:text-zinc-300"}`}
+                      } ${
+                        isActive
+                          ? "bg-[#111827] text-white"
+                          : "bg-[#0B0F19] text-zinc-500 hover:text-zinc-300"
+                      }`}
                     >
                       {isActive && (
-                        <span className="absolute top-0 inset-x-0 lg:inset-x-auto lg:left-0 lg:inset-y-0 h-[2px] lg:h-auto lg:w-[2px] bg-[#D6A83F]" />
+                        <span className="absolute top-0 inset-x-0 lg:inset-x-auto lg:left-0 lg:inset-y-0 h-[3px] lg:h-auto lg:w-[3px] bg-[#3A6BC4]" />
                       )}
                       <span className="font-headline text-xs sm:text-sm font-bold uppercase tracking-wider">
                         {item.company}
@@ -1012,30 +1189,35 @@ export default function CinematicContentSections() {
                 })}
               </div>
 
-              {/* Central Quote Showcase */}
+              {/* Central Quote Showcase with Smooth Keyed Slide/Fade Transition */}
               <div className="flex-1 px-6 sm:px-12 py-14 sm:py-16 flex flex-col items-center justify-center text-center min-h-[300px]">
-                <div className="w-14 h-14 rounded-full bg-[#1F4EAA] border-2 border-white/20 flex items-center justify-center text-white font-headline font-bold text-sm mb-7 shadow-md">
-                  {clientTestimonials[activeTestimonial].initials}
-                </div>
+                <div
+                  key={activeTestimonial}
+                  style={{ animation: "fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1)" }}
+                  className="flex flex-col items-center"
+                >
+                  <div className="w-14 h-14 rounded-full bg-[#1F4EAA] border-2 border-[#3A6BC4]/60 flex items-center justify-center text-white font-headline font-bold text-sm mb-7 shadow-md">
+                    {clientTestimonials[activeTestimonial].initials}
+                  </div>
 
-                <blockquote className="text-lg sm:text-xl md:text-2xl italic font-light text-white leading-relaxed max-w-2xl">
-                  &ldquo;{clientTestimonials[activeTestimonial].quote}&rdquo;
-                </blockquote>
+                  <blockquote className="text-lg sm:text-xl md:text-2xl italic font-light text-white leading-relaxed max-w-2xl">
+                    &ldquo;{clientTestimonials[activeTestimonial].quote}&rdquo;
+                  </blockquote>
 
-                <div className="mt-7">
-                  <p className="text-xs sm:text-sm font-semibold text-white">
-                    {clientTestimonials[activeTestimonial].name}{" "}
-                    <span className="text-zinc-400 font-normal">
-                      // {clientTestimonials[activeTestimonial].company}
-                    </span>
-                  </p>
-                  <p className="text-xs text-zinc-400 mt-1">
-                    {clientTestimonials[activeTestimonial].role}
-                  </p>
+                  <div className="mt-7">
+                    <p className="text-xs sm:text-sm font-semibold text-white">
+                      {clientTestimonials[activeTestimonial].name}{" "}
+                      <span className="text-[#3A6BC4] font-normal">
+                        // {clientTestimonials[activeTestimonial].company}
+                      </span>
+                    </p>
+                    <p className="text-xs text-zinc-400 mt-1">
+                      {clientTestimonials[activeTestimonial].role}
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              {/* Right 2 Selectors (desktop vertical stack, mobile 2-col row) */}
               <div className="grid grid-cols-2 lg:grid-cols-1 lg:w-48 shrink-0 border-t lg:border-t-0 lg:border-l border-white/10">
                 {[2, 3].map((idx, pos) => {
                   const item = clientTestimonials[idx];
@@ -1047,10 +1229,14 @@ export default function CinematicContentSections() {
                       onClick={() => setActiveTestimonial(idx)}
                       className={`relative py-5 px-4 text-center flex items-center justify-center transition-colors duration-200 ${
                         pos === 0 ? "border-r lg:border-r-0 lg:border-b border-white/10" : ""
-                      } ${isActive ? "bg-[#1A1A1A] text-white" : "bg-[#121212] text-zinc-500 hover:text-zinc-300"}`}
+                      } ${
+                        isActive
+                          ? "bg-[#111827] text-white"
+                          : "bg-[#0B0F19] text-zinc-500 hover:text-zinc-300"
+                      }`}
                     >
                       {isActive && (
-                        <span className="absolute bottom-0 lg:bottom-auto lg:top-0 inset-x-0 lg:inset-x-auto lg:right-0 lg:inset-y-0 h-[2px] lg:h-auto lg:w-[2px] bg-[#D6A83F]" />
+                        <span className="absolute bottom-0 lg:bottom-auto lg:top-0 inset-x-0 lg:inset-x-auto lg:right-0 lg:inset-y-0 h-[3px] lg:h-auto lg:w-[3px] bg-[#3A6BC4]" />
                       )}
                       <span className="font-headline text-xs sm:text-sm font-bold uppercase tracking-wider">
                         {item.company}
@@ -1073,10 +1259,14 @@ export default function CinematicContentSections() {
                     onClick={() => setActiveTestimonial(idx)}
                     className={`relative py-5 px-4 text-center transition-colors duration-200 ${
                       pos === 0 ? "border-r border-white/10" : ""
-                    } ${isActive ? "bg-[#1A1A1A] text-white" : "bg-[#121212] text-zinc-500 hover:text-zinc-300"}`}
+                    } ${
+                      isActive
+                        ? "bg-[#111827] text-white"
+                        : "bg-[#0B0F19] text-zinc-500 hover:text-zinc-300"
+                    }`}
                   >
                     {isActive && (
-                      <span className="absolute bottom-0 inset-x-0 h-[2px] bg-[#D6A83F]" />
+                      <span className="absolute bottom-0 inset-x-0 h-[3px] bg-[#3A6BC4]" />
                     )}
                     <span className="font-headline text-xs sm:text-sm font-bold uppercase tracking-wider">
                       {item.company}
@@ -1088,6 +1278,77 @@ export default function CinematicContentSections() {
           </div>
         </div>
       </div>
+
+      {/* ═══════════════════════════════════════════════════════
+          SECTION E — FAQ ACCORDION
+          ═══════════════════════════════════════════════════════ */}
+      <section id="faq" className="relative w-full py-24 bg-[#F8FAFC] bg-subtle-texture">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold block mb-2">
+                Questions &amp; Answers
+              </span>
+              <h2 className="font-headline text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#0F172A]">
+                Frequently Asked Questions
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-[#475569] leading-relaxed">
+                Clear answers on our visibility engagements, build-on-request power hardware,
+                delivery timelines, and custom lithium battery packs.
+              </p>
+              <div className="mt-6">
+                <Link
+                  href="/contact"
+                  className="group h-11 px-5 rounded-lg bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-all shadow-sm"
+                >
+                  <span>Ask Us Directly</span>
+                  <span className="inline-flex overflow-hidden">
+                    <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+                  </span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 divide-y divide-[#E2E8F0] bg-white rounded-2xl border border-[#E2E8F0] px-6 sm:px-8 shadow-sm">
+              {HOME_FAQS.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={item.q} className="py-5">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="w-full flex items-center justify-between gap-4 text-left"
+                      aria-expanded={isOpen}
+                    >
+                      <span className="font-headline text-base sm:text-lg font-bold text-[#0F172A]">
+                        {item.q}
+                      </span>
+                      <span
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ${
+                          isOpen
+                            ? "bg-[#1F4EAA] text-white rotate-45"
+                            : "bg-[#F8FAFC] text-[#0F172A] border border-[#E2E8F0]"
+                        }`}
+                      >
+                        <Plus className="w-4 h-4" />
+                      </span>
+                    </button>
+                    <div
+                      className={`grid transition-all duration-300 ease-out ${
+                        isOpen ? "grid-rows-[1fr] opacity-100 mt-3" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="text-sm text-[#475569] leading-relaxed">{item.a}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
 
     </div>
   );
