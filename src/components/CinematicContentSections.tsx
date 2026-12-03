@@ -1134,7 +1134,7 @@ export default function CinematicContentSections() {
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
             <div className="text-center max-w-3xl mx-auto mb-2">
               <h2 className="font-headline text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[#0F172A]">
-                Why Choose Our Engineering Standard
+                Why Choose Our Solutions?
               </h2>
               <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
                 Eliminating freelance unpredictability and vague hardware trading across Nigeria.
