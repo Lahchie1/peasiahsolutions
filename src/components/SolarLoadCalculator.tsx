@@ -39,6 +39,11 @@ const PRESETS: Array<{
   quantities: Record<string, number>;
 }> = [
   {
+    label: "Workstation / Basic",
+    hours: 6,
+    quantities: { "led-bulb": 2, fan: 1, laptop: 1, router: 1 },
+  },
+  {
     label: "Home Office",
     hours: 8,
     quantities: { "led-bulb": 6, fan: 2, laptop: 2, router: 1, tv: 1, fridge: 1 },
@@ -52,6 +57,11 @@ const PRESETS: Array<{
     label: "Clinic / Office",
     hours: 12,
     quantities: { "led-bulb": 10, fan: 4, laptop: 3, router: 1, fridge: 2, "ac-1hp": 1, "pos-cctv": 2 },
+  },
+  {
+    label: "Heavy Commercial",
+    hours: 12,
+    quantities: { "led-bulb": 12, laptop: 4, router: 1, freezer: 1, "ac-15hp": 2, "pos-cctv": 2 },
   },
 ];
 
@@ -113,34 +123,35 @@ export default function SolarLoadCalculator() {
     const dailyKwh = (totalWatts * backupHours) / 1000;
     const requiredBatteryKwh = dailyKwh * 1.2; // 20% reserve margin
 
-    let solarGenerator = "3kVA Modular Solar Generator";
-    if (totalWatts > 4000) {
-      solarGenerator = "10kVA Modular Solar Generator";
-    } else if (totalWatts > 2200) {
-      solarGenerator = "5kVA Modular Solar Generator";
-    }
+    let solarGenerator = "Compact Portable Solar Generator (500W – 1kVA Custom Build)";
+    let batteryBuild = "12V / 24V Custom Lithium Battery Pack (Sized to load)";
+    let generatorCost = 220000;
 
-    let batteryBuild = "48V 100Ah Custom Battery Build (5.1 kWh)";
-    if (requiredBatteryKwh > 10.2) {
-      batteryBuild = "48V 300Ah Custom Battery Build (15.3 kWh)";
-    } else if (requiredBatteryKwh > 5.1) {
-      batteryBuild = "48V 200Ah Custom Battery Build (10.2 kWh)";
+    if (totalWatts > 4200 || dailyKwh > 15) {
+      solarGenerator = "10kVA+ Heavy-Duty Solar Generator (Scalable)";
+      batteryBuild = "48V+ High-Capacity Custom Battery Bank";
+      generatorCost = 1850000;
+    } else if (totalWatts > 2500 || dailyKwh > 8) {
+      solarGenerator = "5kVA Modular Solar Generator";
+      batteryBuild = "48V Custom Lithium Battery Bank";
+      generatorCost = 980000;
+    } else if (totalWatts > 1500 || dailyKwh > 4) {
+      solarGenerator = "3kVA – 3.5kVA Modular Solar Generator";
+      batteryBuild = "24V / 48V Custom Battery Build";
+      generatorCost = 580000;
+    } else if (totalWatts >= 500 || dailyKwh >= 1.5) {
+      solarGenerator = "1.5kVA – 2.5kVA Custom Solar Generator";
+      batteryBuild = "24V Custom Lithium Battery Bank";
+      generatorCost = 380000;
     }
 
     // Assuming ~4.5 peak sun hours/day in Nigeria with 550W panels at 80% efficiency
     const panelCount =
-      totalWatts === 0 ? 0 : Math.max(2, Math.ceil((dailyKwh * 1000) / (550 * 4.5 * 0.8)));
+      totalWatts === 0 ? 0 : Math.max(1, Math.ceil((dailyKwh * 1000) / (550 * 4.5 * 0.8)));
 
     // Proportional package cost estimate in NGN so every appliance & hour change recalculates live
     let estimateRange = "—";
     if (totalWatts > 0) {
-      let generatorCost = 580000;
-      if (totalWatts > 4000) {
-        generatorCost = 1850000;
-      } else if (totalWatts > 2200) {
-        generatorCost = 980000;
-      }
-
       const loadScaling = totalWatts * 120;
       const batteryCost = requiredBatteryKwh * 210000;
       const panelCost = panelCount * 155000;
@@ -169,7 +180,9 @@ export default function SolarLoadCalculator() {
     .join(", ");
 
   const whatsappUrl = `https://wa.me/2348066726631?text=${encodeURIComponent(
-    `Hello Peasiah Solutions, I used the Solar Load Calculator:\n- Total Load: ${results.totalWatts}W\n- Backup Duration: ${backupHours} Hours\n- Recommended Unit: ${results.solarGenerator}\n- Recommended Battery: ${results.batteryBuild}\n- Solar Panels: ${results.panelCount}x 550W\n- Estimated Package Total: ${results.estimateRange}\n- Appliances: ${activeItemsList || "Custom Setup"}`
+    `Hello Peasiah Solutions, I used your Solar Load Sizing Calculator and want a custom build quote:\n• Total Load: ${results.totalWatts}W\n• Backup Duration: ${backupHours} hrs/day (${results.dailyKwh} kWh)\n• Recommended Build: ${results.solarGenerator} + ${results.batteryBuild}\n• Estimated Budget: ${results.estimateRange}${
+      activeItemsList ? `\n• Appliances: ${activeItemsList}` : ""
+    }\n\nCan we finalize specs and delivery to my location?`
   )}`;
 
   return (
@@ -435,7 +448,8 @@ export default function SolarLoadCalculator() {
                   {results.estimateRange}
                 </span>
                 <span className="text-[11px] text-zinc-400 mt-1 block">
-                  Includes hardware build &amp; delivery (excludes installation).
+                  Custom-built to order. Final quote depends on your exact battery voltage/capacity
+                  choice and delivery location across Nigeria (excludes installation).
                 </span>
               </div>
             </div>

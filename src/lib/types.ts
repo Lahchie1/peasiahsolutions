@@ -15,8 +15,11 @@ export interface VisibilityPackage {
 
 export interface PowerProduct {
   id: string;
+  section: "systems" | "battery-packs";
   categoryNumber: string;
   categoryLabel: string;
+  badge: string;
+  badgeVariant: "primary" | "amber";
   title: string;
   tagline: string;
   description: string;

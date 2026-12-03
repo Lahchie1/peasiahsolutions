@@ -14,8 +14,13 @@ export default function PowerProductCard({
   product,
   onSelectQuote,
 }: PowerProductCardProps) {
+  const prefillMessage =
+    product.section === "battery-packs"
+      ? `Hello Peasiah Solutions, I need a custom replacement/upgraded battery pack built for my: ${product.title}. Here are my device/voltage details: `
+      : `Hello Peasiah Solutions, I would like to request a custom build quote for: ${product.title}. Here are my power/size requirements: `;
+
   const whatsappUrl = `https://wa.me/2348066726631?text=${encodeURIComponent(
-    `Hello Peasiah Solutions, I would like to inquire about: ${product.title}.`
+    prefillMessage
   )}`;
 
   return (
@@ -31,16 +36,20 @@ export default function PowerProductCard({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
 
-        {/* Category Pill */}
+        {/* Category Pill & Distinction Badge */}
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
           <span className="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-wider text-white font-semibold">
             {product.categoryNumber} / {product.categoryLabel}
           </span>
-          {product.highlightBadge && (
-            <span className="px-2.5 py-1 rounded-full bg-[#1F4EAA] text-[10px] font-mono uppercase tracking-wider text-white font-bold shadow">
-              Popular
-            </span>
-          )}
+          <span
+            className={`px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider font-bold shadow shrink-0 ${
+              product.badgeVariant === "amber"
+                ? "bg-amber-400 text-slate-950"
+                : "bg-[#1F4EAA] text-white"
+            }`}
+          >
+            {product.badge}
+          </span>
         </div>
 
         {/* Title Overlay */}
