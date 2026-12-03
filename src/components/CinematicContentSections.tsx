@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 import { POWER_PRODUCTS, SITE_CONFIG, WORK_CASE_STUDIES } from "@/lib/data";
 import {
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   MessageSquare,
   Sparkles,
@@ -534,19 +535,18 @@ export default function CinematicContentSections() {
   const [powerExit, setPowerExit] = useState(0);
   const [powerEntry, setPowerEntry] = useState(0);
   const [whyInView, setWhyInView] = useState(false);
+  const [whyProgress, setWhyProgress] = useState(0);
   const [testiInView, setTestiInView] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
-  const [testiPaused, setTestiPaused] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [ctaInView, setCtaInView] = useState(false);
 
   useEffect(() => {
-    if (testiPaused) return;
     const timer = setInterval(() => {
       setActiveTestimonial((prev) => (prev + 1) % clientTestimonials.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [testiPaused]);
+  }, []);
 
   const aboutRef = useRef<HTMLDivElement>(null);
   const visRef = useRef<HTMLDivElement>(null);
@@ -629,6 +629,16 @@ export default function CinematicContentSections() {
             setPowerProgress(1);
             setPowerExit(Math.min(1, (raw - 0.9) / 0.1));
           }
+        }
+
+        /* Why Choose Our Engineering Standard — Pinned Thick Wavy SVG Progress */
+        const whyEl = whyRef.current;
+        if (whyEl) {
+          const r = whyEl.getBoundingClientRect();
+          if (r.top <= wH * 0.9 && r.bottom > 80) setWhyInView(true);
+          const scrollable = Math.max(1, whyEl.offsetHeight - wH);
+          const scrolled = Math.max(0, -r.top);
+          setWhyProgress(Math.min(1, Math.max(0, scrolled / scrollable)));
         }
       });
     };
@@ -800,87 +810,98 @@ export default function CinematicContentSections() {
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SELECTED WORKS (3 Priority Projects from /work)
+          SELECTED WORKS (3 Priority Projects from /work, Viewport-Contained, Wave Hover)
           ═══════════════════════════════════════════════════════ */}
-      <section className="relative z-20 w-full bg-[#F8FAFC] bg-subtle-texture py-20 sm:py-24 border-b border-[#E2E8F0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <section className="relative z-20 w-full min-h-screen flex flex-col justify-center bg-[#F8FAFC] bg-subtle-texture py-12 sm:py-16 border-b border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold block mb-2">
+              <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0F172A]">
                 Selected Works
-              </span>
-              <h2 className="font-headline text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#0F172A]">
-                Crafted for Market Authority
               </h2>
               <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
                 Featured brand identities, guidelines, and digital systems engineered for ambitious
                 Nigerian and global businesses.
               </p>
             </div>
-            <Link
-              href="/work"
-              className="group shrink-0 h-11 px-5 rounded-lg bg-[#0F172A] hover:bg-black text-white font-headline text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all shadow-sm"
-            >
-              <span>View All Works</span>
-              <span className="inline-flex overflow-hidden">
-                <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
+              <span className="text-xs font-mono text-[#1F4EAA] font-semibold flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#1F4EAA] animate-ping" />
+                <span>More builds inside —</span>
               </span>
-            </Link>
+              <Link
+                href="/work"
+                className="group h-11 px-5 rounded-lg bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-xl"
+              >
+                <span>View All Works ({WORK_CASE_STUDIES.length})</span>
+                <span className="inline-flex overflow-hidden">
+                  <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+                </span>
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {SELECTED_HOME_WORKS.map((cs) => (
-              <Link
-                key={cs.slug}
-                href={`/work/${cs.slug}`}
-                className="group relative flex flex-col justify-between bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#1F4EAA] overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500"
-              >
-                <div>
-                  <div className="relative w-full h-60 bg-zinc-900 overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {SELECTED_HOME_WORKS.map((cs) => {
+              const initials = cs.title
+                .split(" ")
+                .slice(0, 2)
+                .map((w) => w[0])
+                .join("")
+                .toUpperCase();
+              return (
+                <Link
+                  key={cs.slug}
+                  href={`/work/${cs.slug}`}
+                  className="group relative flex flex-col justify-between bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#1F4EAA] overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500"
+                >
+                  <div className="relative w-full h-64 sm:h-72 bg-zinc-900 overflow-hidden">
                     <Image
                       src={cs.coverImage}
                       alt={cs.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover group-hover:scale-108 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
-                    {/* Top Floating Pill + Hover Arrow */}
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                      <span className="px-3 py-1 rounded-lg bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-wider text-white font-semibold">
-                        {cs.industry}
-                      </span>
-                      <span className="w-9 h-9 rounded-lg bg-white text-[#1F4EAA] flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </span>
-                    </div>
-
-                    {/* Bottom Reveal Caption on Image */}
-                    <div className="absolute bottom-4 left-4 right-4 translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-blue-300 font-bold block">
-                        {cs.discipline}
-                      </span>
-                      <h3 className="font-headline text-xl font-bold text-white mt-0.5">
-                        {cs.title}
-                      </h3>
+                    {/* Curved Wave Reveal Rising From Bottom on Hover (Two26 Style) */}
+                    <div className="pointer-events-none absolute inset-x-0 -bottom-1 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                      <svg
+                        viewBox="0 0 400 72"
+                        className="w-full h-16 block"
+                        preserveAspectRatio="none"
+                      >
+                        <path
+                          d="M0,44 C95,8 175,64 275,24 C325,4 368,26 400,16 L400,72 L0,72 Z"
+                          fill="#EBF2FF"
+                        />
+                      </svg>
                     </div>
                   </div>
 
-                  <div className="p-6">
-                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed line-clamp-2">
-                      {cs.shortDescription}
-                    </p>
-                    {cs.resultHighlight && (
-                      <div className="mt-4 px-3 py-2 rounded-lg bg-[#EBF2FF] border border-[#1F4EAA]/20 text-xs font-semibold text-[#1F4EAA] flex items-center gap-2">
-                        <TrendingUp className="w-3.5 h-3.5 shrink-0" />
-                        <span className="truncate">{cs.resultHighlight}</span>
+                  {/* Clean Bottom Metadata Strip */}
+                  <div className="p-5 bg-white border-t border-[#E2E8F0] flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-full bg-[#1F4EAA]/10 border border-[#1F4EAA]/20 text-[#1F4EAA] font-headline font-bold text-xs flex items-center justify-center shrink-0">
+                        {initials}
                       </div>
-                    )}
+                      <div className="min-w-0">
+                        <h3 className="font-headline text-sm sm:text-base font-extrabold uppercase text-[#0F172A] truncate group-hover:text-[#1F4EAA] transition-colors">
+                          {cs.title}
+                        </h3>
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#1F4EAA] font-semibold block truncate">
+                          {cs.industry}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="w-10 h-10 rounded-lg bg-[#1F4EAA] group-hover:bg-[#183D88] text-white flex items-center justify-center shrink-0 transition-colors shadow-sm">
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1038,259 +1059,241 @@ export default function CinematicContentSections() {
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION D — WHY CHOOSE OUR ENGINEERING STANDARD (Wavy LTR "This Is Our Thing")
+          SECTION D — WHY CHOOSE OUR ENGINEERING STANDARD (Pinned Thick Wavy SVG Roadmap)
           ═══════════════════════════════════════════════════════ */}
       <div
         id="why-choose-us"
         ref={whyRef}
-        className="relative w-full py-24 bg-[#F8FAFC] bg-subtle-texture overflow-hidden border-b border-[#E2E8F0]"
+        className="relative w-full bg-[#F8FAFC] bg-subtle-texture border-b border-[#E2E8F0] md:h-[230vh]"
       >
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 mb-12">
-          <div
-            className={`text-center max-w-3xl mx-auto transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              whyInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-            }`}
-          >
-            <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold block mb-2">
-              This Is Our Thing
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0F172A]">
-              Why Choose Our Engineering Standard
-            </h2>
-            <p className="mt-4 text-base text-[#475569] leading-relaxed">
-              Eliminating freelance unpredictability and vague hardware trading across Nigeria.
-            </p>
-          </div>
-        </div>
+        <div className="md:sticky md:top-0 md:h-screen w-full flex flex-col justify-center overflow-hidden py-14 sm:py-16">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
+            <div className="text-center max-w-3xl mx-auto mb-8 md:mb-4">
+              <h2 className="font-headline text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[#0F172A]">
+                Why Choose Our Engineering Standard
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+                Eliminating freelance unpredictability and vague hardware trading across Nigeria.
+              </p>
+            </div>
 
-        {/* Continuous Left-to-Right Wavy Stream */}
-        <div className="relative w-full py-6 overflow-hidden">
-          <div className="flex w-max animate-wave-ltr gap-6 px-3">
-            {[...ENGINEERING_PILLARS, ...ENGINEERING_PILLARS].map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={`${pillar.number}-${idx}`}
-                  style={{
-                    animation: "waveBob 4.6s ease-in-out infinite",
-                    animationDelay: pillar.waveDelay,
-                  }}
-                  className={`w-[300px] sm:w-[330px] shrink-0 rounded-2xl border p-7 flex flex-col justify-between shadow-md hover:shadow-xl transition-shadow ${pillar.cardClass}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="p-2.5 rounded-xl bg-current/10 w-fit">
+            {/* Desktop Pinned Thick Wavy SVG Roadmap (4 Cores) */}
+            <div className="hidden md:block relative w-full max-w-6xl mx-auto h-[440px]">
+              <svg
+                viewBox="0 0 1200 460"
+                className="w-full h-full overflow-visible"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                {/* Lighter Primary Track */}
+                <path
+                  d="M 20,95 C 240,25 460,180 700,95 C 940,15 1130,135 1040,245 C 940,360 440,210 220,335 C 60,425 420,445 1180,385"
+                  stroke="#BFDBFE"
+                  strokeWidth="16"
+                  strokeLinecap="round"
+                />
+                {/* Primary Color Progress Fill */}
+                <path
+                  d="M 20,95 C 240,25 460,180 700,95 C 940,15 1130,135 1040,245 C 940,360 440,210 220,335 C 60,425 420,445 1180,385"
+                  stroke="#1F4EAA"
+                  strokeWidth="16"
+                  strokeLinecap="round"
+                  pathLength={1}
+                  strokeDasharray="1"
+                  strokeDashoffset={1 - whyProgress}
+                />
+              </svg>
+
+              {/* 4 Core Nodes Positioned Along the Wavy Roadmap */}
+              {[
+                {
+                  ...ENGINEERING_PILLARS[0],
+                  threshold: 0.08,
+                  posClass: "top-[10%] left-[3%]",
+                  tiltClass: "-rotate-2",
+                },
+                {
+                  ...ENGINEERING_PILLARS[1],
+                  threshold: 0.32,
+                  posClass: "top-[8%] right-[6%]",
+                  tiltClass: "rotate-2",
+                },
+                {
+                  ...ENGINEERING_PILLARS[2],
+                  threshold: 0.58,
+                  posClass: "bottom-[22%] left-[12%]",
+                  tiltClass: "-rotate-1",
+                },
+                {
+                  ...ENGINEERING_PILLARS[3],
+                  threshold: 0.82,
+                  posClass: "bottom-[6%] right-[4%]",
+                  tiltClass: "rotate-1",
+                },
+              ].map((core) => {
+                const Icon = core.icon;
+                const active = whyProgress >= core.threshold;
+                return (
+                  <div
+                    key={core.number}
+                    className={`absolute ${core.posClass} max-w-[320px] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      active ? "opacity-100 scale-100 translate-y-0" : "opacity-20 scale-95 translate-y-3"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 mb-2">
+                      <span
+                        className={`w-10 h-10 rounded-lg flex items-center justify-center shadow-md transition-colors ${
+                          active ? "bg-[#1F4EAA] text-white" : "bg-[#BFDBFE] text-[#1F4EAA]"
+                        }`}
+                      >
                         <Icon className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-mono font-bold opacity-60">
-                        {pillar.number}
                       </span>
+                      <h3 className="font-headline text-lg sm:text-xl font-black uppercase tracking-tight text-[#1F4EAA]">
+                        {core.title}
+                      </h3>
                     </div>
-                    <h3 className="font-headline text-xl font-bold mb-3">{pillar.title}</h3>
-                    <p className={`text-sm leading-relaxed ${pillar.subClass}`}>{pillar.desc}</p>
+                    <p
+                      className={`inline-block ${core.tiltClass} rounded-xl border border-[#1F4EAA]/35 bg-white/95 backdrop-blur-sm px-4 py-2 text-xs sm:text-sm text-[#0F172A] shadow-sm`}
+                    >
+                      {core.desc}
+                    </p>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+
+            {/* Mobile Vertical 4-Core Roadmap */}
+            <div className="md:hidden space-y-4 border-l-4 border-[#1F4EAA] pl-5">
+              {ENGINEERING_PILLARS.slice(0, 4).map((core) => {
+                const Icon = core.icon;
+                return (
+                  <div key={core.number} className="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm">
+                    <div className="flex items-center gap-2.5 mb-1.5">
+                      <span className="w-8 h-8 rounded-lg bg-[#1F4EAA] text-white flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <h3 className="font-headline text-base font-bold uppercase text-[#1F4EAA]">
+                        {core.title}
+                      </h3>
+                    </div>
+                    <p className="text-xs text-[#475569] leading-relaxed">{core.desc}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION D2 — TESTIMONIALS (Auto-switches every 5s, Brand Palette)
+          SECTION D2 — TESTIMONIALS (Stacked Deck on Primary Blue, Auto-Switches Every 5s)
           ═══════════════════════════════════════════════════════ */}
       <div
         id="testimonials"
         ref={testiRef}
-        className="relative w-full py-24 bg-[#FFFFFF] bg-subtle-texture border-b border-[#E2E8F0]"
+        className="relative w-full min-h-screen flex flex-col justify-center py-16 sm:py-20 bg-[#1F4EAA] bg-subtle-texture-dark overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div
-            className={`text-center max-w-3xl mx-auto mb-12 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              testiInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-            }`}
-          >
-            <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold block mb-2">
-              Client Voices
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0F172A]">
+        <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">
               What Are Our Clients Saying?
             </h2>
-            <p className="mt-4 text-base text-[#475569] leading-relaxed">
-              Verified feedback from Nigerian enterprises operating on Peasiah digital and power
-              infrastructure.
-            </p>
           </div>
 
-          {/* Review Container with 8 Selectors All Around + 5s Auto-Switch */}
-          <div
-            onMouseEnter={() => setTestiPaused(true)}
-            onMouseLeave={() => setTestiPaused(false)}
-            className={`bg-[#0B0F19] rounded-2xl overflow-hidden border border-[#1E293B] shadow-2xl transition-all duration-700 delay-150 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              testiInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-            }`}
-          >
-            {/* Top 2 Selectors */}
-            <div className="grid grid-cols-2 border-b border-white/10">
-              {[0, 1].map((idx) => {
-                const item = clientTestimonials[idx];
-                const isActive = activeTestimonial === idx;
-                return (
-                  <button
-                    key={item.company}
-                    type="button"
-                    onClick={() => setActiveTestimonial(idx)}
-                    className={`relative py-5 px-4 text-center transition-colors duration-200 ${
-                      idx === 0 ? "border-r border-white/10" : ""
-                    } ${
-                      isActive
-                        ? "bg-[#111827] text-white"
-                        : "bg-[#0B0F19] text-zinc-500 hover:text-zinc-300"
-                    }`}
-                  >
-                    {isActive && (
-                      <span className="absolute top-0 inset-x-0 h-[3px] bg-[#3A6BC4]" />
-                    )}
-                    <span className="font-headline text-xs sm:text-sm font-bold uppercase tracking-wider">
-                      {item.company}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="relative flex items-center justify-center">
+            {/* Stacked Deck Background Cards */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 mx-auto max-w-3xl rounded-3xl bg-white/85 shadow-xl -rotate-3 scale-[0.96] transition-transform duration-700"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 mx-auto max-w-3xl rounded-3xl bg-white/75 shadow-lg rotate-2 scale-[0.94] transition-transform duration-700"
+            />
 
-            {/* Middle Row: Left 2 Selectors + Central Review + Right 2 Selectors */}
-            <div className="flex flex-col lg:flex-row items-stretch">
-              <div className="grid grid-cols-2 lg:grid-cols-1 lg:w-48 shrink-0 border-b lg:border-b-0 lg:border-r border-white/10">
-                {[6, 7].map((idx, pos) => {
-                  const item = clientTestimonials[idx];
-                  const isActive = activeTestimonial === idx;
-                  return (
-                    <button
-                      key={item.company}
-                      type="button"
-                      onClick={() => setActiveTestimonial(idx)}
-                      className={`relative py-5 px-4 text-center flex items-center justify-center transition-colors duration-200 ${
-                        pos === 0 ? "border-r lg:border-r-0 lg:border-b border-white/10" : ""
-                      } ${
-                        isActive
-                          ? "bg-[#111827] text-white"
-                          : "bg-[#0B0F19] text-zinc-500 hover:text-zinc-300"
-                      }`}
-                    >
-                      {isActive && (
-                        <span className="absolute top-0 inset-x-0 lg:inset-x-auto lg:left-0 lg:inset-y-0 h-[3px] lg:h-auto lg:w-[3px] bg-[#3A6BC4]" />
-                      )}
-                      <span className="font-headline text-xs sm:text-sm font-bold uppercase tracking-wider">
-                        {item.company}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Front Active Testimonial Card */}
+            <div className="relative z-10 w-full max-w-3xl bg-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-white/40">
+              <div
+                key={activeTestimonial}
+                style={{ animation: "fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1)" }}
+                className="flex flex-col gap-8"
+              >
+                {/* Top Bold Headline Quote */}
+                <blockquote className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1F4EAA] leading-[1.15] tracking-tight">
+                  &ldquo;{clientTestimonials[activeTestimonial].quote}&rdquo;
+                </blockquote>
 
-              {/* Central Quote Showcase with Smooth Keyed Slide/Fade Transition */}
-              <div className="flex-1 px-6 sm:px-12 py-14 sm:py-16 flex flex-col items-center justify-center text-center min-h-[300px]">
-                <div
-                  key={activeTestimonial}
-                  style={{ animation: "fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1)" }}
-                  className="flex flex-col items-center"
-                >
-                  <div className="w-14 h-14 rounded-full bg-[#1F4EAA] border-2 border-[#3A6BC4]/60 flex items-center justify-center text-white font-headline font-bold text-sm mb-7 shadow-md">
-                    {clientTestimonials[activeTestimonial].initials}
+                {/* Bottom Split: Client Avatar & Name (Left) + Company & Role Context (Right) */}
+                <div className="pt-6 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                  <div className="sm:col-span-5 flex items-center gap-4">
+                    <div className="w-14 h-14 rounded-full bg-[#1F4EAA] text-white font-headline font-bold text-base flex items-center justify-center shrink-0 shadow-md">
+                      {clientTestimonials[activeTestimonial].initials}
+                    </div>
+                    <div>
+                      <p className="font-headline text-base font-bold text-[#1F4EAA]">
+                        {clientTestimonials[activeTestimonial].name}
+                      </p>
+                      <p className="text-xs text-[#64748B] mt-0.5">
+                        {clientTestimonials[activeTestimonial].role}
+                      </p>
+                    </div>
                   </div>
-
-                  <blockquote className="text-lg sm:text-xl md:text-2xl italic font-light text-white leading-relaxed max-w-2xl">
-                    &ldquo;{clientTestimonials[activeTestimonial].quote}&rdquo;
-                  </blockquote>
-
-                  <div className="mt-7">
-                    <p className="text-xs sm:text-sm font-semibold text-white">
-                      {clientTestimonials[activeTestimonial].name}{" "}
-                      <span className="text-[#3A6BC4] font-normal">
-                        // {clientTestimonials[activeTestimonial].company}
-                      </span>
-                    </p>
-                    <p className="text-xs text-zinc-400 mt-1">
-                      {clientTestimonials[activeTestimonial].role}
+                  <div className="sm:col-span-7">
+                    <p className="text-sm sm:text-base text-[#1F4EAA]/85 font-medium leading-relaxed">
+                      Verified partner engagement with{" "}
+                      <span className="font-bold text-[#0F172A]">
+                        {clientTestimonials[activeTestimonial].company}
+                      </span>{" "}
+                      — engineered for measurable market credibility and operational uptime.
                     </p>
                   </div>
                 </div>
               </div>
-
-              <div className="grid grid-cols-2 lg:grid-cols-1 lg:w-48 shrink-0 border-t lg:border-t-0 lg:border-l border-white/10">
-                {[2, 3].map((idx, pos) => {
-                  const item = clientTestimonials[idx];
-                  const isActive = activeTestimonial === idx;
-                  return (
-                    <button
-                      key={item.company}
-                      type="button"
-                      onClick={() => setActiveTestimonial(idx)}
-                      className={`relative py-5 px-4 text-center flex items-center justify-center transition-colors duration-200 ${
-                        pos === 0 ? "border-r lg:border-r-0 lg:border-b border-white/10" : ""
-                      } ${
-                        isActive
-                          ? "bg-[#111827] text-white"
-                          : "bg-[#0B0F19] text-zinc-500 hover:text-zinc-300"
-                      }`}
-                    >
-                      {isActive && (
-                        <span className="absolute bottom-0 lg:bottom-auto lg:top-0 inset-x-0 lg:inset-x-auto lg:right-0 lg:inset-y-0 h-[3px] lg:h-auto lg:w-[3px] bg-[#3A6BC4]" />
-                      )}
-                      <span className="font-headline text-xs sm:text-sm font-bold uppercase tracking-wider">
-                        {item.company}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
             </div>
 
-            {/* Bottom 2 Selectors */}
-            <div className="grid grid-cols-2 border-t border-white/10">
-              {[5, 4].map((idx, pos) => {
-                const item = clientTestimonials[idx];
-                const isActive = activeTestimonial === idx;
-                return (
+            {/* Right Progress Bars + Next Button */}
+            <div className="hidden lg:flex flex-col items-center gap-4 ml-8">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveTestimonial((prev) => (prev + 1) % clientTestimonials.length)
+                }
+                aria-label="Next testimonial"
+                className="w-10 h-10 rounded-lg bg-[#0F172A] hover:bg-black text-white flex items-center justify-center shadow-lg transition-colors"
+              >
+                <ArrowUp className="w-4 h-4" />
+              </button>
+              <div className="flex flex-col items-center gap-2 py-2">
+                {clientTestimonials.map((item, idx) => (
                   <button
                     key={item.company}
                     type="button"
+                    aria-label={`View testimonial from ${item.company}`}
                     onClick={() => setActiveTestimonial(idx)}
-                    className={`relative py-5 px-4 text-center transition-colors duration-200 ${
-                      pos === 0 ? "border-r border-white/10" : ""
-                    } ${
-                      isActive
-                        ? "bg-[#111827] text-white"
-                        : "bg-[#0B0F19] text-zinc-500 hover:text-zinc-300"
+                    className={`h-1 rounded-full transition-all duration-300 ${
+                      activeTestimonial === idx ? "w-6 bg-white" : "w-3 bg-white/40 hover:bg-white/70"
                     }`}
-                  >
-                    {isActive && (
-                      <span className="absolute bottom-0 inset-x-0 h-[3px] bg-[#3A6BC4]" />
-                    )}
-                    <span className="font-headline text-xs sm:text-sm font-bold uppercase tracking-wider">
-                      {item.company}
-                    </span>
-                  </button>
-                );
-              })}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       {/* ═══════════════════════════════════════════════════════
-          SECTION E — FAQ ACCORDION
+          SECTION E — FAQ CHAT-BUBBLE ACCORDION (Viewport-Contained, Peasiah Logomark Responder)
           ═══════════════════════════════════════════════════════ */}
-      <section id="faq" className="relative w-full py-24 bg-[#F8FAFC] bg-subtle-texture">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12">
+      <section
+        id="faq"
+        className="relative w-full min-h-screen flex flex-col justify-center py-16 sm:py-20 bg-[#F8FAFC] bg-subtle-texture"
+      >
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left Bold Headline (No Section Badge) */}
             <div className="lg:col-span-5 lg:sticky lg:top-28">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold block mb-2">
-                Questions &amp; Answers
-              </span>
-              <h2 className="font-headline text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#0F172A]">
-                Frequently Asked Questions
+              <h2 className="font-headline text-4xl sm:text-6xl font-black uppercase tracking-tight leading-[0.95] text-[#0F172A]">
+                Things You Might Ask
               </h2>
               <p className="mt-4 text-sm sm:text-base text-[#475569] leading-relaxed">
                 Clear answers on our visibility engagements, build-on-request power hardware,
@@ -1309,37 +1312,52 @@ export default function CinematicContentSections() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 divide-y divide-[#E2E8F0] bg-white rounded-2xl border border-[#E2E8F0] px-6 sm:px-8 shadow-sm">
+            {/* Right Chat-Bubble Accordion */}
+            <div className="lg:col-span-7 space-y-3.5">
               {HOME_FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div key={item.q} className="py-5">
+                  <div key={item.q} className="flex flex-col">
+                    {/* User Question Chat Bubble (Left-Aligned) */}
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full flex items-center justify-between gap-4 text-left"
                       aria-expanded={isOpen}
+                      className={`w-full sm:w-fit sm:max-w-[92%] text-left px-6 py-4 rounded-2xl rounded-bl-sm border transition-all duration-200 flex items-center justify-between gap-4 ${
+                        isOpen
+                          ? "bg-[#EBF2FF] border-[#1F4EAA] text-[#0F172A] font-bold shadow-sm"
+                          : "bg-white border-[#E2E8F0] hover:border-[#1F4EAA]/50 text-[#0F172A] font-medium"
+                      }`}
                     >
-                      <span className="font-headline text-base sm:text-lg font-bold text-[#0F172A]">
-                        {item.q}
-                      </span>
-                      <span
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ${
-                          isOpen
-                            ? "bg-[#1F4EAA] text-white rotate-45"
-                            : "bg-[#F8FAFC] text-[#0F172A] border border-[#E2E8F0]"
+                      <span className="text-sm sm:text-base">{item.q}</span>
+                      <Plus
+                        className={`w-4 h-4 shrink-0 text-[#1F4EAA] transition-transform duration-300 ${
+                          isOpen ? "rotate-45" : ""
                         }`}
-                      >
-                        <Plus className="w-4 h-4" />
-                      </span>
+                      />
                     </button>
+
+                    {/* Peasiah Reply Chat Bubble (Right-Aligned with Logomark Avatar) */}
                     <div
                       className={`grid transition-all duration-300 ease-out ${
                         isOpen ? "grid-rows-[1fr] opacity-100 mt-3" : "grid-rows-[0fr] opacity-0"
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="text-sm text-[#475569] leading-relaxed">{item.a}</p>
+                        <div className="flex items-end justify-end gap-3 pl-6 sm:pl-12">
+                          <div className="bg-white rounded-2xl rounded-br-sm border border-[#E2E8F0] px-6 py-4 shadow-sm text-sm text-[#334155] leading-relaxed">
+                            {item.a}
+                          </div>
+                          <div className="w-10 h-10 rounded-full bg-[#1F4EAA] border-2 border-white shadow-md flex items-center justify-center shrink-0 overflow-hidden p-1.5">
+                            <Image
+                              src="/logo/logomark-w.png"
+                              alt="Peasiah Solutions"
+                              width={28}
+                              height={28}
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>

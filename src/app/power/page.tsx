@@ -69,9 +69,6 @@ export default function PowerPage() {
       <div className="w-full bg-[#F8FAFC] py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 max-w-3xl mb-12">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#1F4EAA] font-bold">
-              Built on Request • Turnkey Systems
-            </span>
             <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
               Complete Power Systems &amp; Conversions
             </h2>
@@ -94,9 +91,6 @@ export default function PowerPage() {
       <div className="w-full bg-[#F1F5F9] py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 max-w-3xl mb-12">
-            <span className="font-mono text-xs uppercase tracking-widest text-amber-700 font-bold">
-              Battery Pack Only • Replacement &amp; Upgrades
-            </span>
             <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
               Custom Battery Packs For Your Equipment
             </h2>
