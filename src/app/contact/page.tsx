@@ -1,24 +1,81 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   MessageSquare,
   Mail,
   Phone,
   MapPin,
   ShieldCheck,
-  AlertOctagon,
   Send,
   CheckCircle2,
   Clock,
-  Building,
   Layers,
   Zap,
 } from "lucide-react";
-import { NIGERIAN_STATES, POWER_PRODUCTS, SITE_CONFIG } from "@/lib/data";
+import { NIGERIAN_STATES } from "@/lib/data";
 import CustomSelect from "@/components/CustomSelect";
 
+const POWER_CONTACT_OPTIONS = [
+  {
+    value: "Solar Generator (Built on Request — Custom kVA)",
+    label: "Solar Generator (Built on Request — Custom kVA)",
+  },
+  {
+    value: "Custom Battery Bank Build (Built on Request — 12V to 48V+)",
+    label: "Custom Battery Bank Build (Built on Request — 12V to 48V+)",
+  },
+  {
+    value: "Mobile Power Bank (Built on Request — Custom Capacity)",
+    label: "Mobile Power Bank (Built on Request — Custom Capacity)",
+  },
+  {
+    value: "Bicycle-to-E-Bike Full Conversion (Turnkey Retrofit)",
+    label: "Bicycle-to-E-Bike Full Conversion (Turnkey Retrofit)",
+  },
+  {
+    value: "Custom Battery Pack Only — For Existing E-Bike",
+    label: "Custom Battery Pack Only — For Existing E-Bike",
+  },
+  {
+    value: "Custom Battery Pack Only — For Rechargeable Fan / UPS",
+    label: "Custom Battery Pack Only — For Rechargeable Fan / UPS",
+  },
+];
+
+function resolvePowerOptionFromParam(buildType: string): string {
+  const lower = buildType.toLowerCase();
+  if (lower.includes("solar generator")) return POWER_CONTACT_OPTIONS[0].value;
+  if (lower.includes("custom battery build") || lower.includes("battery bank"))
+    return POWER_CONTACT_OPTIONS[1].value;
+  if (lower.includes("mobile power bank") || lower.includes("power bank"))
+    return POWER_CONTACT_OPTIONS[2].value;
+  if (lower.includes("conversion") || lower.includes("bicycle-to-e-bike"))
+    return POWER_CONTACT_OPTIONS[3].value;
+  if (lower.includes("e-bike") || lower.includes("ebike"))
+    return POWER_CONTACT_OPTIONS[4].value;
+  if (lower.includes("fan") || lower.includes("ups"))
+    return POWER_CONTACT_OPTIONS[5].value;
+  return POWER_CONTACT_OPTIONS[0].value;
+}
+
 export default function ContactPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="w-full min-h-[60vh] bg-[#F7F8FA] flex items-center justify-center text-sm font-mono text-zinc-500">
+          Loading inquiry workspace...
+        </div>
+      }
+    >
+      <ContactPageContent />
+    </Suspense>
+  );
+}
+
+function ContactPageContent() {
+  const searchParams = useSearchParams();
   const [division, setDivision] = useState<"visibility" | "power">("visibility");
   const [formData, setFormData] = useState({
     fullName: "",
@@ -36,6 +93,57 @@ export default function ContactPage() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    const paramDivision = searchParams.get("division");
+    const buildType = searchParams.get("buildType");
+    const load = searchParams.get("load");
+    const hours = searchParams.get("hours");
+    const energy = searchParams.get("energy");
+    const system = searchParams.get("system");
+    const battery = searchParams.get("battery");
+    const estimate = searchParams.get("estimate");
+    const appliances = searchParams.get("appliances");
+    const budgetTier = searchParams.get("budgetTier");
+    const service = searchParams.get("service");
+
+    if (paramDivision === "power" || buildType) {
+      setDivision("power");
+      const matchedCategory = buildType ? resolvePowerOptionFromParam(buildType) : "";
+      const hasCalculatorParams = Boolean(load || hours || system || battery || estimate);
+
+      let prefilledBrief = "";
+      if (hasCalculatorParams) {
+        prefilledBrief = `--- Solar Load Sizing Calculator Estimate ---\n• Total Load: ${
+          load || "N/A"
+        }\n• Desired Backup: ${hours || "N/A"}/day (${energy || "N/A"})\n• Recommended System: ${
+          system || "N/A"
+        }\n• Battery Bank: ${battery || "N/A"}\n• Selected Appliances: ${
+          appliances || "Custom Setup"
+        }\n• Estimated Package Range: ${
+          estimate || "N/A"
+        }\n\nAdditional notes / delivery state: `;
+      } else if (buildType) {
+        prefilledBrief = `I would like a custom build quote for: ${buildType}. Here are my required voltage/capacity/device specs and delivery state: `;
+      }
+
+      setFormData((prev) => ({
+        ...prev,
+        productCategory: matchedCategory || prev.productCategory,
+        budgetTier: hasCalculatorParams ? "custom-quote" : prev.budgetTier,
+        projectBrief: prefilledBrief || prev.projectBrief,
+      }));
+    } else if (paramDivision === "visibility" || budgetTier || service) {
+      setDivision("visibility");
+      setFormData((prev) => ({
+        ...prev,
+        budgetTier: budgetTier || prev.budgetTier,
+        projectBrief: service
+          ? `I would like to request the ${service} visibility service. Here are my project goals and timeline: `
+          : prev.projectBrief,
+      }));
+    }
+  }, [searchParams]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -235,7 +343,7 @@ export default function ContactPage() {
                         <button
                           type="button"
                           onClick={handleWhatsAppDirect}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold uppercase font-mono tracking-wider transition-colors"
+                          className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold uppercase font-mono tracking-wider transition-colors"
                         >
                           <MessageSquare className="w-3.5 h-3.5" />
                           <span>Follow up on WhatsApp Direct</span>
@@ -243,7 +351,7 @@ export default function ContactPage() {
                         <button
                           type="button"
                           onClick={() => setSuccess(false)}
-                          className="px-3.5 py-2 bg-white text-zinc-700 hover:bg-zinc-100 rounded text-xs font-mono uppercase border border-zinc-300"
+                          className="inline-flex items-center justify-center h-9 px-3.5 bg-white text-zinc-700 hover:bg-zinc-100 rounded text-xs font-mono uppercase border border-zinc-300"
                         >
                           Submit Another Brief
                         </button>
@@ -467,10 +575,7 @@ export default function ContactPage() {
                             name="productCategory"
                             value={formData.productCategory}
                             placeholder="Select Hardware Class"
-                            options={POWER_PRODUCTS.map((p) => ({
-                              value: p.title,
-                              label: p.title,
-                            }))}
+                            options={POWER_CONTACT_OPTIONS}
                             onChange={(val) => handleSelectChange("productCategory", val)}
                           />
                         </div>
@@ -532,7 +637,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="group w-full sm:flex-1 py-3.5 px-6 text-xs font-headline font-semibold uppercase tracking-wider bg-[#1F4EAA] hover:bg-[#183D88] text-white rounded-lg flex items-center justify-center gap-2 transition-all disabled:opacity-60 shadow-sm"
+                      className="group w-full sm:flex-1 h-11 px-6 text-xs font-headline font-semibold uppercase tracking-wider bg-[#1F4EAA] hover:bg-[#183D88] text-white rounded-lg flex items-center justify-center gap-2 transition-all disabled:opacity-60 shadow-sm"
                     >
                       <span className="inline-flex overflow-hidden">
                         <Send className="w-3.5 h-3.5 icon-fly" />
@@ -543,7 +648,7 @@ export default function ContactPage() {
                     <button
                       type="button"
                       onClick={handleWhatsAppDirect}
-                      className="group w-full sm:w-auto py-3.5 px-5 text-xs font-headline font-semibold uppercase tracking-wider bg-transparent hover:bg-emerald-50 text-emerald-700 border-2 border-emerald-600 rounded-lg flex items-center justify-center gap-2 transition-all"
+                      className="group w-full sm:w-auto h-11 px-5 text-xs font-headline font-semibold uppercase tracking-wider bg-transparent hover:bg-emerald-50 text-emerald-700 border-2 border-emerald-600 rounded-lg flex items-center justify-center gap-2 transition-all"
                     >
                       <span className="inline-flex overflow-hidden">
                         <MessageSquare className="w-3.5 h-3.5 icon-fly" />

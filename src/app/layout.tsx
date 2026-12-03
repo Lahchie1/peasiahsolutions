@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import SmoothScroll from "@/components/SmoothScroll";
 import PageTransitionCurtain from "@/components/PageTransitionCurtain";
+import BrandCursor from "@/components/BrandCursor";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -87,6 +88,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col bg-[#030303] text-zinc-100 font-body antialiased selection:bg-[#D6A83F] selection:text-black">
         <SmoothScroll>
+          <BrandCursor />
           <PageTransitionCurtain />
           <Header />
           <main className="flex-1">{children}</main>

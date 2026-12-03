@@ -297,6 +297,48 @@ export const VISIBILITY_PACKAGES: VisibilityPackage[] = [
     whatsappMessage:
       "Hello Peasiah Solutions, I would like to enquire about the Visibility Growth Package (₦180,000 – ₦220,000).",
   },
+  {
+    id: "enterprise",
+    name: "Custom Enterprise",
+    tagline: "Bespoke Multi-Division Brand & Digital Architecture",
+    description:
+      "Tailored for established corporations, multi-branch groups, and institutional bids requiring custom web apps, multi-brand guidelines, and ongoing creative direction.",
+    priceFormatted: "₦250,000+",
+    priceSubtext: "Custom Milestone Contract",
+    turnaround: "21 – 30+ Business Days",
+    isPopular: false,
+    inclusions: [
+      "Everything in Visibility Growth Package",
+      "Full Enterprise Brand Book & Multi-Channel Asset Library",
+      "Custom Web Platform, Interactive Tools & CMS Architecture",
+      "Executive Pitch Decks, Profiles & Tender Documentation",
+      "Dedicated Creative & Engineering Consultation",
+      "60-Day Priority SLA & Performance Optimization",
+    ],
+    deliverables: [
+      {
+        title: "Enterprise Brand Architecture",
+        desc: "Comprehensive identity rules, sub-brand systems, and print/digital production masters.",
+      },
+      {
+        title: "Custom Web & Conversion Systems",
+        desc: "Bespoke multi-page web platform with interactive calculators, portals, or custom integrations.",
+      },
+      {
+        title: "Institutional Tender & Pitch Suite",
+        desc: "Board-ready company profiles, capability statements, and investor presentation decks.",
+      },
+      {
+        title: "60-Day Priority Engineering SLA",
+        desc: "Dedicated post-launch support, analytics review, and iterative optimization.",
+      },
+    ],
+    exclusions: [
+      "Third-party paid media ad spend & external software licensing fees",
+    ],
+    whatsappMessage:
+      "Hello Peasiah Solutions, I would like to enquire about a Custom Enterprise Visibility Engagement (₦250,000+).",
+  },
 ];
 
 export const POWER_PRODUCTS: PowerProduct[] = [

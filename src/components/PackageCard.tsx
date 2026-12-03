@@ -3,142 +3,198 @@
 import React from "react";
 import Link from "next/link";
 import { VisibilityPackage } from "@/lib/types";
-import { Check, X, ArrowRight, Clock, ShieldCheck } from "lucide-react";
+import { Check, X, ArrowRight, Clock, MessageSquare } from "lucide-react";
 
 interface PackageCardProps {
   pkg: VisibilityPackage;
   onSelect?: (pkgId: string) => void;
 }
 
+const BUDGET_TIER_MAP: Record<string, string> = {
+  core: "core-visibility",
+  growth: "growth-visibility",
+  enterprise: "custom-enterprise",
+};
+
 export default function PackageCard({ pkg, onSelect }: PackageCardProps) {
-  const isGrowth = pkg.id === "growth";
+  const isFeatured = pkg.id === "growth";
+  const budgetTier = BUDGET_TIER_MAP[pkg.id] ?? "core-visibility";
+  const badgeLabel =
+    pkg.id === "growth" ? "Popular" : pkg.id === "enterprise" ? "Enterprise" : "Baseline";
 
   return (
     <div
-      className={`relative flex flex-col justify-between bg-white rounded-sm border transition-all duration-200 ${
-        isGrowth
-          ? "border-brand-primary shadow-elevated ring-1 ring-brand-primary"
-          : "border-brand-border shadow-subtle hover:border-zinc-400"
+      className={`relative flex flex-col justify-between rounded-3xl p-2 transition-all duration-300 ${
+        isFeatured
+          ? "bg-[#0B0F19] text-white border border-[#1F4EAA]/60 shadow-2xl lg:-translate-y-2"
+          : "bg-[#F8FAFC] text-[#0F172A] border border-[#E2E8F0] shadow-sm hover:shadow-xl hover:border-[#1F4EAA]/40"
       }`}
     >
-      {/* Top Banner Tag */}
-      <div
-        className={`px-6 py-2.5 flex items-center justify-between text-xs font-mono uppercase tracking-wider font-semibold border-b ${
-          isGrowth
-            ? "bg-brand-primary text-white border-brand-primary"
-            : "bg-zinc-100 text-zinc-700 border-zinc-200"
-        }`}
-      >
-        <span>
-          {isGrowth ? "TIER 02 // GROWTH PLATFORM" : "TIER 01 // CORE SPECIFICATION"}
+      {/* Top Status Strip (Inspired by reference design) */}
+      <div className="px-4 pt-3 pb-2 flex items-center justify-between">
+        <span
+          className={`text-[11px] font-mono uppercase tracking-widest font-bold ${
+            isFeatured ? "text-[#3A6BC4]" : "text-[#64748B]"
+          }`}
+        >
+          {pkg.id === "core" ? "Tier 01" : pkg.id === "growth" ? "Tier 02" : "Tier 03"}
+        </span>
+        <span
+          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold ${
+            isFeatured
+              ? "bg-[#1F4EAA] text-white"
+              : "bg-white text-[#0F172A] border border-[#E2E8F0]"
+          }`}
+        >
+          <span>{badgeLabel}</span>
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              isFeatured ? "bg-emerald-400" : "bg-[#1F4EAA]"
+            }`}
+          />
         </span>
       </div>
 
-      <div className="p-6 sm:p-8 flex-1 flex flex-col">
-        {/* Title and Tagline */}
-        <div className="mb-4">
-          <div className="flex items-center justify-between">
-            <h3
-              className={`font-headline text-2xl uppercase font-bold tracking-tight ${
-                isGrowth ? "text-brand-primary" : "text-brand-text"
+      {/* Inner Card Body */}
+      <div
+        className={`flex-1 flex flex-col justify-between rounded-2xl p-6 sm:p-7 ${
+          isFeatured
+            ? "bg-[#111827] border border-white/10"
+            : "bg-white border border-[#E2E8F0]"
+        }`}
+      >
+        <div>
+          {/* Title & Price */}
+          <h3
+            className={`font-headline text-xl sm:text-2xl font-bold tracking-tight ${
+              isFeatured ? "text-white" : "text-[#0F172A]"
+            }`}
+          >
+            {pkg.name}
+          </h3>
+
+          <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span
+              className={`font-headline text-3xl sm:text-4xl font-extrabold tracking-tight ${
+                isFeatured ? "text-white" : "text-[#0F172A]"
               }`}
             >
-              {pkg.name}
-            </h3>
-            <span className="font-mono text-xs text-zinc-600">
-              {isGrowth ? "FULL SUITE" : "BASELINE"}
-            </span>
-          </div>
-          <p className="text-xs font-mono text-brand-secondary mt-1">
-            {pkg.tagline}
-          </p>
-          <p className="text-sm text-zinc-600 mt-2.5 leading-relaxed">
-            {pkg.description}
-          </p>
-        </div>
-
-        {/* Pricing Block */}
-        <div className="my-4 p-4 rounded-sm bg-zinc-50 border border-zinc-200/80 flex items-baseline justify-between flex-wrap gap-2">
-          <div>
-            <div className="font-headline text-3xl font-bold tracking-tight text-brand-text">
               {pkg.priceFormatted}
-            </div>
-            <span className="text-[11px] font-mono text-brand-secondary uppercase">
+            </span>
+            <span
+              className={`text-xs font-mono ${
+                isFeatured ? "text-zinc-400" : "text-[#64748B]"
+              }`}
+            >
               {pkg.priceSubtext}
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-600">
-            <Clock className="w-3.5 h-3.5 text-brand-primary" />
+
+          <div
+            className={`mt-2 inline-flex items-center gap-1.5 text-xs font-mono ${
+              isFeatured ? "text-[#3A6BC4]" : "text-[#1F4EAA]"
+            }`}
+          >
+            <Clock className="w-3.5 h-3.5" />
             <span>{pkg.turnaround}</span>
           </div>
-        </div>
 
-        {/* Inclusions / Deliverables */}
-        <div className="mt-4 flex-1">
-          <span className="font-mono text-xs uppercase tracking-wider text-zinc-600 font-bold block mb-3">
-            System Inclusions & Deliverables
-          </span>
+          <p
+            className={`mt-4 text-xs sm:text-sm leading-relaxed ${
+              isFeatured ? "text-zinc-300" : "text-[#475569]"
+            }`}
+          >
+            {pkg.description}
+          </p>
 
-          <div className="space-y-3">
-            {pkg.deliverables.map((item, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 text-sm">
-                <div className="w-4 h-4 rounded bg-brand-primary-pale text-brand-primary flex items-center justify-center shrink-0 mt-0.5">
+          {/* Dashed Divider */}
+          <div
+            className={`my-6 border-t border-dashed ${
+              isFeatured ? "border-white/15" : "border-[#E2E8F0]"
+            }`}
+          />
+
+          {/* Inclusions List with Circular Check Badges */}
+          <ul className="space-y-3">
+            {pkg.inclusions.map((item, idx) => (
+              <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm">
+                <span
+                  className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
+                    isFeatured
+                      ? "bg-[#1F4EAA] text-white"
+                      : "bg-[#1F4EAA]/10 text-[#1F4EAA]"
+                  }`}
+                >
                   <Check className="w-3 h-3 stroke-[3]" />
-                </div>
-                <div>
-                  <span className="font-semibold text-brand-text block text-xs uppercase font-headline">
-                    {item.title}
-                  </span>
-                  <span className="text-xs text-zinc-600 leading-snug">
-                    {item.desc}
-                  </span>
-                </div>
-              </div>
+                </span>
+                <span
+                  className={`leading-snug ${
+                    isFeatured ? "text-zinc-100" : "text-[#334155]"
+                  }`}
+                >
+                  {item}
+                </span>
+              </li>
             ))}
-          </div>
 
-          {/* Exclusions Box */}
-          <div className="mt-6 pt-4 border-t border-zinc-200/70">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-600 font-bold block mb-2">
-              Scope Boundaries (Excluded)
-            </span>
-            <ul className="space-y-1.5 text-xs text-zinc-600">
-              {pkg.exclusions.map((ex, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <X className="w-3.5 h-3.5 text-zinc-500 shrink-0 mt-0.5" />
-                  <span>{ex}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+            {/* Exclusions (Dimmed X items like reference image) */}
+            {pkg.exclusions.map((ex, idx) => (
+              <li
+                key={`ex-${idx}`}
+                className={`flex items-start gap-2.5 text-xs ${
+                  isFeatured ? "text-zinc-500" : "text-zinc-400"
+                }`}
+              >
+                <span
+                  className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
+                    isFeatured ? "bg-white/5 text-zinc-500" : "bg-zinc-100 text-zinc-400"
+                  }`}
+                >
+                  <X className="w-3 h-3 stroke-[2.5]" />
+                </span>
+                <span className="leading-snug">{ex}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* CTA Buttons */}
-        <div className="mt-8 pt-4 border-t border-zinc-100 flex flex-col gap-2.5">
+        {/* Bottom Pill CTA Buttons (Equal Height) */}
+        <div className="mt-8 pt-5 border-t border-dashed border-current/10 flex flex-col gap-2.5">
+          <Link
+            href={{
+              pathname: "/contact",
+              query: { division: "visibility", budgetTier },
+            }}
+            onClick={() => onSelect?.(pkg.id)}
+            className={`group w-full h-11 px-5 rounded-full text-xs font-headline font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm ${
+              isFeatured
+                ? "bg-white hover:bg-blue-50 text-[#0F172A]"
+                : "bg-[#1F4EAA] hover:bg-[#183D88] text-white"
+            }`}
+          >
+            <span>Select {pkg.name}</span>
+            <span className="inline-flex overflow-hidden">
+              <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+            </span>
+          </Link>
+
           <a
             href={`https://wa.me/2348066726631?text=${encodeURIComponent(
               pkg.whatsappMessage
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group w-full py-3.5 px-4 text-xs font-headline font-semibold uppercase tracking-wider flex items-center justify-center gap-2 rounded-lg transition-all ${
-              isGrowth
-                ? "bg-brand-primary hover:bg-brand-primary-dark text-white shadow-sm"
-                : "bg-zinc-800 hover:bg-black text-white"
+            className={`group w-full h-11 px-5 rounded-full text-xs font-headline font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
+              isFeatured
+                ? "bg-transparent hover:bg-white/10 text-white border border-white/25"
+                : "bg-transparent hover:bg-zinc-100 text-[#0F172A] border border-[#E2E8F0]"
             }`}
           >
-            <span>Enquire on WhatsApp ({pkg.priceFormatted})</span>
             <span className="inline-flex overflow-hidden">
-              <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+              <MessageSquare className="w-3.5 h-3.5 icon-fly" />
             </span>
+            <span>Enquire on WhatsApp</span>
           </a>
-
-          <Link
-            href="/contact"
-            className="w-full py-2.5 px-4 text-xs font-mono uppercase tracking-wider text-center text-zinc-600 hover:text-brand-primary border border-zinc-200 hover:border-zinc-300 rounded-lg transition-colors bg-white"
-          >
-            Or Submit Project Specification
-          </Link>
         </div>
       </div>
     </div>

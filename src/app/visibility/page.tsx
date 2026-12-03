@@ -130,10 +130,44 @@ export default function VisibilityPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
             {VISIBILITY_PACKAGES.map((pkg) => (
               <PackageCard key={pkg.id} pkg={pkg} />
             ))}
+          </div>
+
+          {/* 4th Contact Visibility Option: Under ₦120,000 (Custom Scope) */}
+          <div className="mt-8 bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <div className="flex items-center gap-2.5 mb-2">
+                <span className="px-3 py-1 rounded-full bg-[#EBF2FF] text-[#1F4EAA] text-[11px] font-mono font-bold uppercase tracking-wider">
+                  Under ₦120,000
+                </span>
+                <span className="text-xs font-mono text-[#64748B] uppercase">
+                  Custom Single-Service Scope
+                </span>
+              </div>
+              <h3 className="font-headline text-xl font-bold text-[#0F172A]">
+                Need an Individual Visibility Service?
+              </h3>
+              <p className="text-sm text-[#475569] mt-1 max-w-2xl">
+                Request a focused standalone engagement—such as a standalone Logo &amp; Brand
+                Identity, Social Media Asset Kit, or Motion Graphics sprint—tailored to budgets
+                under ₦120,000.
+              </p>
+            </div>
+            <Link
+              href={{
+                pathname: "/contact",
+                query: { division: "visibility", budgetTier: "under-120k" },
+              }}
+              className="group shrink-0 h-11 px-6 rounded-full bg-[#0F172A] hover:bg-black text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm"
+            >
+              <span>Request Custom Scope</span>
+              <span className="inline-flex overflow-hidden">
+                <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+              </span>
+            </Link>
           </div>
         </div>
       </div>

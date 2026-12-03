@@ -481,11 +481,24 @@ export default function SolarLoadCalculator() {
             </div>
             </div>
 
-            {/* CTAs — Filled vs Outlined hierarchy + icon-fly */}
+            {/* CTAs — Filled vs Outlined hierarchy + icon-fly (Equal Height) */}
             <div className="mt-7 flex flex-col gap-3">
               <Link
-                href="/contact"
-                className="group w-full py-3.5 px-5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all shadow-md"
+                href={{
+                  pathname: "/contact",
+                  query: {
+                    division: "power",
+                    buildType: "Solar Generator (Custom Build)",
+                    load: `${results.totalWatts}W`,
+                    hours: `${backupHours}h`,
+                    energy: `${results.dailyKwh}kWh`,
+                    system: results.solarGenerator,
+                    battery: results.batteryBuild,
+                    estimate: results.estimateRange,
+                    appliances: activeItemsList || "Custom Setup",
+                  },
+                }}
+                className="group w-full h-11 px-5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all shadow-md"
               >
                 <span>Request Quote for This Setup</span>
                 <span className="inline-flex overflow-hidden">
@@ -497,7 +510,7 @@ export default function SolarLoadCalculator() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group w-full py-3.5 px-5 bg-transparent hover:bg-white/10 text-white border border-white/30 font-headline text-xs font-semibold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all"
+                className="group w-full h-11 px-5 bg-transparent hover:bg-white/10 text-white border border-white/30 font-headline text-xs font-semibold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all"
               >
                 <span className="inline-flex overflow-hidden">
                   <MessageSquare className="w-3.5 h-3.5 icon-fly" />

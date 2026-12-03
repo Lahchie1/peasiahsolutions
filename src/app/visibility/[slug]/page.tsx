@@ -79,8 +79,15 @@ export default async function VisibilityServiceDetailPage({
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
-              href="/contact"
-              className="group px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
+              href={{
+                pathname: "/contact",
+                query: {
+                  division: "visibility",
+                  budgetTier: "under-120k",
+                  service: service.title,
+                },
+              }}
+              className="group h-11 px-6 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center justify-center gap-2"
             >
               <span>Start This Engagement</span>
               <span className="inline-flex overflow-hidden">
@@ -91,7 +98,7 @@ export default async function VisibilityServiceDetailPage({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group px-6 py-3.5 bg-transparent hover:bg-white/10 text-white border border-white/35 font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all flex items-center gap-2"
+              className="group h-11 px-6 bg-transparent hover:bg-white/10 text-white border border-white/35 font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all flex items-center justify-center gap-2"
             >
               <span className="inline-flex overflow-hidden">
                 <MessageSquare className="w-3.5 h-3.5 icon-fly" />
@@ -102,61 +109,63 @@ export default async function VisibilityServiceDetailPage({
         </div>
       </div>
 
-      {/* Main Service Details */}
+      {/* Main Service Details — Hand-Drawn Bento Grid: Full-width Image on Top, 2 Columns Below */}
       <div className="w-full bg-[#F8FAFC] py-16 sm:py-24 border-b border-[#E2E8F0]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left: Visual + Overview */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              <div className="relative w-full h-72 sm:h-96 rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-sm bg-zinc-900">
-                <Image
-                  src={service.image}
-                  alt={service.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-cover"
-                />
-              </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+          {/* Top Full-Width Visual Box */}
+          <div className="relative w-full h-72 sm:h-[420px] rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-sm bg-zinc-900">
+            <Image
+              src={service.image}
+              alt={service.title}
+              fill
+              sizes="(max-width: 1152px) 100vw, 1152px"
+              className="object-cover"
+            />
+          </div>
 
-              <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 shadow-sm">
+          {/* Bottom 2-Column Bento Row */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Left Box: Service Overview */}
+            <div className="lg:col-span-6 bg-white rounded-2xl border border-[#E2E8F0] p-8 shadow-sm flex flex-col justify-between">
+              <div>
                 <h2 className="font-headline text-2xl font-bold text-[#0F172A] mb-3">
                   Service Overview
                 </h2>
                 <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
                   {service.description}
                 </p>
+              </div>
 
-                <div className="mt-6 pt-6 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="flex items-start gap-3">
-                    <div className="p-2 rounded-lg bg-[#1F4EAA]/10 text-[#1F4EAA] shrink-0">
-                      <Clock className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-mono uppercase text-zinc-400 font-bold block">
-                        Typical Turnaround
-                      </span>
-                      <span className="text-sm font-semibold text-[#0F172A]">
-                        {service.turnaround}
-                      </span>
-                    </div>
+              <div className="mt-8 pt-6 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-[#1F4EAA]/10 text-[#1F4EAA] shrink-0">
+                    <Clock className="w-4 h-4" />
                   </div>
-                  <div className="flex items-start gap-3">
-                    <div className="p-2 rounded-lg bg-[#1F4EAA]/10 text-[#1F4EAA] shrink-0">
-                      <Users className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-mono uppercase text-zinc-400 font-bold block">
-                        Ideal For
-                      </span>
-                      <span className="text-sm text-[#334155]">{service.idealFor}</span>
-                    </div>
+                  <div>
+                    <span className="text-xs font-mono uppercase text-zinc-400 font-bold block">
+                      Typical Turnaround
+                    </span>
+                    <span className="text-sm font-semibold text-[#0F172A]">
+                      {service.turnaround}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-[#1F4EAA]/10 text-[#1F4EAA] shrink-0">
+                    <Users className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-mono uppercase text-zinc-400 font-bold block">
+                      Ideal For
+                    </span>
+                    <span className="text-sm text-[#334155]">{service.idealFor}</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right: Deliverables & Outcomes */}
-            <div className="lg:col-span-5 flex flex-col gap-6">
+            {/* Right Box: Deliverables + Outcomes + Individual Request CTA */}
+            <div className="lg:col-span-6 flex flex-col justify-between gap-6">
               <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 shadow-sm">
                 <h3 className="font-headline text-lg font-bold uppercase text-[#0F172A] mb-4">
                   Core Deliverables
@@ -173,18 +182,51 @@ export default async function VisibilityServiceDetailPage({
                 </ul>
               </div>
 
-              <div className="bg-[#0F172A] text-white rounded-2xl border border-[#1E293B] p-8 shadow-md">
-                <h3 className="font-headline text-lg font-bold uppercase text-white mb-4">
-                  Commercial Outcomes
-                </h3>
-                <ul className="space-y-3">
-                  {service.outcomes.map((outcome) => (
-                    <li key={outcome} className="flex items-start gap-3 text-sm text-slate-300">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#3A6BC4] shrink-0" />
-                      <span>{outcome}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="bg-[#0F172A] text-white rounded-2xl border border-[#1E293B] p-8 shadow-md flex-1 flex flex-col justify-between gap-6">
+                <div>
+                  <h3 className="font-headline text-lg font-bold uppercase text-white mb-4">
+                    Commercial Outcomes
+                  </h3>
+                  <ul className="space-y-3">
+                    {service.outcomes.map((outcome) => (
+                      <li key={outcome} className="flex items-start gap-3 text-sm text-slate-300">
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#3A6BC4] shrink-0" />
+                        <span>{outcome}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Individual Service Request CTA Row (Equal Height Buttons) */}
+                <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center gap-3">
+                  <Link
+                    href={{
+                      pathname: "/contact",
+                      query: {
+                        division: "visibility",
+                        budgetTier: "under-120k",
+                        service: service.title,
+                      },
+                    }}
+                    className="group w-full sm:flex-1 h-11 px-5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm"
+                  >
+                    <span>Request {service.shortTitle}</span>
+                    <span className="inline-flex overflow-hidden">
+                      <ArrowRight className="w-3.5 h-3.5 icon-fly" />
+                    </span>
+                  </Link>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group w-full sm:w-auto h-11 px-5 bg-transparent hover:bg-white/10 text-white border border-white/30 font-headline text-xs font-semibold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all shrink-0"
+                  >
+                    <span className="inline-flex overflow-hidden">
+                      <MessageSquare className="w-3.5 h-3.5 icon-fly" />
+                    </span>
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

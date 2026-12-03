@@ -2,8 +2,18 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { PowerProduct } from "@/lib/types";
 import { ArrowRight, MessageSquare } from "lucide-react";
+
+const BUILD_TYPE_PARAM_MAP: Record<string, string> = {
+  "solar-generators": "Solar Generator (Built to Order)",
+  "battery-builds": "Custom Battery Build (Built to Order)",
+  "power-banks": "Mobile Power Bank (Built to Order)",
+  "bicycle-conversion": "Bicycle-to-E-Bike Full Conversion",
+  "e-bike-battery-packs": "Battery Pack Only - E-Bike",
+  "fan-ups-battery-packs": "Battery Pack Only - Rechargeable Fan & UPS",
+};
 
 interface PowerProductCardProps {
   product: PowerProduct;
@@ -14,6 +24,7 @@ export default function PowerProductCard({
   product,
   onSelectQuote,
 }: PowerProductCardProps) {
+  const buildType = BUILD_TYPE_PARAM_MAP[product.id] ?? product.title;
   const prefillMessage =
     product.section === "battery-packs"
       ? `Hello Peasiah Solutions, I need a custom replacement/upgraded battery pack built for my: ${product.title}. Here are my device/voltage details: `
@@ -82,24 +93,27 @@ export default function PowerProductCard({
           </div>
         </div>
 
-        {/* Dual Action Triggers */}
+        {/* Dual Action Triggers (Equal Height) */}
         <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center gap-2.5">
-          <a
-            href="/contact"
+          <Link
+            href={{
+              pathname: "/contact",
+              query: { division: "power", buildType },
+            }}
             onClick={() => onSelectQuote?.(product.title)}
-            className="group flex-1 py-2.5 px-4 text-xs font-headline font-semibold uppercase tracking-wider bg-[#1F4EAA] hover:bg-[#183D88] text-white rounded-lg flex items-center justify-center gap-2 transition-colors shadow-sm"
+            className="group flex-1 h-10 px-4 text-xs font-headline font-semibold uppercase tracking-wider bg-[#1F4EAA] hover:bg-[#183D88] text-white rounded-lg flex items-center justify-center gap-2 transition-colors shadow-sm"
           >
             <span>Request Quote</span>
             <span className="inline-flex overflow-hidden">
               <ArrowRight className="w-3.5 h-3.5 icon-fly" />
             </span>
-          </a>
+          </Link>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             title={`Inquire about ${product.title} on WhatsApp`}
-            className="group p-2.5 rounded-lg bg-transparent hover:bg-emerald-50 text-emerald-700 border border-emerald-600/50 transition-colors shrink-0"
+            className="group h-10 w-10 rounded-lg bg-transparent hover:bg-emerald-50 text-emerald-700 border border-emerald-600/50 flex items-center justify-center transition-colors shrink-0"
             aria-label={`Direct Inquiry for ${product.title}`}
           >
             <span className="inline-flex overflow-hidden">
