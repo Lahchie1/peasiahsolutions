@@ -70,16 +70,22 @@ export default function SolarLoadCalculator() {
   const [appliances, setAppliances] = useState<ApplianceItem[]>(DEFAULT_APPLIANCES);
   const [backupHours, setBackupHours] = useState<number>(8);
   const [hoursInput, setHoursInput] = useState<string>("8");
+  const [activePreset, setActivePreset] = useState<string | null>("Home Office");
   const [customName, setCustomName] = useState("");
   const [customWatts, setCustomWatts] = useState("");
 
-  const selectHours = (hr: number) => {
+  const PRESET_HOURS = [4, 8, 12, 18, 24];
+  const isCustomHoursActive = !PRESET_HOURS.includes(backupHours);
+
+  const selectHours = (hr: number, keepPreset = false) => {
     const clamped = Math.max(1, Math.min(24, Math.round(hr)));
     setBackupHours(clamped);
     setHoursInput(String(clamped));
+    if (!keepPreset) setActivePreset(null);
   };
 
   const updateQty = (id: string, delta: number) => {
+    setActivePreset(null);
     setAppliances((prev) =>
       prev.map((item) =>
         item.id === id ? { ...item, qty: Math.max(0, item.qty + delta) } : item
@@ -88,7 +94,8 @@ export default function SolarLoadCalculator() {
   };
 
   const applyPreset = (preset: (typeof PRESETS)[number]) => {
-    selectHours(preset.hours);
+    selectHours(preset.hours, true);
+    setActivePreset(preset.label);
     setAppliances((prev) =>
       prev.map((item) => ({
         ...item,
@@ -99,6 +106,7 @@ export default function SolarLoadCalculator() {
 
   const resetAll = () => {
     selectHours(8);
+    setActivePreset(null);
     setAppliances(DEFAULT_APPLIANCES.map((item) => ({ ...item, qty: 0 })));
   };
 
@@ -106,6 +114,7 @@ export default function SolarLoadCalculator() {
     e.preventDefault();
     const wattsNum = Number(customWatts);
     if (!customName.trim() || !wattsNum || wattsNum <= 0) return;
+    setActivePreset(null);
     setAppliances((prev) => [
       ...prev,
       {
@@ -212,16 +221,23 @@ export default function SolarLoadCalculator() {
                 Quick Setup Presets
               </span>
               <div className="flex flex-wrap items-center gap-2">
-                {PRESETS.map((preset) => (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    onClick={() => applyPreset(preset)}
-                    className="px-3.5 py-2 rounded-lg text-xs font-headline font-semibold bg-white hover:bg-[#EBF2FF] text-[#0F172A] hover:text-[#1F4EAA] border border-[#E2E8F0] transition-colors"
-                  >
-                    {preset.label}
-                  </button>
-                ))}
+                {PRESETS.map((preset) => {
+                  const isActive = activePreset === preset.label;
+                  return (
+                    <button
+                      key={preset.label}
+                      type="button"
+                      onClick={() => applyPreset(preset)}
+                      className={`px-3.5 py-2 rounded-lg text-xs font-headline font-semibold border transition-all ${
+                        isActive
+                          ? "bg-[#1F4EAA] text-white border-[#1F4EAA] shadow-sm"
+                          : "bg-white hover:bg-[#EBF2FF] text-[#0F172A] hover:text-[#1F4EAA] border-[#E2E8F0]"
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
                 <button
                   type="button"
                   onClick={resetAll}
@@ -244,7 +260,7 @@ export default function SolarLoadCalculator() {
                 </span>
               </div>
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                {[4, 8, 12, 18, 24].map((hr) => (
+                {PRESET_HOURS.map((hr) => (
                   <button
                     key={hr}
                     type="button"
@@ -267,6 +283,7 @@ export default function SolarLoadCalculator() {
                     onChange={(e) => {
                       const raw = e.target.value;
                       setHoursInput(raw);
+                      setActivePreset(null);
                       const num = Number(raw);
                       if (raw !== "" && !Number.isNaN(num) && num >= 1) {
                         setBackupHours(Math.min(24, Math.round(num)));
@@ -282,9 +299,17 @@ export default function SolarLoadCalculator() {
                     }}
                     aria-label="Custom backup hours"
                     placeholder="Custom"
-                    className="w-full h-full min-h-[38px] px-2.5 pr-6 text-xs font-mono font-bold text-center bg-white text-[#0F172A] border border-[#E2E8F0] rounded-lg focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15"
+                    className={`w-full h-full min-h-[38px] px-2.5 pr-6 text-xs font-mono font-bold text-center border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1F4EAA]/20 transition-all ${
+                      isCustomHoursActive
+                        ? "bg-[#1F4EAA] text-white border-[#1F4EAA] shadow-sm placeholder:text-white/70"
+                        : "bg-white text-[#0F172A] border-[#E2E8F0] focus:border-[#1F4EAA] placeholder:text-zinc-400"
+                    }`}
                   />
-                  <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-zinc-400">
+                  <span
+                    className={`pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono ${
+                      isCustomHoursActive ? "text-white/80" : "text-zinc-400"
+                    }`}
+                  >
                     h
                   </span>
                 </div>
