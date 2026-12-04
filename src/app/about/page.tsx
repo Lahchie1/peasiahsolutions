@@ -47,7 +47,7 @@ export default function AboutPage() {
       <div className="w-full bg-[#1F4EAA] bg-subtle-texture-dark text-white py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
               <h2 className="font-headline text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.05]">
                 We Turn Ideas{" "}
                 <span className="text-blue-200">Into Lasting Impact.</span>
@@ -77,12 +77,12 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
                 <a
                   href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions,%20I%20would%20like%20to%20learn%20more%20about%20your%20Visibility%20and%20Power%20solutions."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group h-11 px-6 bg-white hover:bg-blue-50 text-[#1F4EAA] font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 rounded-lg transition-all shadow-md"
+                  className="group w-full sm:w-auto h-11 px-6 bg-white hover:bg-blue-50 text-[#1F4EAA] font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 rounded-lg transition-all shadow-md"
                 >
                   <span className="inline-flex overflow-hidden">
                     <MessageSquare className="w-3.5 h-3.5 icon-fly" />
@@ -112,7 +112,7 @@ export default function AboutPage() {
       {/* 3. OUR TWO DISTINCT PILLARS (Updated with Visibility & Power Page Offerings) */}
       <div className="w-full bg-[#F8FAFC] bg-subtle-texture py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
+          <div className="max-w-2xl mb-12 text-center sm:text-left mx-auto sm:mx-0">
             <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
               Our Two Distinct Pillars
             </h2>
@@ -236,7 +236,7 @@ export default function AboutPage() {
                   href="/power"
                   className="group w-full h-11 px-5 bg-[#0F172A] hover:bg-black text-white font-headline text-xs font-bold uppercase tracking-wider flex items-center justify-between rounded-lg transition-colors shadow-sm"
                 >
-                  <span>Explore Power &amp; Sizing Calculator</span>
+                  <span>Explore Power Solutions</span>
                   <span className="inline-flex overflow-hidden">
                     <ArrowRight className="w-3.5 h-3.5 icon-fly" />
                   </span>
@@ -250,7 +250,7 @@ export default function AboutPage() {
       {/* 4. THE PEASIAH PROTOCOL */}
       <div className="w-full bg-white py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-2 max-w-2xl mb-12">
+          <div className="flex flex-col gap-2 max-w-2xl mb-12 text-center sm:text-left items-center sm:items-start mx-auto sm:mx-0">
             <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
               The Peasiah Protocol
             </h2>
@@ -290,9 +290,9 @@ export default function AboutPage() {
       </div>
 
       {/* 5. VISIBILITY TOOLS & APPLICATIONS */}
-      <div className="w-full bg-[#F8FAFC] bg-subtle-texture py-16 sm:py-24">
+      <div className="w-full bg-[#F8FAFC] bg-subtle-texture pt-16 sm:pt-24 pb-[220px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
+          <div className="max-w-2xl mb-12 text-center sm:text-left mx-auto sm:mx-0">
             <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
               Visibility Tools &amp; Applications
             </h2>

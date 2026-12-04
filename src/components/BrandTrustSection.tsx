@@ -123,13 +123,22 @@ export default function BrandTrustSection() {
             </h2>
           </div>
 
-          {/* Right Logo Grid (2 rows of 5 with subtle horizontal divider) */}
+          {/* Right Logo Grid */}
           <div className="flex-1 w-full lg:pl-10">
-            <div className="grid grid-cols-2 sm:grid-cols-5 border-b border-[#E2E8F0]">
-              {row1.map(renderBrand)}
+            {/* Mobile: 2 vertical columns (top group left, bottom group right) with vertical center divider */}
+            <div className="grid grid-cols-2 divide-x divide-[#E2E8F0] sm:hidden">
+              <div className="flex flex-col">{row1.map(renderBrand)}</div>
+              <div className="flex flex-col">{row2.map(renderBrand)}</div>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-5">
-              {row2.map(renderBrand)}
+
+            {/* Desktop / Tablet: 2 horizontal rows of 5 with horizontal divider */}
+            <div className="hidden sm:block">
+              <div className="grid grid-cols-5 border-b border-[#E2E8F0]">
+                {row1.map(renderBrand)}
+              </div>
+              <div className="grid grid-cols-5">
+                {row2.map(renderBrand)}
+              </div>
             </div>
           </div>
         </div>

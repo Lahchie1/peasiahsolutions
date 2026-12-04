@@ -521,6 +521,7 @@ export default function CinematicContentSections() {
   const [ctaInView, setCtaInView] = useState(false);
 
   const whyPathRef = useRef<SVGPathElement>(null);
+  const whyMobilePathRef = useRef<SVGPathElement>(null);
   const whyTargetRef = useRef(0);
   const whyCurrentRef = useRef(0);
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -570,6 +571,10 @@ export default function CinematicContentSections() {
         // Hide completely at prog ~0 so no phantom dot shows at the end before filling starts
         whyPathRef.current.style.opacity = clamped > 0.005 ? "1" : "0";
         whyPathRef.current.style.strokeDashoffset = String(Math.max(0, 1 - clamped));
+      }
+      if (whyMobilePathRef.current) {
+        whyMobilePathRef.current.style.opacity = clamped > 0.005 ? "1" : "0";
+        whyMobilePathRef.current.style.strokeDashoffset = String(Math.max(0, 1 - clamped));
       }
 
       const stage =
@@ -757,7 +762,7 @@ export default function CinematicContentSections() {
           />
           <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              <div className="lg:col-span-6 flex flex-col gap-6">
+              <div className="lg:col-span-6 flex flex-col gap-6 text-center lg:text-left items-center lg:items-start">
                 <h2 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[1.05] text-white">
                   <span className="block">
                     {["We", "Turn", "Ideas"].map((word, wIdx) => {
@@ -832,13 +837,13 @@ export default function CinematicContentSections() {
                 </p>
 
                 <div
-                  className={`pt-4 flex flex-wrap items-center gap-4 transition-all duration-700 delay-[520ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`pt-4 w-full sm:w-auto flex flex-wrap items-center justify-center lg:justify-start gap-4 transition-all duration-700 delay-[520ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     aboutInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                   }`}
                 >
                   <Link
                     href="/about"
-                    className="group h-11 px-6 font-headline text-xs font-semibold uppercase tracking-wider rounded-lg transition-all flex items-center gap-2 shadow-md bg-white hover:bg-blue-50 text-[#1F4EAA]"
+                    className="group w-full sm:w-auto justify-center h-11 px-6 font-headline text-xs font-semibold uppercase tracking-wider rounded-lg transition-all flex items-center gap-2 shadow-md bg-white hover:bg-blue-50 text-[#1F4EAA]"
                   >
                     <span>Read Corporate Doctrine</span>
                     <span className="inline-flex overflow-hidden">
@@ -964,7 +969,7 @@ export default function CinematicContentSections() {
             </p>
             <Link
               href="/work"
-              className="group h-11 px-6 rounded-lg bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-xl"
+              className="group w-full sm:w-auto h-11 px-6 rounded-lg bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-xl"
             >
               <span>View All Works</span>
               <span className="inline-flex overflow-hidden">
@@ -982,9 +987,8 @@ export default function CinematicContentSections() {
         id="solutions"
         ref={visRef}
         className="relative z-10 w-full bg-[#F7F8FA]"
-        style={{ height: `${100 + visibilityCards.length * 16}vh` }}
       >
-        <div className="sticky top-0 min-h-screen w-full flex flex-col justify-center py-20 sm:py-24 overflow-hidden">
+        <div className="w-full flex flex-col justify-center py-20 sm:py-24 overflow-hidden">
           <PinnedCardCarousel
             cards={visibilityCards}
             color="#1F4EAA"
@@ -1058,9 +1062,8 @@ export default function CinematicContentSections() {
         id="power-solutions"
         ref={powerRef}
         className="relative z-10 w-full bg-[#1F4EAA] text-white"
-        style={{ height: `${100 + powerCategories.length * 14}vh` }}
       >
-        <div className="sticky top-0 min-h-screen w-full flex flex-col justify-center py-20 sm:py-24 overflow-hidden">
+        <div className="w-full flex flex-col justify-center py-20 sm:py-24 overflow-hidden">
           <PinnedCardCarousel
             cards={powerCategories}
             color="#FFFFFF"
@@ -1234,24 +1237,60 @@ export default function CinematicContentSections() {
               })}
             </div>
 
-            {/* Mobile Vertical 4-Core Roadmap */}
-            <div className="md:hidden space-y-4 border-l-4 border-[#1F4EAA] pl-5 pb-12">
-              {ENGINEERING_PILLARS.slice(0, 4).map((core) => {
-                const Icon = core.icon;
-                return (
-                  <div key={core.number} className="bg-white rounded-xl border border-[#E2E8F0] p-4 shadow-sm">
-                    <div className="flex items-center gap-2.5 mb-1.5">
-                      <span className="w-8 h-8 rounded-lg bg-[#1F4EAA] text-white flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4" />
-                      </span>
-                      <h3 className="font-headline text-base font-bold uppercase text-[#1F4EAA]">
-                        {core.title}
-                      </h3>
+            {/* Mobile Centered Curly Vertical 4-Core Roadmap (Scroll-Animated) */}
+            <div className="md:hidden relative w-full max-w-sm mx-auto pt-6 pb-16">
+              <svg
+                viewBox="0 0 320 880"
+                className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                {/* Lighter Primary Track */}
+                <path
+                  d="M 160,10 C 260,90 60,170 160,250 C 260,330 60,410 160,490 C 260,570 60,650 160,730 C 230,785 190,835 160,880"
+                  stroke="#BFDBFE"
+                  strokeWidth="12"
+                  strokeLinecap="round"
+                />
+                {/* Primary Color Progress Fill */}
+                <path
+                  ref={whyMobilePathRef}
+                  d="M 160,10 C 260,90 60,170 160,250 C 260,330 60,410 160,490 C 260,570 60,650 160,730 C 230,785 190,835 160,880"
+                  stroke="#1F4EAA"
+                  strokeWidth="12"
+                  strokeLinecap="round"
+                  pathLength={1}
+                  strokeDasharray="1"
+                  strokeDashoffset={1}
+                />
+              </svg>
+
+              <div className="relative z-10 flex flex-col gap-10">
+                {ENGINEERING_PILLARS.slice(0, 4).map((core, idx) => {
+                  const Icon = core.icon;
+                  const active = whyStage >= idx + 1;
+                  return (
+                    <div
+                      key={core.number}
+                      className={`bg-white rounded-2xl border border-[#1F4EAA]/25 p-4 shadow-lg transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        active
+                          ? "opacity-100 scale-100 translate-y-0"
+                          : "opacity-0 scale-90 translate-y-4 pointer-events-none"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 mb-1.5">
+                        <span className="w-8 h-8 rounded-lg bg-[#1F4EAA] text-white flex items-center justify-center shrink-0">
+                          <Icon className="w-4 h-4" />
+                        </span>
+                        <h3 className="font-headline text-sm font-black uppercase text-[#1F4EAA]">
+                          {core.title}
+                        </h3>
+                      </div>
+                      <p className="text-xs text-[#334155] leading-relaxed">{core.desc}</p>
                     </div>
-                    <p className="text-xs text-[#475569] leading-relaxed">{core.desc}</p>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -1389,12 +1428,12 @@ export default function CinematicContentSections() {
           ═══════════════════════════════════════════════════════ */}
       <section
         id="faq"
-        className="relative w-full min-h-screen flex flex-col justify-center py-16 sm:py-20 bg-[#F8FAFC] bg-subtle-texture"
+        className="relative w-full min-h-screen flex flex-col justify-center pt-16 sm:pt-20 pb-[220px] bg-[#F8FAFC] bg-subtle-texture"
       >
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Bold Headline (No Section Badge) */}
-            <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <div className="lg:col-span-5 lg:sticky lg:top-28 text-center lg:text-left flex flex-col items-center lg:items-start">
               <h2 className="font-headline text-4xl sm:text-6xl font-black uppercase tracking-tight leading-[0.95] text-[#0F172A]">
                 Things You Might Ask
               </h2>
@@ -1402,10 +1441,10 @@ export default function CinematicContentSections() {
                 Clear answers on our visibility engagements, build-on-request power hardware,
                 delivery timelines, and custom lithium battery packs.
               </p>
-              <div className="mt-6">
+              <div className="mt-6 w-full sm:w-auto">
                 <Link
                   href="/contact"
-                  className="group h-11 px-5 rounded-lg bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-all shadow-sm"
+                  className="group w-full sm:w-auto justify-center h-11 px-5 rounded-lg bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-all shadow-sm"
                 >
                   <span>Ask Us Directly</span>
                   <span className="inline-flex overflow-hidden">

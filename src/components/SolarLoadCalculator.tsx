@@ -196,10 +196,10 @@ export default function SolarLoadCalculator() {
   )}`;
 
   return (
-    <div id="solar-calculator" className="w-full bg-white py-16 sm:py-24 scroll-mt-20">
+    <div id="solar-calculator" className="w-full bg-white pt-16 sm:pt-24 pb-[220px] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Vertical Section Header (No section badge) */}
-        <div className="flex flex-col gap-3 max-w-2xl mb-10">
+        <div className="flex flex-col gap-3 max-w-2xl mb-10 text-center sm:text-left items-center sm:items-start mx-auto sm:mx-0">
           <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
             Solar Load Sizing Calculator
           </h2>
@@ -366,14 +366,14 @@ export default function SolarLoadCalculator() {
             {/* Add Custom Appliance */}
             <form
               onSubmit={addCustomAppliance}
-              className="pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row gap-2.5"
+              className="p-3.5 rounded-xl bg-white border border-[#E2E8F0] shadow-sm flex flex-col sm:flex-row gap-2.5"
             >
               <input
                 type="text"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
                 placeholder="Custom appliance (e.g. Water Pump)"
-                className="flex-1 h-10 px-3.5 text-xs sm:text-sm font-medium bg-white text-[#0F172A] placeholder:text-zinc-400 border border-zinc-300 rounded-lg focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15"
+                className="w-full sm:flex-1 h-11 px-3.5 text-xs sm:text-sm font-medium bg-[#F8FAFC] text-[#0F172A] placeholder:text-zinc-400 border border-[#CBD5E1] rounded-lg focus:outline-none focus:bg-white focus:border-[#1F4EAA] focus:ring-4 focus:ring-[#1F4EAA]/10 transition-all"
               />
               <input
                 type="number"
@@ -381,11 +381,11 @@ export default function SolarLoadCalculator() {
                 value={customWatts}
                 onChange={(e) => setCustomWatts(e.target.value)}
                 placeholder="Watts (e.g. 750)"
-                className="w-full sm:w-32 h-10 px-3.5 text-xs sm:text-sm font-medium bg-white text-[#0F172A] placeholder:text-zinc-400 border border-zinc-300 rounded-lg focus:outline-none focus:border-[#1F4EAA] focus:ring-2 focus:ring-[#1F4EAA]/15"
+                className="w-full sm:w-36 h-11 px-3.5 text-xs sm:text-sm font-medium bg-[#F8FAFC] text-[#0F172A] placeholder:text-zinc-400 border border-[#CBD5E1] rounded-lg focus:outline-none focus:bg-white focus:border-[#1F4EAA] focus:ring-4 focus:ring-[#1F4EAA]/10 transition-all"
               />
               <button
                 type="submit"
-                className="h-10 px-4 bg-[#0F172A] hover:bg-black text-white text-xs font-headline font-semibold uppercase tracking-wider rounded-lg transition-colors shrink-0"
+                className="w-full sm:w-auto h-11 px-5 bg-[#1F4EAA] hover:bg-[#183D88] text-white text-xs font-headline font-bold uppercase tracking-wider rounded-lg transition-colors shrink-0 shadow-sm"
               >
                 + Add
               </button>

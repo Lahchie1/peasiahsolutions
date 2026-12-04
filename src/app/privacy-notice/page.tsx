@@ -24,7 +24,7 @@ export default function PrivacyNoticePage() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-[220px]">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-mono uppercase text-brand-primary hover:underline mb-8"

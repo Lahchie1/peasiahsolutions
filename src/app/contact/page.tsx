@@ -229,7 +229,7 @@ function ContactPageContent() {
       </div>
 
       {/* Main 2-Column Split Workspace */}
-      <div className="w-full bg-[#F7F8FA] py-16 sm:py-24 border-b border-brand-border">
+      <div className="w-full bg-[#F7F8FA] pt-16 sm:pt-24 pb-[220px] border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Direct Channels & Operational SLA (5 cols) */}

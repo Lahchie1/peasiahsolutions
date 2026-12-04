@@ -44,10 +44,10 @@ export default function VisibilityPage() {
             wins high-value corporate contracts across Nigeria. Engineered with zero bloat, native
             WhatsApp routing, and contract-locked scope.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href="#packages"
-              className="group px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
+              className="group w-full sm:w-auto justify-center px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
             >
               <span>Review Package Specifications</span>
               <span className="inline-flex overflow-hidden">
@@ -61,7 +61,7 @@ export default function VisibilityPage() {
       {/* Visibility Service Divisions (5 Core Services from Landing Page) */}
       <div className="w-full bg-white py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 max-w-2xl mb-12">
+          <div className="flex flex-col gap-3 max-w-2xl mb-12 text-center sm:text-left items-center sm:items-start">
             <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
               Visibility Service Divisions
             </h2>
@@ -120,7 +120,7 @@ export default function VisibilityPage() {
         className="w-full bg-[#F8FAFC] py-16 sm:py-24 border-b border-[#E2E8F0] scroll-mt-20"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 max-w-2xl mb-12">
+          <div className="flex flex-col gap-3 max-w-2xl mb-12 text-center sm:text-left items-center sm:items-start">
             <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
               Locked Package Comparison
             </h2>
@@ -184,7 +184,117 @@ export default function VisibilityPage() {
             </p>
           </div>
 
-          <div className="w-full overflow-x-auto bg-[#0B0F19] text-zinc-200 rounded-2xl border border-white/10 shadow-2xl">
+          {/* Mobile Comparison Cards (Zero Horizontal Drag) */}
+          <div className="md:hidden space-y-4">
+            {[
+              {
+                deliverable: "Brand Identity & Assets",
+                core: "Primary Logo & Color Palette",
+                growth: "Full Brand Kit, Style Guide & Social Templates",
+                diffLead1: "Core",
+                diffRest1: " gives you a clean mark to start; ",
+                diffLead2: "Growth",
+                diffRest2: " ensures every flyer, pitch, and post looks unified.",
+              },
+              {
+                deliverable: "Website Architecture",
+                core: "High-Converting Landing Page",
+                growth: "Multi-Page Authority Website (Up to 5 Pages)",
+                diffLead1: "Core",
+                diffRest1: " puts your offer on one sharp page; ",
+                diffLead2: "Growth",
+                diffRest2: " gives each service its own dedicated SEO-ready page.",
+              },
+              {
+                deliverable: "Lead Routing & Capture",
+                core: "Direct WhatsApp Inquiry Button",
+                growth: "WhatsApp + Structured Brief Form + Email Alerts",
+                diffLead1: "Core",
+                diffRest1: " sends chats straight to your phone; ",
+                diffLead2: "Growth",
+                diffRest2: " filters serious buyers with budget & scope fields before you reply.",
+              },
+              {
+                deliverable: "Analytics & Retargeting",
+                core: "Basic Page Indexing",
+                growth: "Google Analytics 4 + Meta Pixel Tracking",
+                diffLead1: "Core",
+                diffRest1: " makes you searchable; ",
+                diffLead2: "Growth",
+                diffRest2: " lets you measure traffic and run retargeting ads to visitors.",
+              },
+              {
+                deliverable: "Corporate Collateral",
+                core: "Digital Business Card",
+                growth: "Company Profile PDF, Letterhead & Invoice Template",
+                diffLead1: "Core",
+                diffRest1: " covers quick introductions; ",
+                diffLead2: "Growth",
+                diffRest2: " equips you with ready-to-send corporate documents to close B2B deals and invoices.",
+              },
+              {
+                deliverable: "Domain & Security",
+                core: "Peasiah Guided Deployment",
+                growth: "Full DNS Setup, Cloudflare CDN & SSL Lock",
+                diffLead1: "Core",
+                diffRest1: " gives you step-by-step guidance to connect your domain; ",
+                diffLead2: "Growth",
+                diffRest2: " is 100% done-for-you with enterprise speed and security protection.",
+              },
+              {
+                deliverable: "Delivery Timeline",
+                core: "7–10 Working Days",
+                growth: "14–21 Working Days",
+                diffLead1: "Core",
+                diffRest1: " gets your business online in under two weeks; ",
+                diffLead2: "Growth",
+                diffRest2: " takes an extra week or two for multi-page design, routing logic, and custom tracking.",
+              },
+              {
+                deliverable: "Post-Launch Support",
+                core: "7-Day Critical Bug Fixes",
+                growth: "30-Day Maintenance & Performance Tuning",
+                diffLead1: "Core",
+                diffRest1: " covers emergency fixes during your first week live; ",
+                diffLead2: "Growth",
+                diffRest2: " gives you a full month of active speed, tracking, and conversion fine-tuning.",
+              },
+            ].map((row) => (
+              <div
+                key={row.deliverable}
+                className="bg-[#0B0F19] text-zinc-200 rounded-2xl border border-white/10 p-5 shadow-lg space-y-3"
+              >
+                <div className="font-headline text-sm font-bold uppercase tracking-wide text-white border-b border-white/10 pb-2.5">
+                  {row.deliverable}
+                </div>
+                <div className="grid grid-cols-1 gap-2.5 text-xs">
+                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 block mb-1">
+                      Visibility Core (₦120,000 Flat)
+                    </span>
+                    <span className="text-zinc-200 font-medium">{row.core}</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-[#1F4EAA]/20 border border-[#1F4EAA]/40">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-blue-300 block mb-1">
+                      Visibility Growth (₦350,000+)
+                    </span>
+                    <span className="text-white font-semibold flex items-start gap-1.5">
+                      <Check className="w-3.5 h-3.5 text-[#6CA0FF] shrink-0 mt-0.5" />
+                      <span>{row.growth}</span>
+                    </span>
+                  </div>
+                </div>
+                <div className="pl-3 border-l-2 border-[#1F4EAA]/60 text-xs text-zinc-300 leading-relaxed">
+                  <strong className="text-white font-semibold">{row.diffLead1}</strong>
+                  {row.diffRest1}
+                  <strong className="text-blue-300 font-semibold">{row.diffLead2}</strong>
+                  {row.diffRest2}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block w-full overflow-x-auto bg-[#0B0F19] text-zinc-200 rounded-2xl border border-white/10 shadow-2xl">
             <table className="w-full text-left text-sm min-w-[780px] border-collapse">
               <thead>
                 <tr className="border-b border-white/10 bg-white/[0.03]">
@@ -316,7 +426,7 @@ export default function VisibilityPage() {
       </div>
 
       {/* The 4-Step Engineering Protocol */}
-      <div className="w-full bg-[#F7F8FA] py-16 sm:py-24 border-b border-brand-border">
+      <div className="w-full bg-[#F7F8FA] pt-16 sm:pt-24 pb-[220px] border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="font-headline text-3xl uppercase font-bold tracking-tight text-brand-text">

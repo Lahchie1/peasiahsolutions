@@ -49,12 +49,12 @@ export default function PowerPage() {
             Custom build-on-request power systems, e-bike conversions, and replacement lithium
             battery packs engineered for Nigerian grid conditions and shipped nationwide.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href={heroWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
+              className="group w-full sm:w-auto justify-center px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
             >
               <span>Request a Build Quote</span>
               <span className="inline-flex overflow-hidden">
@@ -68,7 +68,7 @@ export default function PowerPage() {
       {/* 2. SECTION 1: COMPLETE POWER SYSTEMS & TURNKEY CONVERSIONS */}
       <div className="w-full bg-[#F8FAFC] py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 max-w-3xl mb-12">
+          <div className="flex flex-col gap-3 max-w-3xl mb-12 text-center sm:text-left items-center sm:items-start">
             <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
               Complete Power Systems &amp; Conversions
             </h2>
@@ -90,7 +90,7 @@ export default function PowerPage() {
       {/* 3. SECTION 2: CUSTOM BATTERY PACKS FOR YOUR EXISTING DEVICES */}
       <div className="w-full bg-[#F1F5F9] py-16 sm:py-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 max-w-3xl mb-12">
+          <div className="flex flex-col gap-3 max-w-3xl mb-12 text-center sm:text-left items-center sm:items-start">
             <h2 className="font-headline text-3xl sm:text-4xl uppercase font-extrabold tracking-tight text-[#0F172A]">
               Custom Battery Packs For Your Equipment
             </h2>

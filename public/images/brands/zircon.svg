@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 48" fill="none">
-  <path d="M20 13H44V18L27 30H44V35H20V30L37 18H20V13Z" fill="#1F4EAA"/>
-  <path d="M54 13H68C73 13 76 16 76 20C76 23.5 74 25.5 70.5 26.5L77 35H70L64.5 27H60V35H54V13ZM60 18V22.5H67C69 22.5 70 21.5 70 20.2C70 19 69 18 67 18H60Z" fill="#1A1A1A"/>
-  <polygon points="84,24 93,14 102,24 93,34" stroke="#1F4EAA" stroke-width="3.5" fill="none"/>
-</svg>

@@ -41,7 +41,6 @@ export default function CinematicScrollExperience() {
   const targetTimeRef = useRef<number>(0);
   const scrollRafRef = useRef<number | null>(null);
   const hasDispatchedResizeRef = useRef<boolean>(false);
-  const blobUrlRef = useRef<string | null>(null);
 
   const [scrollProgress, setScrollProgress] = useState(0);
   const [currentTimeSec, setCurrentTimeSec] = useState(0);
@@ -176,19 +175,27 @@ export default function CinematicScrollExperience() {
     });
   }, [seekToTarget]);
 
-  // Preload video into an in-memory Blob URL so all seeks are 100% local (zero network lag)
+  // Preload & prime video decoder + continuous rAF seek catch-up for reliable scrubbing
   useEffect(() => {
     let cancelled = false;
+    let seekRaf = 0;
+    let hasPrimed = false;
     const video = videoRef.current;
 
     const primeDecoder = () => {
-      if (!video) return;
+      if (!video || hasPrimed) return;
+      hasPrimed = true;
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;
       video.setAttribute("playsinline", "true");
       video.setAttribute("webkit-playsinline", "true");
-      // Unlock video decoder on mobile/Chrome without visibly playing
+
+      if (targetTimeRef.current > 0.1) {
+        seekToTarget();
+        return;
+      }
+
       const p = video.play();
       if (p && typeof p.then === "function") {
         p.then(() => {
@@ -204,21 +211,21 @@ export default function CinematicScrollExperience() {
 
     if (video) {
       video.addEventListener("loadedmetadata", primeDecoder);
+      video.addEventListener("loadeddata", seekToTarget);
+      video.addEventListener("canplay", seekToTarget);
       video.addEventListener("seeked", seekToTarget);
+      if (video.readyState >= 1) {
+        primeDecoder();
+      }
     }
 
-    fetch("/videos/hero-scrub.mp4")
-      .then((res) => (res.ok ? res.blob() : null))
-      .then((blob) => {
-        if (cancelled || !blob || !video) return;
-        const url = URL.createObjectURL(blob);
-        blobUrlRef.current = url;
-        video.src = url;
-        video.load();
-      })
-      .catch(() => {
-        // Fallback to standard <source> streaming if fetch fails
-      });
+    const tickSeek = () => {
+      if (!cancelled) {
+        seekToTarget();
+        seekRaf = requestAnimationFrame(tickSeek);
+      }
+    };
+    seekRaf = requestAnimationFrame(tickSeek);
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll, { passive: true });
@@ -226,18 +233,18 @@ export default function CinematicScrollExperience() {
 
     return () => {
       cancelled = true;
+      cancelAnimationFrame(seekRaf);
       if (video) {
         video.removeEventListener("loadedmetadata", primeDecoder);
+        video.removeEventListener("loadeddata", seekToTarget);
+        video.removeEventListener("canplay", seekToTarget);
         video.removeEventListener("seeked", seekToTarget);
-      }
-      if (blobUrlRef.current) {
-        URL.revokeObjectURL(blobUrlRef.current);
-        blobUrlRef.current = null;
       }
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
       if (scrollRafRef.current !== null) {
         cancelAnimationFrame(scrollRafRef.current);
+        scrollRafRef.current = null;
       }
     };
   }, [handleScroll, seekToTarget]);
@@ -414,7 +421,7 @@ export default function CinematicScrollExperience() {
                     }
                   : {}),
               }}
-              className="absolute inset-x-6 sm:inset-x-12 top-[22%] sm:top-[24%] flex flex-col items-center justify-center text-center max-w-4xl mx-auto transition-all duration-700 ease-out"
+              className="absolute inset-x-6 sm:inset-x-12 top-[20%] sm:top-[22%] flex flex-col items-center justify-center text-center max-w-2xl mx-auto transition-all duration-700 ease-out"
             >
               {/* Subtle transparent radial gradient behind heading for high visibility */}
               <div
@@ -435,10 +442,10 @@ export default function CinematicScrollExperience() {
               </p>
 
               {/* Relative CTA for Heading 1 - 8px rounded corners & Royal Blue brand color */}
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <div className="mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/contact"
-                  className="group pointer-events-auto px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
+                  className="group pointer-events-auto w-full sm:w-auto justify-center px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
                 >
                   <span>Start An Engagement</span>
                   <span className="inline-flex overflow-hidden">
@@ -447,14 +454,14 @@ export default function CinematicScrollExperience() {
                 </Link>
                 <Link
                   href="/visibility"
-                  className="pointer-events-auto px-6 py-3.5 bg-transparent hover:bg-white/10 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/35 transition-all"
+                  className="pointer-events-auto w-full sm:w-auto justify-center text-center px-6 py-3.5 bg-transparent hover:bg-white/10 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/35 transition-all"
                 >
                   <span>Explore Solutions</span>
                 </Link>
               </div>
 
               {/* Short Hero Testimonial + 3 Circular Profile Images */}
-              <div className="mt-8 flex flex-col items-center gap-3 max-w-xl mx-auto">
+              <div className="mt-[72px] flex flex-col items-center gap-3 max-w-xl mx-auto">
                 <div className="flex -space-x-2.5">
                   {[
                     "/images/avatars/client-1.jpg",
@@ -487,7 +494,7 @@ export default function CinematicScrollExperience() {
                 ======================================================== */}
             {[
               {
-                sideClass: "left-4 lg:left-8",
+                sideClass: "left-3 lg:left-4 xl:left-6",
                 items: [
                   {
                     stat: "20+ Forward Thinking Businesses",
@@ -502,7 +509,7 @@ export default function CinematicScrollExperience() {
                 ],
               },
               {
-                sideClass: "right-4 lg:right-8",
+                sideClass: "right-3 lg:right-4 xl:right-6",
                 items: [
                   {
                     stat: "Creative & Distinctive Designs",
@@ -762,17 +769,17 @@ export default function CinematicScrollExperience() {
               </p>
 
               {/* Relative CTA for Heading 6 - 8px rounded corners & Royal Blue */}
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <div className="mt-8 w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/power"
-                  className="pointer-events-auto px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
+                  className="pointer-events-auto w-full sm:w-auto justify-center px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-lg flex items-center gap-2"
                 >
-                  <span>Explore Power Products</span>
+                  <span>Explore Power Solutions</span>
                   <ChevronRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="pointer-events-auto px-6 py-3.5 bg-black/40 hover:bg-black/60 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/20 transition-all backdrop-blur-sm"
+                  className="pointer-events-auto w-full sm:w-auto justify-center text-center px-6 py-3.5 bg-black/40 hover:bg-black/60 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/20 transition-all backdrop-blur-sm"
                 >
                   <span>Request Hardware Quote</span>
                 </Link>

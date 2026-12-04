@@ -269,7 +269,7 @@ export default function PeasiahStar3D({ isBlue = false, dropProgressRef }: Peasi
     visObs.observe(container);
 
     // Animation loop — completely still unless mouse enters the 3D area
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
     const projVec = new THREE.Vector3();
     let smoothDrop = 0;
 
@@ -277,7 +277,8 @@ export default function PeasiahStar3D({ isBlue = false, dropProgressRef }: Peasi
       animFrameId = requestAnimationFrame(animate);
       if (!isVisible) return;
 
-      const delta = Math.min(clock.getDelta(), 0.05);
+      timer.update();
+      const delta = Math.min(timer.getDelta(), 0.05);
 
       if (mixer) mixer.update(delta);
 

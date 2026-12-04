@@ -221,7 +221,7 @@ export default async function WorkCaseStudyDetailPage({
       </div>
 
       {/* More Case Studies */}
-      <div className="w-full bg-[#F8FAFC] py-16">
+      <div className="w-full bg-[#F8FAFC] pt-16 pb-[220px]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-headline text-xl font-bold uppercase text-[#0F172A] mb-6">
             More Case Studies

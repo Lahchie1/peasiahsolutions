@@ -43,11 +43,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full">
+    <footer className="w-full relative">
       {/* 1. OVERLAPPING DARK SHOWCASE CARD (Visibility & Power Typewriter) */}
-      <div className="w-full bg-white pt-16 sm:pt-20">
+      <div className="absolute top-0 left-0 right-0 -translate-y-1/2 z-20">
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-2xl bg-[#0B0F19] border border-white/10 p-8 sm:p-12 shadow-2xl overflow-hidden">
+          <div className="relative rounded-2xl bg-[#1F4EAA] border border-white/15 p-8 sm:p-12 shadow-2xl overflow-hidden">
             {/* Subtle Royal Blue Atmospheric Glow */}
             <div
               className="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full opacity-40"
@@ -63,15 +63,15 @@ export default function Footer() {
                 <h3 className="font-headline text-2xl sm:text-3xl font-bold text-white leading-tight">
                   Be Seen. Stay Powered.
                 </h3>
-                <p className="mt-2.5 text-sm text-zinc-400 max-w-md leading-relaxed">
+                <p className="mt-2.5 text-sm text-blue-100 max-w-md leading-relaxed">
                   Precision digital presence paired with quality assurance checked energy systems engineered for
                   Nigerian commercial resilience.
                 </p>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-center gap-3">
                   <Link
                     href="/contact"
-                    className="group px-5 py-2.5 bg-white hover:bg-zinc-100 text-[#0F172A] font-headline text-xs font-bold uppercase tracking-wider rounded-lg transition-all inline-flex items-center gap-2"
+                    className="group w-full sm:w-auto justify-center px-5 py-2.5 bg-white hover:bg-zinc-100 text-[#0F172A] font-headline text-xs font-bold uppercase tracking-wider rounded-lg transition-all inline-flex items-center gap-2"
                   >
                     <span>Start a Conversation</span>
                     <span className="inline-flex overflow-hidden">
@@ -82,7 +82,7 @@ export default function Footer() {
                     href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions%2C%20I%20would%20like%20to%20make%20a%20direct%20inquiry%20about%20your%20Visibility%20or%20Power%20solutions."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group px-5 py-2.5 bg-transparent hover:bg-white/10 text-white border border-white/30 font-headline text-xs font-semibold uppercase tracking-wider rounded-lg transition-all inline-flex items-center gap-2"
+                    className="group w-full sm:w-auto justify-center px-5 py-2.5 bg-transparent hover:bg-white/10 text-white border border-white/30 font-headline text-xs font-semibold uppercase tracking-wider rounded-lg transition-all inline-flex items-center gap-2"
                   >
                     <span className="inline-flex overflow-hidden">
                       <MessageSquare className="w-3.5 h-3.5 icon-fly" />
@@ -99,7 +99,7 @@ export default function Footer() {
                   className="font-headline font-black uppercase tracking-tight text-white text-5xl sm:text-6xl md:text-7xl leading-none flex items-center min-h-[1.1em]"
                 >
                   <span>{displayedText}</span>
-                  <span className="inline-block w-[4px] h-[0.85em] bg-[#3A6BC4] ml-2" />
+                  <span className="inline-block w-[4px] h-[0.85em] bg-white/85 ml-2" />
                 </div>
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function Footer() {
       </div>
 
       {/* 2. BOTTOM DARK FOOTER INFO (Matching Reference Layout) */}
-      <div className="w-full bg-[#050608] text-zinc-400 pt-24 pb-12 -mt-12">
+      <div className="w-full bg-[#050608] text-zinc-400 pt-[260px] sm:pt-60 pb-12 -mt-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
             {/* Left Brand Info (5 cols) */}

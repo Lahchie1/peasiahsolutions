@@ -234,7 +234,7 @@ export default async function VisibilityServiceDetailPage({
       </div>
 
       {/* Other Visibility Services */}
-      <div className="w-full bg-white py-16">
+      <div className="w-full bg-white pt-16 pb-[220px]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-headline text-xl font-bold uppercase text-[#0F172A] mb-6">
             Explore Other Visibility Divisions

@@ -6,12 +6,40 @@ import Image from "next/image";
 import { WORK_CASE_STUDIES } from "@/lib/data";
 import { ArrowRight, TrendingUp } from "lucide-react";
 
+const WORK_FILTERS = [
+  { id: "all", label: "All" },
+  { id: "branding", label: "Branding" },
+  { id: "web-mobile", label: "Web/Mobile" },
+  { id: "media-kits", label: "Media Kits" },
+  { id: "motion", label: "Motion" },
+] as const;
+
+type WorkFilterId = (typeof WORK_FILTERS)[number]["id"];
+
 export default function WorkPage() {
-  const [filter, setFilter] = useState<"all" | "guidelines">("all");
+  const [filter, setFilter] = useState<WorkFilterId>("all");
 
   const filteredStudies = WORK_CASE_STUDIES.filter((cs) => {
     if (filter === "all") return true;
-    return cs.discipline.includes("Brand Guidelines");
+    const haystack = `${cs.discipline} ${cs.tags.join(" ")}`.toLowerCase();
+    if (filter === "branding") {
+      return (
+        haystack.includes("brand") ||
+        haystack.includes("identity") ||
+        haystack.includes("logo") ||
+        haystack.includes("guideline")
+      );
+    }
+    if (filter === "web-mobile") {
+      return haystack.includes("web") || haystack.includes("mobile") || haystack.includes("app");
+    }
+    if (filter === "media-kits") {
+      return haystack.includes("media") || haystack.includes("social") || haystack.includes("kit");
+    }
+    if (filter === "motion") {
+      return haystack.includes("motion") || haystack.includes("film") || haystack.includes("video");
+    }
+    return true;
   });
 
   return (
@@ -37,38 +65,36 @@ export default function WorkPage() {
         </div>
       </div>
 
-      {/* Interactive Filter Pills */}
-      <div className="w-full bg-white border-b border-[#E2E8F0] py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setFilter("all")}
-              className={`px-4 py-2 text-xs font-headline font-semibold uppercase tracking-wider rounded-lg transition-colors ${
-                filter === "all"
-                  ? "bg-[#1F4EAA] text-white"
-                  : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700"
-              }`}
-            >
-              All Case Studies ({WORK_CASE_STUDIES.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilter("guidelines")}
-              className={`px-4 py-2 text-xs font-headline font-semibold uppercase tracking-wider rounded-lg transition-colors ${
-                filter === "guidelines"
-                  ? "bg-[#1F4EAA] text-white"
-                  : "bg-zinc-100 hover:bg-zinc-200 text-zinc-700"
-              }`}
-            >
-              Brand Guidelines ({WORK_CASE_STUDIES.filter((cs) => cs.discipline.includes("Brand Guidelines")).length})
-            </button>
+      {/* Sticky Filter Pills + Case Studies Scope */}
+      <div className="w-full bg-[#F8FAFC] pb-[220px]">
+        <div className="relative w-full">
+          {/* Interactive Filter Pills (Sticks at base of navbar until last case study) */}
+          <div className="sticky top-[64px] md:top-[58px] z-30 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] py-4 sm:py-5 shadow-sm">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-center">
+              <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] shadow-sm">
+                {WORK_FILTERS.map((item) => {
+                  const isActive = filter === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setFilter(item.id)}
+                      className={`px-4 py-2 text-xs font-headline font-semibold uppercase tracking-wider rounded-xl transition-all duration-200 ${
+                        isActive
+                          ? "bg-[#1F4EAA] text-white shadow-sm"
+                          : "text-[#475569] hover:text-[#0F172A] hover:bg-white"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* Portfolio / Work Grid (6 Case Studies) */}
-      <div className="w-full bg-[#F8FAFC] py-16 sm:py-24">
+          {/* Portfolio / Work Grid (6 Case Studies) */}
+          <div className="w-full pt-12 sm:pt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {filteredStudies.map((cs) => (
@@ -136,7 +162,27 @@ export default function WorkPage() {
               </Link>
             ))}
           </div>
+
+          {filteredStudies.length === 0 && (
+            <div className="mt-4 p-10 rounded-2xl bg-white border border-[#E2E8F0] text-center max-w-lg mx-auto shadow-sm">
+              <p className="font-headline text-base font-bold text-[#0F172A]">
+                New {WORK_FILTERS.find((f) => f.id === filter)?.label} case studies are being curated.
+              </p>
+              <p className="mt-2 text-xs sm:text-sm text-[#475569]">
+                Reach out for private portfolio walkthroughs or view all published works.
+              </p>
+              <button
+                type="button"
+                onClick={() => setFilter("all")}
+                className="mt-5 w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider transition-colors"
+              >
+                View All Works
+              </button>
+            </div>
+          )}
+          </div>
         </div>
+      </div>
       </div>
     </div>
   );
