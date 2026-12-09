@@ -147,7 +147,7 @@ const visibilityCards = [
     id: "social-media",
     title: "SOCIAL MEDIA KIT",
     icon: Share2,
-    image: "/images/scenes/scene-03-corporate.jpg",
+    image: "/images/scenes/social-media.png",
     bullets: [
       "Still graphics",
       "Carousels",
@@ -158,7 +158,7 @@ const visibilityCards = [
     id: "motion-graphics",
     title: "Motion Graphics",
     icon: Film,
-    image: "/images/scenes/scene-01-intro.jpg",
+    image: "/images/scenes/motion-graphics.gif",
     bullets: [
       "Explainer videos",
       "Logo / Title reveal",
@@ -181,7 +181,7 @@ const visibilityCards = [
     id: "digital-marketing",
     title: "Digital Marketing",
     icon: Megaphone,
-    image: "/images/scenes/scene-05-platforms.jpg",
+    image: "/images/scenes/scene-05-platformss.png",
     bullets: [
       "Campaign Strategy & Paid Media",
       "Conversion Funnel & Telemetry",
@@ -513,6 +513,7 @@ export default function CinematicContentSections() {
   const [whyInView, setWhyInView] = useState(false);
   const [whyStage, setWhyStage] = useState(0); // Pop-up only when fill reaches each circled point
   const [hoveredWorkIdx, setHoveredWorkIdx] = useState<number | null>(null);
+  const [interactedWorkCards, setInteractedWorkCards] = useState<Record<number, boolean>>({});
   const [testiInView, setTestiInView] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [exitingTestimonial, setExitingTestimonial] = useState<number | null>(null);
@@ -885,47 +886,70 @@ export default function CinematicContentSections() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
             {SELECTED_HOME_WORKS.map((cs, idx) => {
               const isHovered = hoveredWorkIdx === idx;
-              const secondImage =
-                cs.gallery[1]?.src || cs.gallery[0]?.src || cs.coverImage;
+              const dualImages: Record<string, { overlay: string; underlay: string }> = {
+                bigti: {
+                  overlay: "/images/selected-works/bigti_overlayimage.png",
+                  underlay: "/images/selected-works/bigti_underlayimage.png",
+                },
+                "design-identity": {
+                  overlay: "/images/selected-works/designidentity_overlayimage.png",
+                  underlay: "/images/selected-works/designidentity_underlayimage.png",
+                },
+                "kuoma-hq": {
+                  overlay: "/images/selected-works/kuoma_overlayimage.png",
+                  underlay: "/images/selected-works/kuoma_underlayimage.png",
+                },
+              };
+              const topImage = dualImages[cs.slug]?.overlay || cs.coverImage;
+              const bottomImage =
+                dualImages[cs.slug]?.underlay ||
+                cs.gallery[1]?.src ||
+                cs.gallery[0]?.src ||
+                cs.coverImage;
               return (
                 <Link
                   key={cs.slug}
                   href={`/work/${cs.slug}`}
-                  onMouseEnter={() => setHoveredWorkIdx(idx)}
+                  onMouseEnter={() => {
+                    setHoveredWorkIdx(idx);
+                    setInteractedWorkCards((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
+                  }}
                   onMouseLeave={() => setHoveredWorkIdx((prev) => (prev === idx ? null : prev))}
                   className="group flex flex-col"
                 >
                   {/* ~600px Tall Image Frame */}
                   <div className="relative w-full h-[480px] sm:h-[600px] rounded-2xl overflow-hidden bg-zinc-900 shadow-md group-hover:shadow-2xl transition-shadow duration-500">
-                    {/* Image 1 (Default) */}
+                    {/* Overlay Image (On top before hover) */}
                     <Image
-                      src={cs.coverImage}
+                      src={topImage}
                       alt={cs.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className={`object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`object-cover transition-all duration-300 delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isHovered ? "opacity-0 scale-105" : "opacity-100 scale-100"
                       }`}
                     />
 
-                    {/* Image 2 (Revealed as Liquid Unfills) */}
+                    {/* Underlay Image (Below after hover / revealed as liquid unfills) */}
                     <Image
-                      src={secondImage}
+                      src={bottomImage}
                       alt={`${cs.title} showcase`}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className={`object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`object-cover transition-all duration-300 delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isHovered ? "opacity-100 scale-105" : "opacity-0 scale-100"
                       }`}
                     />
 
-                    {/* Smooth Primary-Color Liquid Wave Curtain */}
+                    {/* Smooth Primary-Color Liquid Wave Curtain (Both Fill & Unfill) */}
                     <div
                       key={isHovered ? `fill-${idx}` : `unfill-${idx}`}
                       style={
                         isHovered
                           ? { animation: "liquidSweepUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards" }
-                          : { transform: "translateY(105%)" }
+                          : interactedWorkCards[idx]
+                          ? { animation: "liquidSweepDown 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards" }
+                          : { transform: "translateY(125%)" }
                       }
                       className="pointer-events-none absolute inset-0 z-20 will-change-transform"
                     >
@@ -1019,6 +1043,7 @@ export default function CinematicContentSections() {
                       src={card.image}
                       alt={card.title}
                       fill
+                      unoptimized={card.image.endsWith(".gif")}
                       sizes="(max-width: 1024px) 80vw, 520px"
                       className="object-cover"
                     />
@@ -1089,13 +1114,13 @@ export default function CinematicContentSections() {
               return (
                 <div className="flex flex-col rounded-[8px] border border-[#E0E2E5] bg-white text-[#1A1A1A] overflow-hidden h-[410px] sm:h-[440px] lg:h-[450px] shadow-lg">
                   {/* Image on top */}
-                  <div className="relative w-full h-[200px] sm:h-[225px] shrink-0 overflow-hidden bg-blue-950/30 border-b border-[#E0E2E5]">
+                  <div className="relative w-full h-[200px] sm:h-[225px] shrink-0 overflow-hidden bg-[#F8FAFC] border-b border-[#E0E2E5]">
                     <Image
                       src={card.image}
                       alt={card.imageAlt || card.title}
                       fill
                       sizes="(max-width: 1024px) 80vw, 520px"
-                      className="object-cover"
+                      className="object-contain p-2"
                     />
                   </div>
                   {/* Info below */}

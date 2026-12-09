@@ -107,7 +107,7 @@ export const VISIBILITY_SERVICES: VisibilityServiceItem[] = [
       "Scroll-stopping visual templates, carousels, and short-form edits built for daily commercial consistency.",
     description:
       "Stop posting inconsistent graphics that dilute your brand value. We equip your team with cohesive still templates, multi-slide educational carousels, and dynamic reel/video edits.",
-    image: "/images/scenes/scene-03-corporate.jpg",
+    image: "/images/scenes/social-media.png",
     deliverables: [
       "Still graphics",
       "Carousels",
@@ -132,7 +132,7 @@ export const VISIBILITY_SERVICES: VisibilityServiceItem[] = [
       "High-impact animated explainers, logo reveals, and UI motion that communicate complex value in seconds.",
     description:
       "Static visuals can't always explain what your product does. Our motion division produces crisp explainer videos, executive title reveals, and interactive UI/app animations.",
-    image: "/images/scenes/scene-01-intro.jpg",
+    image: "/images/scenes/motion-graphics.gif",
     deliverables: [
       "Explainer videos",
       "Logo / Title reveal",
@@ -183,7 +183,7 @@ export const VISIBILITY_SERVICES: VisibilityServiceItem[] = [
       "Data-backed paid media, funnel telemetry, and targeted commercial lead generation that drives measurable enquiries.",
     description:
       "Visibility without distribution leaves revenue on the table. We structure paid media campaigns, Meta/GA4 conversion tracking, and targeted B2B/B2C funnels that turn ad spend into qualified WhatsApp and web enquiries.",
-    image: "/images/scenes/scene-05-platforms.jpg",
+    image: "/images/scenes/scene-05-platformss.png",
     deliverables: [
       "Campaign Strategy & Paid Media",
       "Conversion Funnel & Telemetry",
@@ -636,6 +636,7 @@ export interface WorkCaseStudyItem {
   outcomeTitle: string;
   outcomePoints: string[];
   note?: string;
+  liveUrl?: string;
 }
 
 export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
@@ -650,6 +651,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
     tags: ["Logo Design", "Brand System", "Guidelines"],
     coverImage: "/images/works/bigti/shot-01.jpg",
     gallery: [
+      { src: "/images/works/bigti/shot-01.jpg", caption: "Primary brand mark & logo derivation" },
       { src: "/images/works/bigti/shot-02.jpg", caption: "Logo variations & construction grid" },
       { src: "/images/works/bigti/shot-03.jpg", caption: "Colour (#00579E + #FD7702) & typography board" },
       { src: "/images/works/bigti/shot-04.jpg", caption: "Brand patterns & stationery applications" },
@@ -686,6 +688,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
       { src: "/images/works/design-identity/page-03.jpg", caption: "Final logo lockups & spacing rules" },
       { src: "/images/works/design-identity/page-04.jpg", caption: "Colour psychology & usage rules" },
       { src: "/images/works/design-identity/page-05.jpg", caption: "Typography hierarchy & digital/print applications" },
+      { src: "/images/works/design-identity/page-06.jpg", caption: "Extended brand identity showcase & collateral" },
     ],
     challenge:
       "As a design studio offering graphics, product design, and motion graphics, Design Identity needed a strong identity that reflected creativity and timeless solutions.",
@@ -718,6 +721,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
       { src: "/images/works/kuoma-hq/page-03.jpg", caption: "Logo on dark cinematic backgrounds" },
       { src: "/images/works/kuoma-hq/page-04.jpg", caption: "Brand guidelines spreads & gold palette" },
       { src: "/images/works/kuoma-hq/page-05.jpg", caption: "Film-style & promotional applications" },
+      { src: "/images/works/kuoma-hq/page-06.jpg", caption: "Studio merchandise & production stationery" },
     ],
     challenge:
       "Kuoma HQ needed an identity that felt original, sophisticated, and cinematic while remaining versatile for digital platforms and promotional materials.",
@@ -746,6 +750,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
     tags: ["Logo Design", "Brand Guidelines", "Luxury"],
     coverImage: "/images/works/unique-sofas/shot-01.jpg",
     gallery: [
+      { src: "/images/works/unique-sofas/shot-01.jpg", caption: "Luxury furniture identity & hero lockup" },
       { src: "/images/works/unique-sofas/shot-02.jpg", caption: "Refined “U” logomark & chair-inspired curves" },
       { src: "/images/works/unique-sofas/shot-03.jpg", caption: "Colour (#0F0906 + #EC5800) & typography (Cinzel Decorative + Poppins)" },
       { src: "/images/works/unique-sofas/shot-04.jpg", caption: "Pattern close-ups & brand elements" },
@@ -783,6 +788,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
       { src: "/images/works/xc-global/page-03.jpg", caption: "Logo variations & clearspace rules" },
       { src: "/images/works/xc-global/page-04.jpg", caption: "Colour palette & typography system" },
       { src: "/images/works/xc-global/page-05.jpg", caption: "Digital & corporate asset applications" },
+      { src: "/images/works/xc-global/page-06.jpg", caption: "Executive presentation & social kit applications" },
     ],
     challenge:
       "XC Global needed a professional brand identity that would elevate perception, increase visibility, and support its positioning as a growth partner for ambitious tech and e-commerce brands across Africa.",
@@ -818,6 +824,7 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
       { src: "/images/works/altisure/page-03.jpg", caption: "Logo on light and dark backgrounds" },
       { src: "/images/works/altisure/page-04.jpg", caption: "Colour palette & modern typography" },
       { src: "/images/works/altisure/page-05.jpg", caption: "Digital product & trust-focused visual applications" },
+      { src: "/images/works/altisure/page-06.jpg", caption: "Corporate stationery & digital touchpoints" },
     ],
     challenge:
       "Altisure required a trustworthy, modern identity that would make advanced insurance technology feel simple, reliable, and customer-centric — especially important in the Nigerian market.",
@@ -835,5 +842,145 @@ export const WORK_CASE_STUDIES: WorkCaseStudyItem[] = [
       "A clean, trustworthy identity that strengthens brand perception and positions Altisure as a modern, technology-enabled insurance partner.",
     ],
     note: "Project referred by XC Global",
+  },
+  {
+    slug: "xc-global-web",
+    title: "XC Global",
+    discipline: "Website Development",
+    industry: "Marketing & Talent Solutions",
+    heroSubtitle: "XC Global — Website Development | Marketing Agency & Talent Firm · xcglobalhq.com",
+    shortDescription:
+      "Modern, high-conversion website that positions XC Global as a premium growth and talent partner for ambitious African brands.",
+    tags: ["Website Design", "Web Development", "B2B"],
+    coverImage: "/images/works/xc-global-web/shot-01.jpg",
+    liveUrl: "https://xcglobalhq.com",
+    gallery: [
+      { src: "/images/works/xc-global-web/shot-01.jpg", caption: "Hero section with main headline and dual-audience messaging" },
+      { src: "/images/works/xc-global-web/shot-02.jpg", caption: "“Trusted by High-Growth Brands” logo strip & positioning" },
+      { src: "/images/works/xc-global-web/shot-03.jpg", caption: "Services overview section (Marketing & Growth, Branding, Talent, Training)" },
+      { src: "/images/works/xc-global-web/shot-04.jpg", caption: "GrowthOS / TalentOS dual platform section" },
+      { src: "/images/works/xc-global-web/shot-05.jpg", caption: "Key metrics section (₦180B+ Revenue Influenced, Top 3% Talent)" },
+      { src: "/images/works/xc-global-web/shot-06.jpg", caption: "Footer with clear contact and service links" },
+    ],
+    challenge:
+      "XC Global needed a professional digital presence that matched its ambitious positioning as a growth ecosystem connecting brands with elite marketing talent. The site had to communicate credibility, showcase services clearly, and convert both businesses and talent.",
+    solution:
+      "We designed and developed a modern, conversion-focused website with clear service architecture (Marketing & Growth, Branding, Talent Solutions, Training), strong social proof, and distinct pathways for businesses and talent.",
+    deliverables: [
+      "Clean, institutional visual language that feels premium and trustworthy",
+      "Clear dual-audience structure (GrowthOS for businesses / TalentOS for talent)",
+      "Strong metrics and social proof hierarchy",
+      "Mobile-first, fast-loading experience",
+      "Strategic CTAs throughout the journey",
+    ],
+    outcomeTitle: "Outcome",
+    outcomePoints: [
+      "A polished digital headquarters that elevates brand perception, supports lead generation, and clearly communicates XC Global’s unique value in the African growth and talent space.",
+    ],
+  },
+  {
+    slug: "emax-electronics",
+    title: "Emax Electronics",
+    discipline: "Website Development",
+    industry: "Clean Energy & E-Mobility",
+    heroSubtitle: "Emax Electronics — Website Development | Clean Energy & E-Mobility · emax.com.ng",
+    shortDescription:
+      "Product-focused e-commerce website that builds trust through technical transparency, Lagos-specific engineering proof, and clear purchasing paths.",
+    tags: ["Website Design", "E-commerce", "Clean Tech"],
+    coverImage: "/images/works/emax-electronics/shot-01.jpg",
+    liveUrl: "https://emax.com.ng",
+    gallery: [
+      { src: "/images/works/emax-electronics/shot-01.jpg", caption: "Hero section (“Ride Smarter, Move Smarter”) with product focus" },
+      { src: "/images/works/emax-electronics/shot-02.jpg", caption: "“Nigerian Open Market vs Emax Verified Protocol” comparison section" },
+      { src: "/images/works/emax-electronics/shot-03.jpg", caption: "Core Component Categories grid" },
+      { src: "/images/works/emax-electronics/shot-04.jpg", caption: "Featured In-Stock products section" },
+      { src: "/images/works/emax-electronics/shot-05.jpg", caption: "Interactive tools (Lithium Pack Builder + Fuel Savings Estimator)" },
+      { src: "/images/works/emax-electronics/shot-06.jpg", caption: "Strong WhatsApp CTA section at the bottom" },
+    ],
+    challenge:
+      "Emax needed a website that could educate Nigerian buyers about genuine Grade-A lithium cells and e-mobility products while building trust against the widespread problem of counterfeit and low-quality open-market cells.",
+    solution:
+      "We created a technically transparent, product-driven website that leads with engineering proof, clear comparisons, interactive tools, and direct WhatsApp conversion paths tailored to the Lagos market.",
+    deliverables: [
+      "Strong emphasis on verification protocols and technical differentiators",
+      "Side-by-side comparison of open-market vs Emax standards",
+      "Interactive lithium pack builder and fuel-savings calculator",
+      "Clear product catalogue with real-time stock signalling",
+      "Direct WhatsApp technician desk integration",
+    ],
+    outcomeTitle: "Outcome",
+    outcomePoints: [
+      "A high-trust e-commerce experience that educates, differentiates, and converts technical buyers while reinforcing Emax’s positioning as a serious Lagos-based engineering supplier.",
+    ],
+  },
+  {
+    slug: "minister-ogbu-otola",
+    title: "Minister Ogbu Otola",
+    discipline: "Website Development",
+    industry: "Ministry & Publishing",
+    heroSubtitle: "Minister Ogbu Otola — Website Development | Sound Scriptural Teaching & Publishing",
+    shortDescription:
+      "Clean, authoritative website that elevates a minister’s teaching ministry, books, and doctrinal resources with clarity and reverence.",
+    tags: ["Website Design", "Personal Brand", "Ministry"],
+    coverImage: "/images/works/minister-ogbu-otola/shot-01.jpg",
+    liveUrl: "https://minister-ogbu-otola.vercel.app",
+    gallery: [
+      { src: "/images/works/minister-ogbu-otola/shot-01.jpg", caption: "Hero section with main teaching statement and endorsements" },
+      { src: "/images/works/minister-ogbu-otola/shot-02.jpg", caption: "Four Scriptural Pillars section" },
+      { src: "/images/works/minister-ogbu-otola/shot-03.jpg", caption: "Featured Book section (“The Bible and Alcohol”)" },
+      { src: "/images/works/minister-ogbu-otola/shot-04.jpg", caption: "Recent Expositions / Teaching archive cards" },
+      { src: "/images/works/minister-ogbu-otola/shot-05.jpg", caption: "Clean inquiry / contact section" },
+      { src: "/images/works/minister-ogbu-otola/shot-06.jpg", caption: "Overall calm, readable content layout" },
+    ],
+    challenge:
+      "Minister Otola needed a dignified digital platform that would present his doctrinal books, teaching materials, and ministry with clarity, reverence, and easy access for believers and seekers across Nigeria.",
+    solution:
+      "We designed a clean, content-focused website that prioritises readability, hierarchical organisation of teachings, and clear pathways to books and scriptural inquiries.",
+    deliverables: [
+      "Calm, authoritative visual language suitable for ministry",
+      "Clear content hierarchy for books, treatises, and study resources",
+      "Featured publication highlighting with endorsements",
+      "Simple inquiry and book order flows",
+      "Mobile-optimised reading experience",
+    ],
+    outcomeTitle: "Outcome",
+    outcomePoints: [
+      "A respectful and effective digital home that elevates the minister’s body of work and makes sound teaching easily accessible.",
+    ],
+  },
+  {
+    slug: "treetop-consulting",
+    title: "Treetop Consulting",
+    discipline: "UI/UX Design",
+    industry: "HR & Recruitment",
+    heroSubtitle: "Treetop Consulting — UI/UX Design | HR & Recruitment Platform · consulttreetop.com",
+    shortDescription:
+      "User-centred interface design for a recruitment platform that makes job seeking and hiring simple, trustworthy, and mobile-friendly.",
+    tags: ["UI/UX Design", "Product Design", "Recruitment"],
+    coverImage: "/images/works/treetop-consulting/shot-01.jpg",
+    liveUrl: "https://consulttreetop.com",
+    gallery: [
+      { src: "/images/works/treetop-consulting/shot-01.jpg", caption: "Homepage hero with dual messaging (job seekers + employers)" },
+      { src: "/images/works/treetop-consulting/shot-02.jpg", caption: "Navigation and overall clean header" },
+      { src: "/images/works/treetop-consulting/shot-03.jpg", caption: "Job listing / search experience" },
+      { src: "/images/works/treetop-consulting/shot-04.jpg", caption: "“Get Started” and key conversion buttons" },
+      { src: "/images/works/treetop-consulting/shot-05.jpg", caption: "Responsive job browsing & application experience" },
+      { src: "/images/works/treetop-consulting/shot-06.jpg", caption: "Overall visual system (teal/green colour, typography, and spacing)" },
+    ],
+    challenge:
+      "Treetop Consulting needed a recruitment platform experience that felt modern, trustworthy, and simple for both job seekers and employers — reducing friction in discovery, application, and hiring workflows.",
+    solution:
+      "We focused on the user interface and experience design: creating a clean, professional visual system and intuitive information architecture that makes the platform easy to navigate on both desktop and mobile.",
+    deliverables: [
+      "Clear dual-audience entry (job seekers vs employers)",
+      "Strong visual hierarchy and generous use of white space",
+      "Consistent teal-and-green professional colour system",
+      "Mobile-first layouts for on-the-go job browsing and applications",
+      "Simplified forms, trust-building elements, and clear CTAs",
+    ],
+    outcomeTitle: "Outcome",
+    outcomePoints: [
+      "A user-centred interface that improves clarity, reduces cognitive load, and supports Treetop’s positioning as a modern, technology-enabled recruitment partner.",
+    ],
   },
 ];

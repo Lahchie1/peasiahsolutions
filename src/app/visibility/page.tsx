@@ -84,6 +84,7 @@ export default function VisibilityPage() {
                       src={svc.image}
                       alt={svc.title}
                       fill
+                      unoptimized={svc.image.endsWith(".gif")}
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />

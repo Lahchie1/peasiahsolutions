@@ -169,13 +169,25 @@
 
   @keyframes liquidSweepUp {
     0% {
-      transform: translateY(105%);
+      transform: translateY(125%);
     }
     48% {
       transform: translateY(0%);
     }
     100% {
-      transform: translateY(-110%);
+      transform: translateY(-120%);
+    }
+  }
+
+  @keyframes liquidSweepDown {
+    0% {
+      transform: translateY(-120%);
+    }
+    48% {
+      transform: translateY(0%);
+    }
+    100% {
+      transform: translateY(125%);
     }
   }
 

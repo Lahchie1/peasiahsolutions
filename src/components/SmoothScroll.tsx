@@ -45,7 +45,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>(
-        "main section:not(#cinematic-showcase), main article, main form, main > div > div:not(#cinematic-showcase):not(#solutions):not(#power-solutions):not(#why-choose-us)"
+        "main section:not(#cinematic-showcase):not(#about-section), main article, main form"
       )
     );
 
@@ -60,7 +60,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 60px 0px" }
     );
 
     targets.forEach((el) => {

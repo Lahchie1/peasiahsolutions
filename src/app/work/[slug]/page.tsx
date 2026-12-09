@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { WORK_CASE_STUDIES } from "@/lib/data";
-import { ArrowLeft, ArrowRight, Check, TrendingUp } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ExternalLink, TrendingUp } from "lucide-react";
 
 export function generateStaticParams() {
   return WORK_CASE_STUDIES.map((cs) => ({
@@ -80,6 +80,20 @@ export default async function WorkCaseStudyDetailPage({
               </span>
             ))}
           </div>
+
+          {cs.liveUrl && (
+            <div className="mt-8 w-full sm:w-auto">
+              <a
+                href={cs.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group w-full sm:w-auto px-6 py-3.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg inline-flex items-center justify-center gap-2 transition-all shadow-lg"
+              >
+                <span>Visit Live Website</span>
+                <ExternalLink className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          )}
         </div>
       </div>
 
@@ -170,6 +184,18 @@ export default async function WorkCaseStudyDetailPage({
                 )}
               </div>
 
+              {cs.liveUrl && (
+                <a
+                  href={cs.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group w-full py-3.5 px-6 bg-[#0F172A] hover:bg-black text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm"
+                >
+                  <span>Visit Live Website</span>
+                  <ExternalLink className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              )}
+
               <Link
                 href="/contact"
                 className="group w-full py-3.5 px-6 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm"
@@ -196,26 +222,43 @@ export default async function WorkCaseStudyDetailPage({
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {cs.gallery.map((shot) => (
-              <div
-                key={shot.src}
-                className="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] overflow-hidden shadow-sm"
-              >
-                <div className="relative w-full h-64 sm:h-80 bg-zinc-900">
-                  <Image
-                    src={shot.src}
-                    alt={shot.caption}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                  />
+          {/* Bento Grid (Min 5 images, max 2 images per row) */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+            {cs.gallery.map((shot, idx) => {
+              const isLastOdd =
+                cs.gallery.length % 2 === 1 && idx === cs.gallery.length - 1;
+              const colSpan = isLastOdd
+                ? "md:col-span-12"
+                : idx % 4 === 0 || idx % 4 === 3
+                ? "md:col-span-7"
+                : "md:col-span-5";
+              const heightClass = isLastOdd
+                ? "h-72 sm:h-[400px]"
+                : idx < 2
+                ? "h-72 sm:h-96"
+                : "h-64 sm:h-80";
+
+              return (
+                <div
+                  key={`${shot.src}-${idx}`}
+                  className={`${colSpan} bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] overflow-hidden shadow-sm flex flex-col`}
+                >
+                  <div className={`relative w-full ${heightClass} bg-zinc-900`}>
+                    <Image
+                      src={shot.src}
+                      alt={shot.caption}
+                      fill
+                      sizes={
+                        isLastOdd
+                          ? "(max-width: 768px) 100vw, 1152px"
+                          : "(max-width: 768px) 100vw, 60vw"
+                      }
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
-                <div className="px-5 py-3.5 text-xs font-mono text-[#475569] border-t border-[#E2E8F0]">
-                  {shot.caption}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
@@ -245,7 +288,7 @@ export default async function WorkCaseStudyDetailPage({
                   </p>
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-headline font-semibold text-[#1F4EAA]">
-                  <span>View Case Study</span>
+                  <span>Explore Project</span>
                   <span className="inline-flex overflow-hidden">
                     <ArrowRight className="w-3.5 h-3.5 icon-fly" />
                   </span>

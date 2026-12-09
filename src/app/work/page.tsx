@@ -23,15 +23,16 @@ export default function WorkPage() {
     if (filter === "all") return true;
     const haystack = `${cs.discipline} ${cs.tags.join(" ")}`.toLowerCase();
     if (filter === "branding") {
-      return (
-        haystack.includes("brand") ||
-        haystack.includes("identity") ||
-        haystack.includes("logo") ||
-        haystack.includes("guideline")
-      );
+      return cs.discipline.toLowerCase().includes("brand");
     }
     if (filter === "web-mobile") {
-      return haystack.includes("web") || haystack.includes("mobile") || haystack.includes("app");
+      return (
+        haystack.includes("website") ||
+        haystack.includes("ui/ux") ||
+        haystack.includes("web") ||
+        haystack.includes("mobile") ||
+        haystack.includes("app")
+      );
     }
     if (filter === "media-kits") {
       return haystack.includes("media") || haystack.includes("social") || haystack.includes("kit");
@@ -154,7 +155,7 @@ export default function WorkPage() {
 
                 {/* Card Footer Link */}
                 <div className="px-6 py-4 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-headline font-semibold uppercase tracking-wider text-[#1F4EAA]">
-                  <span>View Case Study</span>
+                  <span>Explore Project</span>
                   <span className="inline-flex overflow-hidden">
                     <ArrowRight className="w-3.5 h-3.5 icon-fly" />
                   </span>
