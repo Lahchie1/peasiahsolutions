@@ -111,7 +111,7 @@ export default function BrandTrustSection() {
   return (
     <section
       id="brands-trust"
-      className="relative z-10 w-full bg-[#FFFFFF] py-16 sm:py-24 border-b border-[#E2E8F0]"
+      className="relative z-10 w-full bg-[#FFFFFF] pt-4 sm:pt-6 pb-14 sm:pb-20 -mt-10 sm:-mt-16 border-b border-[#E2E8F0]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-0">

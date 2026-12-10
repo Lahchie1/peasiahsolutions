@@ -899,6 +899,14 @@ export default function CinematicContentSections() {
                   overlay: "/images/selected-works/kuoma_overlayimage.png",
                   underlay: "/images/selected-works/kuoma_underlayimage.png",
                 },
+                "xc-global-web": {
+                  overlay: "/images/selected-works/xcglobal-web_overlayimage.png",
+                  underlay: "/images/selected-works/xcglobal-web_underlayimage.png",
+                },
+                "xc-global": {
+                  overlay: "/images/selected-works/xcglobal-web_overlayimage.png",
+                  underlay: "/images/selected-works/xcglobal-web_underlayimage.png",
+                },
               };
               const topImage = dualImages[cs.slug]?.overlay || cs.coverImage;
               const bottomImage =
