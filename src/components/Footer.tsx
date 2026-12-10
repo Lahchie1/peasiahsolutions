@@ -108,7 +108,7 @@ export default function Footer() {
       </div>
 
       {/* 2. BOTTOM DARK FOOTER INFO (Matching Reference Layout) */}
-      <div className="w-full bg-[#050608] text-zinc-400 pt-[260px] sm:pt-60 pb-12 -mt-12">
+      <div className="w-full bg-[#050608] text-zinc-400 pt-[300px] sm:pt-60 pb-12 -mt-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
             {/* Left Brand Info (5 cols) */}

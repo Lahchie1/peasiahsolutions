@@ -750,10 +750,9 @@ export default function CinematicContentSections() {
       <div
         id="about-section"
         ref={aboutRef}
-        className="relative z-20 w-full bg-[#1F4EAA] bg-subtle-texture-dark text-white"
-        style={{ height: "118vh" }}
+        className="relative z-20 w-full bg-[#1F4EAA] bg-subtle-texture-dark text-white lg:h-[118vh]"
       >
-        <div className="sticky top-0 min-h-screen w-full flex items-center overflow-hidden py-20 sm:py-24">
+        <div className="lg:sticky lg:top-0 lg:min-h-screen w-full flex items-center py-16 sm:py-24">
           <div
             className="pointer-events-none absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-white/80 to-transparent transition-transform duration-300"
             style={{
@@ -886,26 +885,34 @@ export default function CinematicContentSections() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
             {SELECTED_HOME_WORKS.map((cs, idx) => {
               const isHovered = hoveredWorkIdx === idx;
-              const dualImages: Record<string, { overlay: string; underlay: string }> = {
+              const dualImages: Record<
+                string,
+                { overlay: string; underlay: string; liquidColor: string }
+              > = {
                 bigti: {
                   overlay: "/images/selected-works/bigti_overlayimage.png",
                   underlay: "/images/selected-works/bigti_underlayimage.png",
+                  liquidColor: "#00579E",
                 },
                 "design-identity": {
                   overlay: "/images/selected-works/designidentity_overlayimage.png",
                   underlay: "/images/selected-works/designidentity_underlayimage.png",
+                  liquidColor: "#F24E06",
                 },
                 "kuoma-hq": {
                   overlay: "/images/selected-works/kuoma_overlayimage.png",
                   underlay: "/images/selected-works/kuoma_underlayimage.png",
+                  liquidColor: "#D4AF37",
                 },
                 "xc-global-web": {
                   overlay: "/images/selected-works/xcglobal-web_overlayimage.png",
                   underlay: "/images/selected-works/xcglobal-web_underlayimage.png",
+                  liquidColor: "#E38533",
                 },
                 "xc-global": {
                   overlay: "/images/selected-works/xcglobal-web_overlayimage.png",
                   underlay: "/images/selected-works/xcglobal-web_underlayimage.png",
+                  liquidColor: "#E38533",
                 },
               };
               const topImage = dualImages[cs.slug]?.overlay || cs.coverImage;
@@ -914,6 +921,7 @@ export default function CinematicContentSections() {
                 cs.gallery[1]?.src ||
                 cs.gallery[0]?.src ||
                 cs.coverImage;
+              const liquidColor = dualImages[cs.slug]?.liquidColor || "#1F4EAA";
               return (
                 <Link
                   key={cs.slug}
@@ -968,10 +976,10 @@ export default function CinematicContentSections() {
                       >
                         <path
                           d="M0,45 C100,5 200,80 300,30 C345,8 375,28 400,18 L400,80 L0,80 Z"
-                          fill="#1F4EAA"
+                          fill={liquidColor}
                         />
                       </svg>
-                      <div className="w-full h-full bg-[#1F4EAA]" />
+                      <div className="w-full h-full" style={{ backgroundColor: liquidColor }} />
                     </div>
                   </div>
 
@@ -1044,7 +1052,7 @@ export default function CinematicContentSections() {
             renderCard={(card) => {
               const Icon = card.icon;
               return (
-                <div className="flex flex-col rounded-[8px] border border-[#E0E2E5] bg-white overflow-hidden h-[410px] sm:h-[440px] lg:h-[450px] shadow-sm">
+                <div className="flex flex-col rounded-[8px] border border-[#E0E2E5] bg-white overflow-hidden min-h-[430px] sm:min-h-[450px] shadow-sm">
                   {/* Image on top */}
                   <div className="relative w-full h-[200px] sm:h-[225px] shrink-0 overflow-hidden bg-zinc-100 border-b border-[#E0E2E5]">
                     <Image
@@ -1120,7 +1128,7 @@ export default function CinematicContentSections() {
             renderCard={(card) => {
               const Icon = card.icon;
               return (
-                <div className="flex flex-col rounded-[8px] border border-[#E0E2E5] bg-white text-[#1A1A1A] overflow-hidden h-[410px] sm:h-[440px] lg:h-[450px] shadow-lg">
+                <div className="flex flex-col rounded-[8px] border border-[#E0E2E5] bg-white text-[#1A1A1A] overflow-hidden min-h-[440px] sm:min-h-[460px] shadow-lg">
                   {/* Image on top */}
                   <div className="relative w-full h-[200px] sm:h-[225px] shrink-0 overflow-hidden bg-[#F8FAFC] border-b border-[#E0E2E5]">
                     <Image

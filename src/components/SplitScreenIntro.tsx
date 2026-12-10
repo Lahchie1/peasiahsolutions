@@ -56,7 +56,7 @@ export default function SplitScreenIntro() {
     >
       {/* TOP HALF: Moves upward (-translate-y-full) */}
       <div
-        className={`absolute top-0 left-0 right-0 h-[50vh] bg-[#000000] overflow-hidden transition-transform duration-[1200ms] ${
+        className={`absolute top-0 left-0 right-0 h-1/2 bg-[#000000] overflow-hidden transition-transform duration-[1200ms] ${
           isSplitting ? "-translate-y-full" : "translate-y-0"
         }`}
         style={{
@@ -79,7 +79,7 @@ export default function SplitScreenIntro() {
 
       {/* BOTTOM HALF: Moves downward (translate-y-full) */}
       <div
-        className={`absolute bottom-0 left-0 right-0 h-[50vh] bg-[#000000] overflow-hidden transition-transform duration-[1200ms] ${
+        className={`absolute bottom-0 left-0 right-0 h-1/2 bg-[#000000] overflow-hidden transition-transform duration-[1200ms] ${
           isSplitting ? "translate-y-full" : "translate-y-0"
         }`}
         style={{

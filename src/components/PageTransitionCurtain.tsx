@@ -131,7 +131,7 @@ export default function PageTransitionCurtain() {
     >
       {/* TOP HALF: Closes downward (translate-y-0), opens upward (-translate-y-full) */}
       <div
-        className={`absolute top-0 left-0 right-0 h-[50vh] bg-[#000000] overflow-hidden transition-transform ${durationClass} ${
+        className={`absolute top-0 left-0 right-0 h-1/2 bg-[#000000] overflow-hidden transition-transform ${durationClass} ${
           isClosed ? "translate-y-0" : "-translate-y-full"
         }`}
         style={{
@@ -153,7 +153,7 @@ export default function PageTransitionCurtain() {
 
       {/* BOTTOM HALF: Closes upward (translate-y-0), opens downward (translate-y-full) */}
       <div
-        className={`absolute bottom-0 left-0 right-0 h-[50vh] bg-[#000000] overflow-hidden transition-transform ${durationClass} ${
+        className={`absolute bottom-0 left-0 right-0 h-1/2 bg-[#000000] overflow-hidden transition-transform ${durationClass} ${
           isClosed ? "translate-y-0" : "translate-y-full"
         }`}
         style={{

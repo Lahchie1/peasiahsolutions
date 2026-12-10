@@ -233,6 +233,164 @@ export default async function VisibilityServiceDetailPage({
         </div>
       </div>
 
+      {/* Dedicated Website Development Pricing System (from Pricing Sheet) */}
+      {slug === "web-app-development" && (
+        <div className="w-full bg-[#F8FAFC] py-16 sm:py-20 border-b border-[#E2E8F0]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <h2 className="font-headline text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0F172A]">
+                Website Development Pricing
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+                Clean, functional website development with a clear scope and standard features for
+                each tier — engineered for optimised functionality and user experience.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[
+                {
+                  tier: "01",
+                  name: "Portfolio / Informative Site",
+                  scope: "5–10 pages, contact form, mobile-responsive",
+                  totalCost: "₦260,000",
+                  notes: "Shared hosting + domain. No real database needed.",
+                  cardClass:
+                    "bg-white text-[#0F172A] border-2 border-[#0D9488]/30 border-t-4 border-t-[#0D9488] shadow-sm hover:shadow-md",
+                  badgeClass: "bg-[#CCFBF1] text-[#0F766E]",
+                  priceClass: "text-[#0F766E]",
+                  btnClass: "bg-[#0D9488] hover:bg-[#0F766E] text-white",
+                  featured: false,
+                },
+                {
+                  tier: "02",
+                  name: "Business / Corporate Site with CMS",
+                  scope: "10–20 pages, blog, forms, basic admin, WhatsApp/Maps",
+                  totalCost: "₦550,000",
+                  notes: "Managed WordPress or equivalent + light database.",
+                  cardClass:
+                    "bg-[#0B0F19] text-white border-2 border-[#1F4EAA] border-t-4 border-t-[#3A6BC4] shadow-xl",
+                  badgeClass: "bg-[#1F4EAA] text-white",
+                  priceClass: "text-white",
+                  btnClass: "bg-[#1F4EAA] hover:bg-[#183D88] text-white",
+                  featured: true,
+                },
+                {
+                  tier: "03",
+                  name: "E-commerce Store",
+                  scope: "Product catalogue, cart, Paystack/Flutterwave, order management",
+                  totalCost: "₦970,000",
+                  notes: "Solid shared/VPS hosting + database for products & orders.",
+                  cardClass:
+                    "bg-white text-[#0F172A] border-2 border-[#6D28D9]/30 border-t-4 border-t-[#6D28D9] shadow-sm hover:shadow-md",
+                  badgeClass: "bg-[#EDE9FE] text-[#5B21B6]",
+                  priceClass: "text-[#5B21B6]",
+                  btnClass: "bg-[#6D28D9] hover:bg-[#5B21B6] text-white",
+                  featured: false,
+                },
+                {
+                  tier: "04",
+                  name: "Interactive Web Application",
+                  scope: "User accounts, dashboards, multi-user, custom logic",
+                  totalCost: "₦2,420,000",
+                  notes: "Proper VPS/cloud + managed database. Scales with users.",
+                  cardClass:
+                    "bg-white text-[#0F172A] border-2 border-[#D97706]/35 border-t-4 border-t-[#D97706] shadow-sm hover:shadow-md",
+                  badgeClass: "bg-[#FEF3C7] text-[#B45309]",
+                  priceClass: "text-[#B45309]",
+                  btnClass: "bg-[#D97706] hover:bg-[#B45309] text-white",
+                  featured: false,
+                },
+              ].map((item) => (
+                <div
+                  key={item.tier}
+                  className={`rounded-2xl p-6 flex flex-col justify-between transition-all ${item.cardClass}`}
+                >
+                  <div>
+                    <span
+                      className={`inline-block text-[11px] font-mono uppercase tracking-wider font-bold px-2.5 py-1 rounded-md mb-3 ${item.badgeClass}`}
+                    >
+                      Tier {item.tier}
+                    </span>
+                    <h3 className="font-headline text-lg font-extrabold leading-snug">
+                      {item.name}
+                    </h3>
+                    <p
+                      className={`mt-2 text-xs leading-relaxed ${
+                        item.featured ? "text-zinc-300" : "text-[#475569]"
+                      }`}
+                    >
+                      {item.scope}
+                    </p>
+
+                    <div
+                      className={`mt-5 pt-4 border-t ${
+                        item.featured ? "border-white/10" : "border-[#E2E8F0]"
+                      }`}
+                    >
+                      <span
+                        className={`text-[11px] font-medium leading-snug block mb-1.5 ${
+                          item.featured ? "text-blue-200" : "text-[#475569]"
+                        }`}
+                      >
+                        One-time development plus 1 year Hosting &amp; Database
+                      </span>
+                      <span className={`font-headline text-3xl font-black ${item.priceClass}`}>
+                        {item.totalCost}
+                      </span>
+                    </div>
+
+                    <p
+                      className={`mt-4 text-xs leading-relaxed ${
+                        item.featured ? "text-zinc-300" : "text-[#64748B]"
+                      }`}
+                    >
+                      {item.notes}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={{
+                      pathname: "/contact",
+                      query: {
+                        division: "visibility",
+                        service: `Web Development — ${item.name} (${item.totalCost})`,
+                      },
+                    }}
+                    className={`group mt-6 w-full h-11 px-4 rounded-lg font-headline text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm ${item.btnClass}`}
+                  >
+                    <span>Select Tier</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+
+            {/* Important Notes */}
+            <div className="mt-8 bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-sm">
+              <h3 className="font-headline text-sm font-bold uppercase tracking-wider text-[#0F172A] mb-3">
+                Important Notes
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm text-[#475569] list-disc pl-5 leading-relaxed">
+                <li>
+                  Development covers design, build, and basic launch. Content writing, extra
+                  integrations, or heavy custom design sit outside these figures.
+                </li>
+                <li>
+                  Hosting and database is an annual cost for reliable performance. Domain
+                  registration is included in the numbers shown.
+                </li>
+                <li>
+                  Hosting scales with traffic and concurrent users. A portfolio can stay on shared
+                  hosting; a successful web application will eventually require more robust
+                  infrastructure.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Other Visibility Services */}
       <div className="w-full bg-white pt-16 pb-[220px]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
