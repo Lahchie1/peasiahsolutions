@@ -38,16 +38,32 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     };
   }, []);
 
-  // Global scroll-into-view reveal across all pages
+  // Global scroll-into-view reveal for all elements across all pages
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
-    const targets = Array.from(
+    const candidates = Array.from(
       document.querySelectorAll<HTMLElement>(
-        "main section:not(#cinematic-showcase):not(#about-section), main article, main form"
+        "main h1, main h2, main h3, main p, main article, main form, main .grid > *, footer .grid > *"
       )
     );
+
+    const targets = candidates.filter((el) => {
+      if (el.dataset.scrollReveal === "done") return false;
+      if (
+        el.closest(
+          "#cinematic-showcase, #about-section, #why-choose-us, .animate-marquee-loop, .animate-wave-ltr"
+        )
+      ) {
+        return false;
+      }
+      // Avoid overriding elements that manage their own opacity/transform transitions (e.g. stacked deck, FAQ accordion)
+      if (el.closest("#testimonials, #faq .grid-rows-\\[0fr\\]")) {
+        return false;
+      }
+      return true;
+    });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -56,20 +72,21 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
             const el = entry.target as HTMLElement;
             el.style.opacity = "1";
             el.style.transform = "translate3d(0, 0, 0)";
+            el.dataset.scrollReveal = "done";
             observer.unobserve(el);
           }
         });
       },
-      { threshold: 0.01, rootMargin: "0px 0px 60px 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px -20px 0px" }
     );
 
-    targets.forEach((el) => {
+    targets.forEach((el, idx) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top > window.innerHeight * 0.95) {
+      if (rect.top > window.innerHeight * 0.94) {
+        const delayMs = (idx % 4) * 45;
         el.style.opacity = "0";
-        el.style.transform = "translate3d(0, 18px, 0)";
-        el.style.transition =
-          "opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)";
+        el.style.transform = "translate3d(0, 20px, 0)";
+        el.style.transition = `opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`;
         observer.observe(el);
       }
     });

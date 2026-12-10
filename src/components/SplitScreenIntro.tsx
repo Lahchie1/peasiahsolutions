@@ -23,19 +23,19 @@ export default function SplitScreenIntro() {
       return;
     }
 
-    // Stage 1: Hold the logo on black background for 2.0s
+    // Stage 1: Brief brand mark hold (250ms) before rapid split
     const splitTimer = setTimeout(() => {
       setStage("splitting");
-    }, 2000);
+    }, 250);
 
-    // Stage 2: Curtain split animation takes 1.2s (total 3.2s from load)
+    // Stage 2: Curtain split animation takes 550ms (total 800ms from load)
     const doneTimer = setTimeout(() => {
       hasPlayedIntro = true;
       (window as unknown as { __peasiahIntroDone?: boolean }).__peasiahIntroDone = true;
       setStage("done");
       // Notify navigation bar and other components that homepage is fully revealed
       window.dispatchEvent(new CustomEvent("homepage-revealed"));
-    }, 3200);
+    }, 800);
 
     return () => {
       clearTimeout(splitTimer);
@@ -56,7 +56,7 @@ export default function SplitScreenIntro() {
     >
       {/* TOP HALF: Moves upward (-translate-y-full) */}
       <div
-        className={`absolute top-0 left-0 right-0 h-1/2 bg-[#000000] overflow-hidden transition-transform duration-[1200ms] ${
+        className={`absolute top-0 left-0 right-0 h-1/2 bg-[#000000] overflow-hidden transition-transform duration-[550ms] ${
           isSplitting ? "-translate-y-full" : "translate-y-0"
         }`}
         style={{
@@ -79,7 +79,7 @@ export default function SplitScreenIntro() {
 
       {/* BOTTOM HALF: Moves downward (translate-y-full) */}
       <div
-        className={`absolute bottom-0 left-0 right-0 h-1/2 bg-[#000000] overflow-hidden transition-transform duration-[1200ms] ${
+        className={`absolute bottom-0 left-0 right-0 h-1/2 bg-[#000000] overflow-hidden transition-transform duration-[550ms] ${
           isSplitting ? "translate-y-full" : "translate-y-0"
         }`}
         style={{

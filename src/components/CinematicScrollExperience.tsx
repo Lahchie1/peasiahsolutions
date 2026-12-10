@@ -64,7 +64,7 @@ export default function CinematicScrollExperience() {
     };
 
     window.addEventListener("homepage-revealed", handleRevealed);
-    const safetyTimer = setTimeout(() => setHeroHeadingRevealed(true), 3500);
+    const safetyTimer = setTimeout(() => setHeroHeadingRevealed(true), 1000);
 
     return () => {
       window.removeEventListener("homepage-revealed", handleRevealed);
@@ -372,7 +372,7 @@ export default function CinematicScrollExperience() {
               poster="/images/scenes/scene-01-intro.jpg"
               playsInline
               muted
-              preload="auto"
+              preload="metadata"
               className="w-full h-full object-cover select-none pointer-events-none transition-transform duration-300"
               style={{
                 filter: "contrast(1.05) brightness(0.95)",
