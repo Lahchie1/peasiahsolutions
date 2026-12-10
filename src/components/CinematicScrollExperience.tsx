@@ -434,7 +434,10 @@ export default function CinematicScrollExperience() {
               />
 
               <h1 className="font-headline text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[1.05] drop-shadow-2xl text-center">
-                Be Seen. <span className="text-[#3A6BC4]">Stay Powered.</span>
+                Be Seen.{" "}
+                <span className="text-[#6096FF] drop-shadow-[0_2px_18px_rgba(31,78,170,0.65)]">
+                  Stay Powered.
+                </span>
               </h1>
 
               <p className="mt-6 text-base sm:text-xl text-zinc-200 font-light max-w-2xl text-center leading-relaxed drop-shadow-md">
@@ -576,7 +579,7 @@ export default function CinematicScrollExperience() {
               <h2 className="font-headline text-2xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
                 Creative Logo.
                 <br />
-                <span className="text-[#3A6BC4]">Elevated Identity</span>
+                <span className="text-[#6096FF] drop-shadow-[0_2px_18px_rgba(31,78,170,0.65)]">Elevated Identity</span>
               </h2>
 
               <p className="mt-2.5 sm:mt-4 text-sm sm:text-xl text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
@@ -623,7 +626,7 @@ export default function CinematicScrollExperience() {
               <h2 className="font-headline text-2xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
                 One Identity.
                 <br />
-                <span className="text-[#3A6BC4]">Every Impression.</span>
+                <span className="text-[#6096FF] drop-shadow-[0_2px_18px_rgba(31,78,170,0.65)]">Every Impression.</span>
               </h2>
 
               <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
@@ -672,7 +675,7 @@ export default function CinematicScrollExperience() {
               <h2 className="font-headline text-2xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
                 Creative Exposure.
                 <br />
-                <span className="text-[#3A6BC4]">Built For Your Brand.</span>
+                <span className="text-[#6096FF] drop-shadow-[0_2px_18px_rgba(31,78,170,0.65)]">Built For Your Brand.</span>
               </h2>
 
               <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
@@ -717,7 +720,7 @@ export default function CinematicScrollExperience() {
               <h2 className="font-headline text-2xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
                 One Experience.
                 <br />
-                <span className="text-[#3A6BC4]">Every Screen.</span>
+                <span className="text-[#6096FF] drop-shadow-[0_2px_18px_rgba(31,78,170,0.65)]">Every Screen.</span>
               </h2>
 
               <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
@@ -761,7 +764,10 @@ export default function CinematicScrollExperience() {
               />
 
               <h2 className="font-headline text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight text-white leading-[1.05] drop-shadow-2xl">
-                Powering a <span className="text-[#3A6BC4]">Brighter Future.</span>
+                Powering a{" "}
+                <span className="text-[#6096FF] drop-shadow-[0_2px_18px_rgba(31,78,170,0.65)]">
+                  Brighter Future.
+                </span>
               </h2>
 
               <p className="mt-4 text-base sm:text-xl text-zinc-200 max-w-2xl leading-relaxed font-light drop-shadow-md">
@@ -792,7 +798,7 @@ export default function CinematicScrollExperience() {
             {/* Active Scene Indicator Label in Royal Blue */}
             <div className="flex items-center gap-2 text-xs font-mono">
               <span className="w-2 h-2 rounded-full bg-[#1F4EAA] animate-pulse"></span>
-              <span className="text-[#3A6BC4] font-semibold tracking-wider">
+              <span className="text-[#6096FF] font-semibold tracking-wider">
                 {HEADING_WINDOWS[activeWindowIndex].label}
               </span>
             </div>
