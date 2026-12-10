@@ -533,6 +533,22 @@ function ContactPageContent() {
                               value: "under-120k",
                               label: "Under ₦120,000 (Custom Scope)",
                             },
+                            {
+                              value: "web-dev-portfolio",
+                              label: "Web Development Package — Portfolio / Informative Site (₦260,000)",
+                            },
+                            {
+                              value: "web-dev-business",
+                              label: "Web Development Package — Business / Corporate Site with CMS (₦550,000)",
+                            },
+                            {
+                              value: "web-dev-ecommerce",
+                              label: "Web Development Package — E-commerce Store (₦970,000)",
+                            },
+                            {
+                              value: "web-dev-webapp",
+                              label: "Web Development Package — Interactive Web Application (₦2,420,000)",
+                            },
                           ]
                           : [
                             {

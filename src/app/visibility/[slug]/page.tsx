@@ -251,6 +251,7 @@ export default async function VisibilityServiceDetailPage({
               {[
                 {
                   tier: "01",
+                  budgetTier: "web-dev-portfolio",
                   name: "Portfolio / Informative Site",
                   scope: "5–10 pages, contact form, mobile-responsive",
                   totalCost: "₦260,000",
@@ -264,6 +265,7 @@ export default async function VisibilityServiceDetailPage({
                 },
                 {
                   tier: "02",
+                  budgetTier: "web-dev-business",
                   name: "Business / Corporate Site with CMS",
                   scope: "10–20 pages, blog, forms, basic admin, WhatsApp/Maps",
                   totalCost: "₦550,000",
@@ -277,6 +279,7 @@ export default async function VisibilityServiceDetailPage({
                 },
                 {
                   tier: "03",
+                  budgetTier: "web-dev-ecommerce",
                   name: "E-commerce Store",
                   scope: "Product catalogue, cart, Paystack/Flutterwave, order management",
                   totalCost: "₦970,000",
@@ -290,6 +293,7 @@ export default async function VisibilityServiceDetailPage({
                 },
                 {
                   tier: "04",
+                  budgetTier: "web-dev-webapp",
                   name: "Interactive Web Application",
                   scope: "User accounts, dashboards, multi-user, custom logic",
                   totalCost: "₦2,420,000",
@@ -354,7 +358,8 @@ export default async function VisibilityServiceDetailPage({
                       pathname: "/contact",
                       query: {
                         division: "visibility",
-                        service: `Web Development — ${item.name} (${item.totalCost})`,
+                        budgetTier: item.budgetTier,
+                        service: `Web Development Package — ${item.name} (${item.totalCost})`,
                       },
                     }}
                     className={`group mt-6 w-full h-11 px-4 rounded-lg font-headline text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm ${item.btnClass}`}

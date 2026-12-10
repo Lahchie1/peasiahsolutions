@@ -561,7 +561,7 @@ export default function CinematicScrollExperience() {
                 ======================================================== */}
             <div
               style={getHeadingStyle(HEADING_WINDOWS[1].startSec, HEADING_WINDOWS[1].endSec)}
-              className="absolute inset-x-6 sm:inset-x-12 top-1/2 -translate-y-1/2 flex flex-col items-start max-w-3xl transition-all duration-300"
+              className="absolute inset-x-5 sm:inset-x-12 top-[44%] sm:top-1/2 -translate-y-1/2 flex flex-col items-center text-center sm:items-start sm:text-left max-w-3xl transition-all duration-300"
             >
               {/* Subtle transparent linear gradient behind heading */}
               <div
@@ -573,30 +573,30 @@ export default function CinematicScrollExperience() {
                 }}
               />
 
-              <h2 className="font-headline text-3xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
+              <h2 className="font-headline text-2xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
                 Creative Logo.
                 <br />
                 <span className="text-[#3A6BC4]">Elevated Identity</span>
               </h2>
 
-              <p className="mt-4 text-base sm:text-xl text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
+              <p className="mt-2.5 sm:mt-4 text-sm sm:text-xl text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
                 Turning bold ideas into meaningful, high-trust market solutions. We craft visual
                 identities that elevate Nigerian businesses beyond informal freelancing into
                 institutional stature.
               </p>
 
               {/* Relative CTA for Heading 2 - 8px rounded corners & Royal Blue */}
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-4 sm:mt-6 w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3">
                 <Link
                   href="/visibility#packages"
-                  className="pointer-events-auto px-5 py-2.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-md flex items-center gap-2"
+                  className="pointer-events-auto w-full sm:w-auto justify-center px-5 py-2.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-md flex items-center gap-2"
                 >
                   <span>View Brand Packages</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/work"
-                  className="pointer-events-auto px-5 py-2.5 bg-black/40 hover:bg-black/60 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/20 transition-all backdrop-blur-sm"
+                  className="pointer-events-auto w-full sm:w-auto text-center px-5 py-2.5 bg-black/40 hover:bg-black/60 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/20 transition-all backdrop-blur-sm"
                 >
                   <span>See Case Studies</span>
                 </Link>
@@ -608,7 +608,7 @@ export default function CinematicScrollExperience() {
                 ======================================================== */}
             <div
               style={getHeadingStyle(HEADING_WINDOWS[2].startSec, HEADING_WINDOWS[2].endSec)}
-              className="absolute inset-x-6 sm:inset-x-12 top-1/2 -translate-y-1/2 flex flex-col items-end text-right max-w-3xl ml-auto transition-all duration-300"
+              className="absolute inset-x-5 sm:inset-x-12 top-[44%] sm:top-1/2 -translate-y-1/2 flex flex-col items-center text-center sm:items-end sm:text-right max-w-3xl sm:ml-auto transition-all duration-300"
             >
               {/* Subtle transparent gradient behind heading */}
               <div
@@ -620,22 +620,22 @@ export default function CinematicScrollExperience() {
                 }}
               />
 
-              <h2 className="font-headline text-3xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
+              <h2 className="font-headline text-2xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
                 One Identity.
                 <br />
                 <span className="text-[#3A6BC4]">Every Impression.</span>
               </h2>
 
-              <p className="mt-4 text-base sm:text-lg text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
+              <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
                 Thoughtfully designed brand experiences that communicate institutional value, build
                 instant investor recognition, and create lasting market impressions.
               </p>
 
               {/* Relative CTA for Heading 3 - 8px rounded corners & Royal Blue */}
-              <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
+              <div className="mt-4 sm:mt-6 w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-end gap-2.5 sm:gap-3">
                 <Link
                   href="/visibility"
-                  className="pointer-events-auto px-5 py-2.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-md flex items-center gap-2"
+                  className="pointer-events-auto w-full sm:w-auto justify-center px-5 py-2.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-md flex items-center gap-2"
                 >
                   <span>Explore Stationery</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -644,7 +644,7 @@ export default function CinematicScrollExperience() {
                   href="https://wa.me/2348066726631?text=Hello%20Peasiah%20Solutions,%20I%20want%20to%20enquire%20about%20corporate%20brand%20identity%20design."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pointer-events-auto px-5 py-2.5 bg-black/40 hover:bg-black/60 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/20 transition-all flex items-center gap-1.5 backdrop-blur-sm"
+                  className="pointer-events-auto w-full sm:w-auto justify-center px-5 py-2.5 bg-black/40 hover:bg-black/60 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/20 transition-all flex items-center gap-1.5 backdrop-blur-sm"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
                   <span>WhatsApp Direct</span>
@@ -657,7 +657,7 @@ export default function CinematicScrollExperience() {
                 ======================================================== */}
             <div
               style={getHeadingStyle(HEADING_WINDOWS[3].startSec, HEADING_WINDOWS[3].endSec)}
-              className="absolute inset-x-6 sm:inset-x-12 top-1/2 -translate-y-1/2 flex flex-col items-start max-w-3xl transition-all duration-300"
+              className="absolute inset-x-5 sm:inset-x-12 top-[44%] sm:top-1/2 -translate-y-1/2 flex flex-col items-center text-center sm:items-start sm:text-left max-w-3xl transition-all duration-300"
             >
               {/* Subtle transparent gradient behind heading */}
               <div
@@ -669,28 +669,28 @@ export default function CinematicScrollExperience() {
                 }}
               />
 
-              <h2 className="font-headline text-3xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
+              <h2 className="font-headline text-2xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
                 Creative Exposure.
                 <br />
                 <span className="text-[#3A6BC4]">Built For Your Brand.</span>
               </h2>
 
-              <p className="mt-4 text-base sm:text-lg text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
+              <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
                 We create professional social media designs that elevate brand identity, attract audiences, and drive engagement through eye-catching graphics and consistent visual branding.
               </p>
 
               {/* Relative CTA for Heading 4 - 8px rounded corners & Royal Blue */}
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-4 sm:mt-6 w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3">
                 <Link
                   href="/contact"
-                  className="pointer-events-auto px-5 py-2.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-md flex items-center gap-2"
+                  className="pointer-events-auto w-full sm:w-auto justify-center px-5 py-2.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-md flex items-center gap-2"
                 >
                   <span>Request Creative Design</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/visibility"
-                  className="pointer-events-auto px-5 py-2.5 bg-black/40 hover:bg-black/60 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/20 transition-all backdrop-blur-sm"
+                  className="pointer-events-auto w-full sm:w-auto text-center px-5 py-2.5 bg-black/40 hover:bg-black/60 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/20 transition-all backdrop-blur-sm"
                 >
                   <span>Growth Package Details</span>
                 </Link>
@@ -702,7 +702,7 @@ export default function CinematicScrollExperience() {
                 ======================================================== */}
             <div
               style={getHeadingStyle(HEADING_WINDOWS[4].startSec, HEADING_WINDOWS[4].endSec)}
-              className="absolute inset-x-6 sm:inset-x-12 top-1/2 -translate-y-1/2 flex flex-col items-end text-right max-w-3xl ml-auto transition-all duration-300"
+              className="absolute inset-x-5 sm:inset-x-12 top-[44%] sm:top-1/2 -translate-y-1/2 flex flex-col items-center text-center sm:items-end sm:text-right max-w-3xl sm:ml-auto transition-all duration-300"
             >
               {/* Subtle transparent gradient behind heading */}
               <div
@@ -714,28 +714,28 @@ export default function CinematicScrollExperience() {
                 }}
               />
 
-              <h2 className="font-headline text-3xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
+              <h2 className="font-headline text-2xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[1.08] drop-shadow-2xl">
                 One Experience.
                 <br />
                 <span className="text-[#3A6BC4]">Every Screen.</span>
               </h2>
 
-              <p className="mt-4 text-base sm:text-lg text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
+              <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-zinc-200 max-w-xl leading-relaxed font-light drop-shadow-md">
                 Modern digital platforms built to deliver seamless, authoritative experiences across desktop, tablet, and mobile.
               </p>
 
               {/* Relative CTA for Heading 5 - 8px rounded corners & Royal Blue */}
-              <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
+              <div className="mt-4 sm:mt-6 w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-end gap-2.5 sm:gap-3">
                 <Link
                   href="/visibility"
-                  className="pointer-events-auto px-5 py-2.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-md flex items-center gap-2"
+                  className="pointer-events-auto w-full sm:w-auto justify-center px-5 py-2.5 bg-[#1F4EAA] hover:bg-[#183D88] text-white font-headline text-xs font-bold uppercase tracking-wider rounded-[8px] transition-all shadow-md flex items-center gap-2"
                 >
                   <span>Review Web Platforms</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="pointer-events-auto px-5 py-2.5 bg-black/40 hover:bg-black/60 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/20 transition-all backdrop-blur-sm"
+                  className="pointer-events-auto w-full sm:w-auto text-center px-5 py-2.5 bg-black/40 hover:bg-black/60 text-white font-headline text-xs font-semibold uppercase tracking-wider rounded-[8px] border border-white/20 transition-all backdrop-blur-sm"
                 >
                   <span>Book Consultation</span>
                 </Link>
