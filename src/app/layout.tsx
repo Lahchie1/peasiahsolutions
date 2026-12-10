@@ -23,13 +23,16 @@ const hankenGrotesk = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://peasiahsolutions.com.ng"),
+  metadataBase: new URL("http://peasiahsolutions.com.ng"),
+  alternates: {
+    canonical: "http://peasiahsolutions.com.ng",
+  },
   title: {
-    default: "Peasiah Solutions: Be Seen. Stay Powered.",
+    default: "Peasiah Solutions: Be Seen. Stay Powered. | Cinematic Experience",
     template: "%s | Peasiah Solutions",
   },
   description:
-    "Precision digital brand presence that wins high-value clients, backed by enterprise-grade build-on-demand power systems engineered for Nigerian business resilience.",
+    "Peasiah Solutions delivers creative branding, corporate visibility, and reliable energy solutions that help Nigerian businesses stand out and grow.",
   keywords: [
     "Nigerian business branding",
     "web design Lagos",
@@ -49,19 +52,28 @@ export const metadata: Metadata = {
     telephone: true,
   },
   openGraph: {
-    title: "Peasiah Solutions: Be Seen. Stay Powered.",
+    title: "Peasiah Solutions: Be Seen. Stay Powered. | Cinematic Experience",
     description:
-      "Precision digital brand presence that wins high-value clients, backed by enterprise-grade build-on-demand power systems engineered for Nigerian business resilience.",
-    url: "https://peasiahsolutions.com.ng",
+      "Peasiah Solutions delivers creative branding, corporate visibility, and reliable energy solutions that help Nigerian businesses stand out and grow.",
+    url: "http://peasiahsolutions.com.ng",
     siteName: "Peasiah Solutions",
     locale: "en_NG",
     type: "website",
+    images: [
+      {
+        url: "http://peasiahsolutions.com.ng/logo/logo-w.png",
+        width: 1200,
+        height: 630,
+        alt: "Peasiah Solutions",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Peasiah Solutions: Be Seen. Stay Powered.",
+    title: "Peasiah Solutions: Be Seen. Stay Powered. | Cinematic Experience",
     description:
-      "Precision digital brand presence that wins high-value clients, backed by enterprise-grade build-on-demand power systems engineered for Nigerian business resilience.",
+      "Peasiah Solutions delivers creative branding, corporate visibility, and reliable energy solutions that help Nigerian businesses stand out and grow.",
+    images: ["http://peasiahsolutions.com.ng/logo/logo-w.png"],
   },
   robots: {
     index: true,
