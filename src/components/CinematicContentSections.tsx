@@ -1391,6 +1391,11 @@ export default function CinematicContentSections() {
                             animation: "cardFlyBehind 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards",
                             zIndex: 40,
                           }
+                        : exitingTestimonial !== null && offset === 0
+                        ? {
+                            animation: "cardEnterOpposite 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards",
+                            zIndex: 35,
+                          }
                         : {
                             transform: `translateY(${yOffsets[offset]}px) rotate(${rotations[offset]}deg) scale(${scales[offset]})`,
                             zIndex: 30 - offset,

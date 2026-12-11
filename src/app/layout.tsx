@@ -61,10 +61,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "http://peasiahsolutions.com.ng/logo/logo-w.png",
+        url: "https://peasiahsolutions.com.ng/images/og-hero.jpg",
         width: 1200,
         height: 630,
-        alt: "Peasiah Solutions",
+        alt: "Peasiah Solutions — Be Seen. Stay Powered.",
       },
     ],
   },
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     title: "Peasiah Solutions: Be Seen. Stay Powered. | Cinematic Experience",
     description:
       "Peasiah Solutions delivers creative branding, corporate visibility, and reliable energy solutions that help Nigerian businesses stand out and grow.",
-    images: ["http://peasiahsolutions.com.ng/logo/logo-w.png"],
+    images: ["https://peasiahsolutions.com.ng/images/og-hero.jpg"],
   },
   robots: {
     index: true,

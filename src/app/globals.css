@@ -167,6 +167,17 @@
     }
   }
 
+  @keyframes cardEnterOpposite {
+    0% {
+      transform: translateY(75px) translateX(28px) rotate(5deg) scale(0.95);
+      opacity: 0.72;
+    }
+    100% {
+      transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+  }
+
   @keyframes liquidSweepUp {
     0% {
       transform: translateY(125%);

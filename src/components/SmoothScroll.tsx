@@ -45,7 +45,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     const candidates = Array.from(
       document.querySelectorAll<HTMLElement>(
-        "main h1, main h2, main h3, main p, main article, main form, main .grid > *, footer .grid > *"
+        "main h1, main h2, main h3, main p, main article, main form, main .grid > *, #testimonials > div, footer .grid > *"
       )
     );
 
@@ -58,8 +58,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       ) {
         return false;
       }
-      // Avoid overriding elements that manage their own opacity/transform transitions (e.g. stacked deck, FAQ accordion)
-      if (el.closest("#testimonials, #faq .grid-rows-\\[0fr\\]")) {
+      // Avoid overriding elements that manage their own opacity/transform transitions (e.g. stacked deck cards, FAQ accordion)
+      if (el.closest("#testimonials .max-w-3xl, #faq .grid-rows-\\[0fr\\]")) {
         return false;
       }
       return true;
