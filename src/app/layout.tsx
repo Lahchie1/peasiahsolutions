@@ -23,9 +23,9 @@ const hankenGrotesk = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://peasiahsolutions.com.ng"),
+  metadataBase: new URL("https://peasiahsolutions.com.ng"),
   alternates: {
-    canonical: "http://peasiahsolutions.com.ng",
+    canonical: "https://peasiahsolutions.com.ng",
   },
   title: {
     default: "Peasiah Solutions: Be Seen. Stay Powered. | Cinematic Experience",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     title: "Peasiah Solutions: Be Seen. Stay Powered. | Cinematic Experience",
     description:
       "Peasiah Solutions delivers creative branding, corporate visibility, and reliable energy solutions that help Nigerian businesses stand out and grow.",
-    url: "http://peasiahsolutions.com.ng",
+    url: "https://peasiahsolutions.com.ng",
     siteName: "Peasiah Solutions",
     locale: "en_NG",
     type: "website",
@@ -88,6 +88,45 @@ export const viewport: Viewport = {
   themeColor: "#030303",
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "LocalBusiness"],
+  "@id": "https://peasiahsolutions.com.ng/#organization",
+  name: "Peasiah Solutions",
+  alternateName: "Peasiah Solutions Nigeria",
+  url: "https://peasiahsolutions.com.ng",
+  logo: "https://peasiahsolutions.com.ng/logo/logo-w.png",
+  image: "https://peasiahsolutions.com.ng/images/og-hero.jpg",
+  description:
+    "Peasiah Solutions delivers corporate brand identity, web development, digital marketing, custom lithium battery packs, e-bike conversions, and solar power generators across Lagos and all 36 Nigerian states & FCT.",
+  telephone: "+2348066726631",
+  email: "info@peasiahsolutions.com.ng",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lagos",
+    addressRegion: "Lagos State",
+    addressCountry: "NG",
+  },
+  areaServed: [
+    {
+      "@type": "Country",
+      name: "Nigeria",
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "All 36 Nigerian States & FCT Abuja",
+    },
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+2348066726631",
+    email: "info@peasiahsolutions.com.ng",
+    contactType: "customer service",
+    areaServed: "NG",
+    availableLanguage: ["English"],
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -99,6 +138,10 @@ export default function RootLayout({
       className={`${sora.variable} ${hankenGrotesk.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-[#030303] text-zinc-100 font-body antialiased selection:bg-[#D6A83F] selection:text-black">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <SmoothScroll>
           <BrandCursor />
           <PageTransitionCurtain />

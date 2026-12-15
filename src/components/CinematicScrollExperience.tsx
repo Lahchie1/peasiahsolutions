@@ -35,11 +35,28 @@ const HEADING_WINDOWS: TimeWindow[] = [
 
 const TOTAL_VIDEO_DURATION = 22.38;
 
+// Scroll progress checkpoints aligned with the 6 hero scenes + final card transition:
+// Heading 1 starts at 0%, Headings 2-6 sit at their window midpoints inside 0..0.88,
+// and 1.0 lands cleanly on the resized hero card before the next section.
+const SNAP_CHECKPOINTS: number[] = [
+  0,
+  ...HEADING_WINDOWS.slice(1).map(
+    (win) => (((win.startSec + win.endSec) / 2) / TOTAL_VIDEO_DURATION) * 0.88
+  ),
+  1,
+];
+
 export default function CinematicScrollExperience() {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const targetProgressRef = useRef<number>(0);
+  const smoothedProgressRef = useRef<number>(0);
   const targetTimeRef = useRef<number>(0);
-  const scrollRafRef = useRef<number | null>(null);
+  const lastCommittedProgressRef = useRef<number>(-1);
+  const snapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isTouchActiveRef = useRef<boolean>(false);
+  const isProgrammaticSnapRef = useRef<boolean>(false);
+  const reducedMotionRef = useRef<boolean>(false);
   const hasDispatchedResizeRef = useRef<boolean>(false);
 
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -58,13 +75,11 @@ export default function CinematicScrollExperience() {
 
     let revealTimer: ReturnType<typeof setTimeout> | null = null;
     const handleRevealed = () => {
-      revealTimer = setTimeout(() => {
-        setHeroHeadingRevealed(true);
-      }, 200);
+      setHeroHeadingRevealed(true);
     };
 
     window.addEventListener("homepage-revealed", handleRevealed);
-    const safetyTimer = setTimeout(() => setHeroHeadingRevealed(true), 1000);
+    const safetyTimer = setTimeout(() => setHeroHeadingRevealed(true), 520);
 
     return () => {
       window.removeEventListener("homepage-revealed", handleRevealed);
@@ -84,25 +99,23 @@ export default function CinematicScrollExperience() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Seek cleanly without cancelling in-flight seeks (prevents frozen frames on live network)
-  const seekToTarget = useCallback(() => {
-    const video = videoRef.current;
-    if (!video || video.readyState < 1 || video.seeking) return;
-    const target = targetTimeRef.current;
-    if (Math.abs(video.currentTime - target) > 0.03) {
-      try {
-        video.currentTime = target;
-      } catch {
-        // Ignore if metadata is not yet ready
-      }
-    }
+  // Track reduced motion preference
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reducedMotionRef.current = mq.matches;
+    const onChange = (e: MediaQueryListEvent) => {
+      reducedMotionRef.current = e.matches;
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   // Jump to specific scene when clicked on the HUD
   const handleJumpToScene = (windowIndex: number) => {
     if (!containerRef.current) return;
+    if (snapTimerRef.current) clearTimeout(snapTimerRef.current);
     const win = HEADING_WINDOWS[windowIndex];
-    const targetSec = (win.startSec + win.endSec) / 2;
+    const targetSec = windowIndex === 0 ? 0 : (win.startSec + win.endSec) / 2;
     // Map second to scrub progress (0.0 to 0.88 is video scrub; 0.88 to 1.0 is scale-down)
     const scrubRatio = targetSec / TOTAL_VIDEO_DURATION;
     const targetProgress = scrubRatio * 0.88;
@@ -111,76 +124,91 @@ export default function CinematicScrollExperience() {
     const scrollableDistance = containerRef.current.offsetHeight - window.innerHeight;
     const targetScrollY = containerTop + targetProgress * scrollableDistance;
 
+    isProgrammaticSnapRef.current = true;
     window.scrollTo({
       top: targetScrollY,
-      behavior: "smooth",
+      behavior: reducedMotionRef.current ? "auto" : "smooth",
     });
+    setTimeout(() => {
+      isProgrammaticSnapRef.current = false;
+    }, 650);
   };
 
-  // Scroll listener that updates target scrub position and transition progress (rAF throttled)
-  const handleScroll = useCallback(() => {
-    if (scrollRafRef.current !== null) return;
-    scrollRafRef.current = requestAnimationFrame(() => {
-      scrollRafRef.current = null;
-      if (!containerRef.current) return;
+  // Compute raw scroll progress (0..1) inside #cinematic-showcase and schedule checkpoint snap on idle
+  const updateTargetFromScroll = useCallback(() => {
+    if (!containerRef.current) return;
 
-      const rect = containerRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const totalScrollableDistance = containerRef.current.offsetHeight - windowHeight;
+    const rect = containerRef.current.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+    const totalScrollableDistance = containerRef.current.offsetHeight - windowHeight;
+    if (totalScrollableDistance <= 0) return;
 
-      if (totalScrollableDistance <= 0) return;
+    const scrolledFromTop = -rect.top;
+    const rawProgress = scrolledFromTop / totalScrollableDistance;
+    const clampedProgress = Math.min(1, Math.max(0, rawProgress));
+    targetProgressRef.current = clampedProgress;
 
-      const scrolledFromTop = -rect.top;
-      const rawProgress = scrolledFromTop / totalScrollableDistance;
-      const clampedProgress = Math.min(1, Math.max(0, rawProgress));
+    // Schedule gentle snap to nearest checkpoint when scrolling stops strictly inside the hero section
+    if (snapTimerRef.current) {
+      clearTimeout(snapTimerRef.current);
+      snapTimerRef.current = null;
+    }
 
-      setScrollProgress(clampedProgress);
+    if (
+      !reducedMotionRef.current &&
+      !isProgrammaticSnapRef.current &&
+      !isTouchActiveRef.current &&
+      rawProgress > 0.005 &&
+      rawProgress < 0.995
+    ) {
+      snapTimerRef.current = setTimeout(() => {
+        if (!containerRef.current || isTouchActiveRef.current || reducedMotionRef.current) return;
+        const currentRect = containerRef.current.getBoundingClientRect();
+        const dist = containerRef.current.offsetHeight - window.innerHeight;
+        if (dist <= 0) return;
+        const currentRaw = -currentRect.top / dist;
+        if (currentRaw <= 0.005 || currentRaw >= 0.995) return;
 
-      // Dispatch 'hero-resize-start' exactly once when resize begins at 88% scroll progress
-      if (clampedProgress >= 0.88 && !hasDispatchedResizeRef.current) {
-        hasDispatchedResizeRef.current = true;
-        window.dispatchEvent(new CustomEvent("hero-resize-start"));
-      }
-      // Reset the flag when user scrolls back up
-      if (clampedProgress < 0.85 && hasDispatchedResizeRef.current) {
-        hasDispatchedResizeRef.current = false;
-      }
-
-      // Map scroll progress to video time:
-      // From progress 0.0 to 0.88: video scrubs from 0s to 22.38s
-      // From progress 0.88 to 1.00: video stays at 22.38s while hero transitions/resizes into card width!
-      const videoProgress = Math.min(1, clampedProgress / 0.88);
-      const targetTime = videoProgress * TOTAL_VIDEO_DURATION;
-
-      targetTimeRef.current = targetTime;
-      setCurrentTimeSec(targetTime);
-      seekToTarget();
-
-      // Determine which heading window is active
-      let currentIdx = 0;
-      for (let i = 0; i < HEADING_WINDOWS.length; i++) {
-        if (targetTime >= HEADING_WINDOWS[i].startSec && targetTime <= HEADING_WINDOWS[i].endSec) {
-          currentIdx = i;
-          break;
+        let nearest = SNAP_CHECKPOINTS[0];
+        let minDiff = Math.abs(currentRaw - nearest);
+        for (let i = 1; i < SNAP_CHECKPOINTS.length; i++) {
+          const diff = Math.abs(currentRaw - SNAP_CHECKPOINTS[i]);
+          if (diff < minDiff) {
+            minDiff = diff;
+            nearest = SNAP_CHECKPOINTS[i];
+          }
         }
-        if (targetTime < HEADING_WINDOWS[i].startSec) {
-          currentIdx = Math.max(0, i - 1);
-          break;
-        }
-      }
-      if (targetTime >= HEADING_WINDOWS[HEADING_WINDOWS.length - 1].startSec) {
-        currentIdx = HEADING_WINDOWS.length - 1;
-      }
-      setActiveWindowIndex(currentIdx);
-    });
-  }, [seekToTarget]);
 
-  // Preload & prime video decoder + continuous rAF seek catch-up for reliable scrubbing
+        if (minDiff < 0.003) return;
+
+        const targetScrollY = containerRef.current.offsetTop + nearest * dist;
+        isProgrammaticSnapRef.current = true;
+        window.scrollTo({ top: targetScrollY, behavior: "smooth" });
+        setTimeout(() => {
+          isProgrammaticSnapRef.current = false;
+        }, 650);
+      }, 140);
+    }
+  }, []);
+
+  // Preload & prime video decoder + continuous rAF lerp interpolation loop
   useEffect(() => {
     let cancelled = false;
-    let seekRaf = 0;
+    let rafId = 0;
+    let lastTs = performance.now();
     let hasPrimed = false;
     const video = videoRef.current;
+
+    const syncVideoToTime = (timeSec: number) => {
+      if (!video || video.readyState < 1 || video.seeking) return;
+      if (Math.abs(video.currentTime - timeSec) > 0.025) {
+        try {
+          video.currentTime = timeSec;
+        } catch {
+          // Ignore if metadata is not yet ready
+        }
+      }
+    };
 
     const primeDecoder = () => {
       if (!video || hasPrimed) return;
@@ -192,7 +220,7 @@ export default function CinematicScrollExperience() {
       video.setAttribute("webkit-playsinline", "true");
 
       if (targetTimeRef.current > 0.1) {
-        seekToTarget();
+        syncVideoToTime(targetTimeRef.current);
         return;
       }
 
@@ -200,54 +228,127 @@ export default function CinematicScrollExperience() {
       if (p && typeof p.then === "function") {
         p.then(() => {
           video.pause();
-          seekToTarget();
+          syncVideoToTime(targetTimeRef.current);
         }).catch(() => {
-          seekToTarget();
+          syncVideoToTime(targetTimeRef.current);
         });
       } else {
-        seekToTarget();
+        syncVideoToTime(targetTimeRef.current);
       }
     };
 
+    const onSeeked = () => syncVideoToTime(targetTimeRef.current);
+
     if (video) {
       video.addEventListener("loadedmetadata", primeDecoder);
-      video.addEventListener("loadeddata", seekToTarget);
-      video.addEventListener("canplay", seekToTarget);
-      video.addEventListener("seeked", seekToTarget);
+      video.addEventListener("loadeddata", onSeeked);
+      video.addEventListener("canplay", onSeeked);
+      video.addEventListener("seeked", onSeeked);
       if (video.readyState >= 1) {
         primeDecoder();
       }
     }
 
-    const tickSeek = () => {
-      if (!cancelled) {
-        seekToTarget();
-        seekRaf = requestAnimationFrame(tickSeek);
+    const tick = (now: number) => {
+      if (cancelled) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+
+      const target = targetProgressRef.current;
+      const current = smoothedProgressRef.current;
+      let next = current;
+
+      if (reducedMotionRef.current || Math.abs(target - current) < 0.0004) {
+        next = target;
+      } else {
+        // Frame-rate independent exponential smoothing toward target scroll progress
+        const alpha = 1 - Math.pow(1 - 0.14, dt * 60);
+        next = current + (target - current) * alpha;
+      }
+      smoothedProgressRef.current = next;
+
+      const videoProgress = Math.min(1, next / 0.88);
+      const targetTime = videoProgress * TOTAL_VIDEO_DURATION;
+      targetTimeRef.current = targetTime;
+      syncVideoToTime(targetTime);
+
+      if (Math.abs(next - lastCommittedProgressRef.current) > 0.0004) {
+        lastCommittedProgressRef.current = next;
+        setScrollProgress(next);
+        setCurrentTimeSec(targetTime);
+
+        if (next >= 0.88 && !hasDispatchedResizeRef.current) {
+          hasDispatchedResizeRef.current = true;
+          window.dispatchEvent(new CustomEvent("hero-resize-start"));
+        } else if (next < 0.85 && hasDispatchedResizeRef.current) {
+          hasDispatchedResizeRef.current = false;
+        }
+
+        let currentIdx = 0;
+        for (let i = 0; i < HEADING_WINDOWS.length; i++) {
+          if (targetTime >= HEADING_WINDOWS[i].startSec && targetTime <= HEADING_WINDOWS[i].endSec) {
+            currentIdx = i;
+            break;
+          }
+          if (targetTime < HEADING_WINDOWS[i].startSec) {
+            currentIdx = Math.max(0, i - 1);
+            break;
+          }
+        }
+        if (targetTime >= HEADING_WINDOWS[HEADING_WINDOWS.length - 1].startSec) {
+          currentIdx = HEADING_WINDOWS.length - 1;
+        }
+        setActiveWindowIndex(currentIdx);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const onTouchStart = () => {
+      isTouchActiveRef.current = true;
+      isProgrammaticSnapRef.current = false;
+      if (snapTimerRef.current) {
+        clearTimeout(snapTimerRef.current);
+        snapTimerRef.current = null;
       }
     };
-    seekRaf = requestAnimationFrame(tickSeek);
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
-    handleScroll();
+    const onTouchEnd = () => {
+      isTouchActiveRef.current = false;
+      updateTargetFromScroll();
+    };
+
+    const onWheel = () => {
+      isProgrammaticSnapRef.current = false;
+    };
+
+    window.addEventListener("scroll", updateTargetFromScroll, { passive: true });
+    window.addEventListener("resize", updateTargetFromScroll, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
+
+    updateTargetFromScroll();
+    smoothedProgressRef.current = targetProgressRef.current;
+    rafId = requestAnimationFrame(tick);
 
     return () => {
       cancelled = true;
-      cancelAnimationFrame(seekRaf);
+      cancelAnimationFrame(rafId);
+      if (snapTimerRef.current) clearTimeout(snapTimerRef.current);
       if (video) {
         video.removeEventListener("loadedmetadata", primeDecoder);
-        video.removeEventListener("loadeddata", seekToTarget);
-        video.removeEventListener("canplay", seekToTarget);
-        video.removeEventListener("seeked", seekToTarget);
+        video.removeEventListener("loadeddata", onSeeked);
+        video.removeEventListener("canplay", onSeeked);
+        video.removeEventListener("seeked", onSeeked);
       }
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-      if (scrollRafRef.current !== null) {
-        cancelAnimationFrame(scrollRafRef.current);
-        scrollRafRef.current = null;
-      }
+      window.removeEventListener("scroll", updateTargetFromScroll);
+      window.removeEventListener("resize", updateTargetFromScroll);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("wheel", onWheel);
     };
-  }, [handleScroll, seekToTarget]);
+  }, [updateTargetFromScroll]);
 
   // Calculate opacity and transform for an exact time window (in seconds)
   // When isLastHeading is true, heading 06 stays visible once faded in!
@@ -372,7 +473,7 @@ export default function CinematicScrollExperience() {
               poster="/images/scenes/scene-01-intro.jpg"
               playsInline
               muted
-              preload="metadata"
+              preload="auto"
               className="w-full h-full object-cover select-none pointer-events-none transition-transform duration-300"
               style={{
                 filter: "contrast(1.05) brightness(0.95)",

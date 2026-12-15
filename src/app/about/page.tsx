@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { PROTOCOL_STEPS, POWER_PRODUCTS, VISIBILITY_SERVICES } from "@/lib/data";
@@ -11,10 +12,19 @@ import {
   MessageSquare,
 } from "lucide-react";
 
-export const metadata = {
-  title: "About Us: Corporate Doctrine & Dual-Pathway Solutions",
+export const metadata: Metadata = {
+  title: "About Peasiah Solutions | Branding & Energy Engineering in Lagos, Nigeria",
   description:
-    "Peasiah Solutions unites structured digital brand visibility (₦120k Core to Custom Enterprise) with build-on-request power systems, e-bike conversions, and custom lithium battery packs shipped across Nigeria.",
+    "Learn how Peasiah Solutions unites corporate brand visibility (₦120,000 Core to Custom Enterprise) with quality-assurance-checked custom lithium battery packs, e-bike conversions, and solar power systems delivered nationwide across Nigeria.",
+  alternates: {
+    canonical: "https://peasiahsolutions.com.ng/about",
+  },
+  openGraph: {
+    title: "About Peasiah Solutions | Branding & Energy Engineering in Lagos, Nigeria",
+    description:
+      "Lagos-based corporate visibility studio and custom lithium energy engineering team serving businesses across all 36 Nigerian states & FCT.",
+    url: "https://peasiahsolutions.com.ng/about",
+  },
 };
 
 export default function AboutPage() {

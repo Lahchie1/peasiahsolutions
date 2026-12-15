@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import React from "react";
 import Image from "next/image";
 import { POWER_PRODUCTS } from "@/lib/data";
 import PowerProductCard from "@/components/PowerProductCard";
+import CustomBatteryBuilder from "@/components/CustomBatteryBuilder";
 import SolarLoadCalculator from "@/components/SolarLoadCalculator";
 import ServiceBoundaryNotice from "@/components/ServiceBoundaryNotice";
 import ScrollSnapCarousel from "@/components/ScrollSnapCarousel";
@@ -16,10 +18,21 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Power Solutions: Custom Builds, E-Bike Conversions & Battery Packs",
+export const metadata: Metadata = {
+  title:
+    "Custom Lithium Battery Builds, E-Bike Conversions & Solar Generators in Lagos, Nigeria",
   description:
-    "Custom build-on-request power systems, bicycle-to-e-bike conversions, and replacement lithium battery packs engineered for Nigerian grid conditions and shipped nationwide.",
+    "Build-on-request Grade-A LiFePO4 lithium battery packs, custom solar generators & solar packages, pure sine wave inverters, and e-bike battery conversions in Lagos—plus our live Solar Load & Custom Battery Pack Calculators.",
+  alternates: {
+    canonical: "https://peasiahsolutions.com.ng/power",
+  },
+  openGraph: {
+    title:
+      "Custom Lithium Battery Builds, E-Bike Conversions & Solar Generators in Lagos, Nigeria | Peasiah Solutions",
+    description:
+      "Configure custom lithium battery packs, size your solar generator & inverter package, and order quality-assured energy builds shipped across Nigeria.",
+    url: "https://peasiahsolutions.com.ng/power",
+  },
 };
 
 export default function PowerPage() {
@@ -112,7 +125,10 @@ export default function PowerPage() {
         </div>
       </div>
 
-      {/* 4. SOLAR LOAD SIZING CALCULATOR */}
+      {/* 4. CUSTOM BATTERY PACK BUILDER */}
+      <CustomBatteryBuilder />
+
+      {/* 5. SOLAR LOAD SIZING CALCULATOR */}
       <SolarLoadCalculator />
     </div>
   );

@@ -20,8 +20,16 @@ export async function generateMetadata({
   const cs = WORK_CASE_STUDIES.find((item) => item.slug === slug);
   if (!cs) return { title: "Case Study" };
   return {
-    title: `${cs.title} | Case Study`,
+    title: `${cs.title} | Brand & Web Case Study`,
     description: cs.shortDescription,
+    alternates: {
+      canonical: `https://peasiahsolutions.com.ng/work/${cs.slug}`,
+    },
+    openGraph: {
+      title: `${cs.title} | Peasiah Solutions Case Study`,
+      description: cs.shortDescription,
+      url: `https://peasiahsolutions.com.ng/work/${cs.slug}`,
+    },
   };
 }
 

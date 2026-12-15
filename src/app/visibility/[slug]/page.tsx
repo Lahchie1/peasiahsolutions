@@ -27,8 +27,16 @@ export async function generateMetadata({
   const service = VISIBILITY_SERVICES.find((s) => s.slug === slug);
   if (!service) return { title: "Visibility Service" };
   return {
-    title: `${service.shortTitle} | Visibility Solutions`,
+    title: `${service.shortTitle} in Lagos, Nigeria | Visibility Solutions`,
     description: service.summary,
+    alternates: {
+      canonical: `https://peasiahsolutions.com.ng/visibility/${service.slug}`,
+    },
+    openGraph: {
+      title: `${service.shortTitle} in Lagos, Nigeria | Peasiah Solutions`,
+      description: service.summary,
+      url: `https://peasiahsolutions.com.ng/visibility/${service.slug}`,
+    },
   };
 }
 

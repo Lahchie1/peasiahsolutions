@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -14,10 +15,21 @@ import {
   TrendingUp,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Visibility Solutions: Packages & Pricing",
+export const metadata: Metadata = {
+  title:
+    "Corporate Brand Identity, Web Development & Digital Marketing Agency in Lagos",
   description:
-    "Brand Identity, Strategy & High-Conversion Web Presence for Nigerian businesses. Core Package ₦120,000, Growth Package ₦180,000–₦220,000.",
+    "High-conversion brand identity, Next.js web & mobile app development, social media kits, motion graphics, and digital marketing in Lagos, Nigeria. Brand packages from ₦120,000.",
+  alternates: {
+    canonical: "https://peasiahsolutions.com.ng/visibility",
+  },
+  openGraph: {
+    title:
+      "Corporate Brand Identity, Web Development & Digital Marketing Agency in Lagos | Peasiah Solutions",
+    description:
+      "Structured brand identity, web & app development, and digital marketing packages built for ambitious Nigerian businesses.",
+    url: "https://peasiahsolutions.com.ng/visibility",
+  },
 };
 
 export default function VisibilityPage() {

@@ -1,11 +1,15 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { ShieldCheck, ArrowLeft, Mail, Phone } from "lucide-react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Privacy Notice & Data Processing Policy",
   description:
-    "Peasiah Solutions privacy notice explaining transparent data collection, transient inquiry processing, and communication protocols.",
+    "Peasiah Solutions privacy notice explaining transparent data collection, transient inquiry processing, and communication protocols in Nigeria.",
+  alternates: {
+    canonical: "https://peasiahsolutions.com.ng/privacy-notice",
+  },
 };
 
 export default function PrivacyNoticePage() {
